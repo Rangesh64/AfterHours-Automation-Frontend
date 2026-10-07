@@ -1670,7 +1670,7 @@ function initShaderBackground() {
       // A soft blue-white bloom of light right at the cursor.
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      float edgeFade = smoothstep(0.0, 0.45, uv.x) * smoothstep(1.0, 0.55, uv.x);
+      float edgeFade = smoothstep(0.0, 0.15, uv.x) * smoothstep(1.0, 0.85, uv.x);
       float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.5, uv.y);
       float alpha = 0.5 * edgeFade * vFade;
 
