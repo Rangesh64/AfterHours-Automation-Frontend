@@ -591,6 +591,7 @@ body {
   min-height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: 140px 8% 100px 8%;
   position: relative;
   z-index: 2;
@@ -598,7 +599,8 @@ body {
 }
 
 .hero-content {
-  max-width: 720px;
+  max-width: 860px;
+  text-align: center;
 }
 
 .hero-badge {
