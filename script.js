@@ -1632,7 +1632,7 @@ function initShaderBackground() {
     void main() {
       vec2 uv = vUv;
       float aspect = u_resolution.x / u_resolution.y;
-      vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
+      vec2 p = vec2((uv.x - 0.5) * aspect + 0.5, uv.y) * 2.4;
       // Slow vertical drift tied to scroll position — reads as the flow
       // itself moving through the page rather than a fixed wallpaper.
       p.y += u_scroll;
@@ -1641,7 +1641,7 @@ function initShaderBackground() {
       // Gentle pull of the flow field toward the cursor: a soft, localized
       // displacement (never a hard swirl) so the surface visibly answers
       // the pointer without turning into a gimmick.
-      vec2 mouseP = vec2(u_mouse.x * aspect, u_mouse.y) * 2.4;
+      vec2 mouseP = vec2((u_mouse.x - 0.5) * aspect + 0.5, u_mouse.y) * 2.4;
       float mouseDist = distance(p, mouseP);
       float mousePull = exp(-mouseDist * mouseDist * 1.1);
       p += normalize(p - mouseP + 0.0001) * mousePull * 0.18;
