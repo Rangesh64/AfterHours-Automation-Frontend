@@ -1632,11 +1632,13 @@ function initShaderBackground() {
     void main() {
       vec2 uv = vUv;
       float aspect = u_resolution.x / u_resolution.y;
-      vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
+      
+      // Center the noise field so it stays anchored perfectly on wide screens
+      vec2 p = vec2((uv.x - 0.5) * aspect + 0.5, uv.y) * 2.4;
       p.y += u_scroll;
       float t = u_time * 0.08;
 
-      vec2 mouseP = vec2(u_mouse.x * aspect, u_mouse.y) * 2.4;
+      vec2 mouseP = vec2((u_mouse.x - 0.5) * aspect + 0.5, u_mouse.y) * 2.4;
       float mouseDist = distance(p, mouseP);
       float mousePull = exp(-mouseDist * mouseDist * 1.1);
       p += normalize(p - mouseP + 0.0001) * mousePull * 0.18;
@@ -1656,8 +1658,15 @@ function initShaderBackground() {
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      float edgeFade = smoothstep(0.0, 0.45, uv.x) * smoothstep(1.0, 0.55, uv.x);
-      float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.5, uv.y);
+      // Safe, forward math that opens the cloud to the edges automatically
+      float fadeLeft = smoothstep(0.0, 0.15, uv.x);
+      float fadeRight = 1.0 - smoothstep(0.85, 1.0, uv.x);
+      float edgeFade = fadeLeft * fadeRight;
+
+      float fadeBottom = smoothstep(0.0, 0.3, uv.y);
+      float fadeTop = 1.0 - smoothstep(0.65, 1.0, uv.y);
+      float vFade = fadeBottom * fadeTop;
+
       float alpha = 0.5 * edgeFade * vFade;
 
       gl_FragColor = vec4(color * alpha, alpha);
