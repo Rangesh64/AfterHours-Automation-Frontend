@@ -1658,7 +1658,7 @@ function initShaderBackground() {
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      float edgeFade = smoothstep(0.0, 0.15, uv.x) * smoothstep(0.0, 0.15, 1.0 - uv.x);
+      float edgeFade = 1.0;
       float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(0.0, 0.5, 1.0 - uv.y);
 
       float alpha = 0.5 * edgeFade * vFade;
