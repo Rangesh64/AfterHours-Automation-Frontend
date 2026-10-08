@@ -2724,32 +2724,50 @@ footer {
 .footer-link-highlight:hover { color: #ffffff; text-decoration: underline; }
 
 /* ==========================================================================
-   STANDARD LAPTOP ADAPTER (13" & 14" screens, 901px to 1400px)
+   STANDARD LAPTOP ADAPTER (13" & 14" screens at 100% default zoom)
    ========================================================================== */
-@media screen and (min-width: 901px) and (max-width: 1400px) {
+@media screen and (min-width: 901px) and (max-width: 1440px) {
+  /* Aggressively compress Navbar to fit all links and buttons safely */
   .navbar {
-    padding: 14px 3%;
-    gap: 12px;
+    padding: 12px 2%;
+    gap: 8px;
   }
-  .logo { font-size: 1.05rem; }
-  .nav-links { gap: 10px; }
-  .nav-links a { font-size: 0.8rem; }
-  .btn { padding: 10px 20px; font-size: 0.85rem; }
+  .logo { 
+    font-size: 0.95rem; 
+    gap: 6px; 
+  }
+  .logo-knot-svg {
+    width: 40px;
+    height: 40px;
+  }
+  .nav-links { 
+    gap: 12px; 
+  }
+  .nav-links a { 
+    font-size: 0.72rem;
+  }
+  .btn { 
+    padding: 8px 16px; 
+    font-size: 0.75rem; 
+  }
+  .btn-outline.nav-btn {
+    padding: 6px 12px;
+  }
   
+  /* Scale down the rest of the site to match the 100% default laptop view */
   .hero { padding: 120px 4% 80px 4%; }
-  h1 { font-size: clamp(2.2rem, 3.5vw, 3.2rem); }
-  .hero-subtext { font-size: 1.05rem; }
+  h1 { font-size: clamp(2rem, 3vw, 2.8rem); }
+  .hero-subtext { font-size: 0.95rem; }
   
-  .section-header h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
+  .section-header h2 { font-size: clamp(1.5rem, 2vw, 2rem); }
   
   .pricing-cards-grid, .card-grid, .why-grid-3d { gap: 16px; }
-  .glass-card, .step-card, .pricing-card { padding: 24px 20px; }
-  .stat-glass-card .stat-number { font-size: 2.6rem; }
+  .glass-card, .step-card, .pricing-card { padding: 20px 16px; }
+  .stat-glass-card .stat-number { font-size: 2.2rem; }
   
   .dash-main-split, .calc-grid { gap: 20px; }
-  .voice-card-container, .calc-card, .dashboard-shell { padding: 32px; }
+  .voice-card-container, .calc-card, .dashboard-shell { padding: 24px; }
 }
-
 /* DEDICATED EXTREME-MOBILE SCALING */
 @media (max-width: 900px) {
   * { cursor: auto !important; }
