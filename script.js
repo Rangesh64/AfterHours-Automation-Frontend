@@ -1658,14 +1658,8 @@ function initShaderBackground() {
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      // Safe, forward math that opens the cloud to the edges automatically
-      float fadeLeft = smoothstep(0.0, 0.15, uv.x);
-      float fadeRight = 1.0 - smoothstep(0.85, 1.0, uv.x);
-      float edgeFade = fadeLeft * fadeRight;
-
-      float fadeBottom = smoothstep(0.0, 0.3, uv.y);
-      float fadeTop = 1.0 - smoothstep(0.65, 1.0, uv.y);
-      float vFade = fadeBottom * fadeTop;
+      float edgeFade = smoothstep(0.0, 0.15, uv.x) * smoothstep(0.0, 0.15, 1.0 - uv.x);
+      float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(0.0, 0.5, 1.0 - uv.y);
 
       float alpha = 0.5 * edgeFade * vFade;
 
