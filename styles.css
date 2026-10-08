@@ -2724,14 +2724,30 @@ footer {
 .footer-link-highlight:hover { color: #ffffff; text-decoration: underline; }
 
 /* ==========================================================================
-   OLDER SCREEN RESOLUTION ADAPTER (Applies ONLY to smaller/older laptop displays)
+   STANDARD LAPTOP ADAPTER (13" & 14" screens, 901px to 1400px)
    ========================================================================== */
-@media screen and (min-width: 901px) and (max-width: 1400px), screen and (min-width: 901px) and (max-height: 800px) {
-  body {
-    zoom: 0.85;
-    -moz-transform: scale(0.85);
-    -moz-transform-origin: top center;
+@media screen and (min-width: 901px) and (max-width: 1400px) {
+  .navbar {
+    padding: 14px 3%;
+    gap: 12px;
   }
+  .logo { font-size: 1.05rem; }
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 0.8rem; }
+  .btn { padding: 10px 20px; font-size: 0.85rem; }
+  
+  .hero { padding: 120px 4% 80px 4%; }
+  h1 { font-size: clamp(2.2rem, 3.5vw, 3.2rem); }
+  .hero-subtext { font-size: 1.05rem; }
+  
+  .section-header h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
+  
+  .pricing-cards-grid, .card-grid, .why-grid-3d { gap: 16px; }
+  .glass-card, .step-card, .pricing-card { padding: 24px 20px; }
+  .stat-glass-card .stat-number { font-size: 2.6rem; }
+  
+  .dash-main-split, .calc-grid { gap: 20px; }
+  .voice-card-container, .calc-card, .dashboard-shell { padding: 32px; }
 }
 
 /* DEDICATED EXTREME-MOBILE SCALING */
