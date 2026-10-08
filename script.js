@@ -1629,11 +1629,9 @@ function initShaderBackground() {
       return value;
     }
 
-   void main() {
+void main() {
       vec2 uv = vUv;
       float aspect = u_resolution.x / u_resolution.y;
-      
-      // Restored to infinite coordinate space so it never boxes in
       vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
       p.y += u_scroll;
       float t = u_time * 0.08;
@@ -1658,16 +1656,8 @@ function initShaderBackground() {
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      // STRICTLY FORWARD MATH FOR FADES (Foolproof for all GPUs)
-      // Opens the cloud to the edges instead of choking it at 55%
-      float fadeLeft = smoothstep(0.0, 0.05, uv.x);
-      float fadeRight = 1.0 - smoothstep(0.95, 1.0, uv.x);
-      float edgeFade = fadeLeft * fadeRight;
-
-      float fadeBottom = smoothstep(0.0, 0.3, uv.y);
-      float fadeTop = 1.0 - smoothstep(0.5, 1.0, uv.y);
-      float vFade = fadeBottom * fadeTop;
-
+      float edgeFade = smoothstep(0.0, 0.45, uv.x) * smoothstep(1.0, 0.55, uv.x);
+      float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.5, uv.y);
       float alpha = 0.5 * edgeFade * vFade;
 
       gl_FragColor = vec4(color * alpha, alpha);
