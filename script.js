@@ -1629,14 +1629,19 @@ function initShaderBackground() {
       return value;
     }
 
-void main() {
+    void main() {
       vec2 uv = vUv;
       float aspect = u_resolution.x / u_resolution.y;
-      vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
+      vec2 p = vec2((uv.x - 0.5) * aspect + 0.5, uv.y) * 2.4;
+      // Slow vertical drift tied to scroll position — reads as the flow
+      // itself moving through the page rather than a fixed wallpaper.
       p.y += u_scroll;
       float t = u_time * 0.08;
 
-      vec2 mouseP = vec2(u_mouse.x * aspect, u_mouse.y) * 2.4;
+      // Gentle pull of the flow field toward the cursor: a soft, localized
+      // displacement (never a hard swirl) so the surface visibly answers
+      // the pointer without turning into a gimmick.
+      vec2 mouseP = vec2((u_mouse.x - 0.5) * aspect + 0.5, u_mouse.y) * 2.4;
       float mouseDist = distance(p, mouseP);
       float mousePull = exp(-mouseDist * mouseDist * 1.1);
       p += normalize(p - mouseP + 0.0001) * mousePull * 0.18;
@@ -1645,6 +1650,11 @@ void main() {
       vec2 r = vec2(fbm(p + 3.2 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p + 3.2 * q + vec2(8.3, 2.8) + t * 0.5));
       float f = fbm(p + 3.2 * r);
 
+      // A single deep, jewel-toned sapphire blue — not a second competing
+      // hue — varying in depth across the flow field and over time,
+      // sitting on a near-black base so most of the canvas stays dark and
+      // reads as considered rather than a neon wash. One disciplined
+      // colour, deepened, reads as private-bank premium.
       vec3 deepColor = vec3(0.006, 0.01, 0.022);
       vec3 midBlue = vec3(0.231, 0.51, 0.965);
       vec3 brightBlue = vec3(0.376, 0.647, 0.98);
@@ -1653,16 +1663,20 @@ void main() {
 
       vec3 color = mix(deepColor, vividColor * 0.4, clamp(f * 1.1, 0.0, 1.0));
       color = mix(color, vividColor, clamp(pow(f, 4.6) * 1.8, 0.0, 1.0));
+      // A rare, subtle white glint only at the very peak of the flow —
+      // never a full white-hot core, kept quiet so it reads as a glint
+      // of light rather than a second bright colour.
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
+      // A soft blue-white bloom of light right at the cursor.
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      float edgeFade = smoothstep(0.0, 0.45, uv.x) * smoothstep(1.0, 0.55, uv.x);
+      float edgeFade = smoothstep(0.0, 0.15, uv.x) * smoothstep(1.0, 0.85, uv.x);
       float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.5, uv.y);
       float alpha = 0.5 * edgeFade * vFade;
 
       gl_FragColor = vec4(color * alpha, alpha);
     }
-   ;
+  `;
 
   function compileShader(type, source) {
     const shader = gl.createShader(type);
