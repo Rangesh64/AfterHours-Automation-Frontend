@@ -1632,16 +1632,11 @@ function initShaderBackground() {
     void main() {
       vec2 uv = vUv;
       float aspect = u_resolution.x / u_resolution.y;
-      vec2 p = vec2((uv.x - 0.5) * aspect + 0.5, uv.y) * 2.4;
-      // Slow vertical drift tied to scroll position — reads as the flow
-      // itself moving through the page rather than a fixed wallpaper.
+      vec2 p = vec2(uv.x * aspect, uv.y) * 2.4;
       p.y += u_scroll;
       float t = u_time * 0.08;
 
-      // Gentle pull of the flow field toward the cursor: a soft, localized
-      // displacement (never a hard swirl) so the surface visibly answers
-      // the pointer without turning into a gimmick.
-      vec2 mouseP = vec2((u_mouse.x - 0.5) * aspect + 0.5, u_mouse.y) * 2.4;
+      vec2 mouseP = vec2(u_mouse.x * aspect, u_mouse.y) * 2.4;
       float mouseDist = distance(p, mouseP);
       float mousePull = exp(-mouseDist * mouseDist * 1.1);
       p += normalize(p - mouseP + 0.0001) * mousePull * 0.18;
@@ -1650,11 +1645,6 @@ function initShaderBackground() {
       vec2 r = vec2(fbm(p + 3.2 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p + 3.2 * q + vec2(8.3, 2.8) + t * 0.5));
       float f = fbm(p + 3.2 * r);
 
-      // A single deep, jewel-toned sapphire blue — not a second competing
-      // hue — varying in depth across the flow field and over time,
-      // sitting on a near-black base so most of the canvas stays dark and
-      // reads as considered rather than a neon wash. One disciplined
-      // colour, deepened, reads as private-bank premium.
       vec3 deepColor = vec3(0.006, 0.01, 0.022);
       vec3 midBlue = vec3(0.231, 0.51, 0.965);
       vec3 brightBlue = vec3(0.376, 0.647, 0.98);
@@ -1663,14 +1653,10 @@ function initShaderBackground() {
 
       vec3 color = mix(deepColor, vividColor * 0.4, clamp(f * 1.1, 0.0, 1.0));
       color = mix(color, vividColor, clamp(pow(f, 4.6) * 1.8, 0.0, 1.0));
-      // A rare, subtle white glint only at the very peak of the flow —
-      // never a full white-hot core, kept quiet so it reads as a glint
-      // of light rather than a second bright colour.
       color = mix(color, vec3(1.0), clamp(pow(f, 8.5) * 1.4, 0.0, 1.0));
-      // A soft blue-white bloom of light right at the cursor.
       color += mix(vec3(1.0), midBlue, 0.5) * mousePull * 0.14;
 
-      float edgeFade = smoothstep(0.0, 0.15, uv.x) * smoothstep(1.0, 0.85, uv.x);
+      float edgeFade = smoothstep(0.0, 0.45, uv.x) * smoothstep(1.0, 0.55, uv.x);
       float vFade = smoothstep(0.0, 0.3, uv.y) * smoothstep(1.0, 0.5, uv.y);
       float alpha = 0.5 * edgeFade * vFade;
 
@@ -1704,9 +1690,6 @@ function initShaderBackground() {
       return;
     }
 
-    // A single triangle whose corners sit outside [-1, 1] so it still
-    // covers the whole clip-space rectangle after rasterization — the
-    // standard full-screen-pass trick, no separate quad/index buffer.
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -1723,10 +1706,6 @@ function initShaderBackground() {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    // Cap the render resolution — a full-viewport fragment shader with a
-    // domain-warped noise field is real GPU work; rendering it at native
-    // retina pixel ratios buys invisible sharpness at a real frame-time
-    // cost. 1.25 keeps it crisp on ordinary screens without paying for it.
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
 
     function resize() {
@@ -1742,10 +1721,6 @@ function initShaderBackground() {
     resize();
     window.addEventListener('resize', resize);
 
-    // Cursor position, eased toward its target each frame rather than
-    // snapping straight to it — the surface visibly answers the pointer
-    // without ever feeling twitchy. Starts centered so nothing jumps
-    // before the first mousemove.
     let mouseTargetX = 0.5;
     let mouseTargetY = 0.5;
     let mouseX = 0.5;
@@ -1792,7 +1767,6 @@ function initShaderBackground() {
     console.warn('[shader-background] setup failed:', err);
   }
 }
-
 // Hero headline word-reveal — a calm, staggered per-word entrance rather
 // than the whole line just fading in as one block. Pure CSS animation
 // driven by a --word-index custom property per word; deliberately NOT
