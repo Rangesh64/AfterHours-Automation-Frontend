@@ -14,38 +14,19 @@ const currencyRates = { USD: 1, EUR: 0.92, INR: 83.5 };
 
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
 
-// Desktop Smart Mailto Handler (Gmail Web Compose Fallback for Desktop)
+// Universal Scheduling Handler (Replaces ONLY Demo links per Audit AH-FUNC-03)
 function initMailtoFallback() {
-  const mailtoLinks = document.querySelectorAll('a[href^="mailto:"]');
-  if (!mailtoLinks.length) return;
+  // Only target mailto links that explicitly include "Demo" in the subject line
+  const demoLinks = document.querySelectorAll('a[href*="Demo%20Request"]');
+  if (!demoLinks.length) return;
 
-  mailtoLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      if (!isMobile) {
-        e.preventDefault();
-        const href = link.getAttribute('href');
-        
-        const emailMatch = href.match(/^mailto:([^?]+)/);
-        const email = emailMatch ? emailMatch[1] : 'afterhoursautomation714@gmail.com';
-        
-        let subject = "Private Demo Request - AfterHours Automation";
-        let body = "Hi AfterHours Team,\n\nI am interested in learning more about your 24/7 Voice AI Receptionist.";
-        
-        if (href.includes('?')) {
-          const queryString = href.split('?')[1];
-          const urlParams = new URLSearchParams(queryString);
-          if (urlParams.has('subject')) subject = urlParams.get('subject');
-          if (urlParams.has('body')) body = urlParams.get('body');
-        }
-
-        const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.open(gmailComposeUrl, '_blank');
-
-        setTimeout(() => {
-          window.location.href = href;
-        }, 300);
-      }
-    });
+  demoLinks.forEach(link => {
+    link.setAttribute('href', 'https://cal.com/afterhoursautomation-6ssdyl/demo');
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener noreferrer');
+    
+    const newLink = link.cloneNode(true);
+    link.parentNode.replaceChild(newLink, link);
   });
 }
 
