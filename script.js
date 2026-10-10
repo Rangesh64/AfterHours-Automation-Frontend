@@ -1022,7 +1022,11 @@ function initScrollReveals() {
 
 // Dynamic Counter Animation
 function animateCounter(element) {
-  if (element.dataset.started === "true") return;
+  // Cancel any existing animation frame running on this element to fix UI hang
+  if (element.dataset.rafId) {
+    cancelAnimationFrame(parseInt(element.dataset.rafId, 10));
+  }
+  
   element.dataset.started = "true";
 
   const target = parseFloat(element.dataset.value);
@@ -1031,7 +1035,7 @@ function animateCounter(element) {
   const prefix = element.dataset.prefix || '';
   const suffix = element.dataset.suffix || '';
   const decimals = parseInt(element.dataset.decimals || '0', 10);
-  const duration = 1800;
+  const duration = 800; // Sped up from 1800 to feel much snappier when clicking steppers
   const startTime = performance.now();
 
   function updateCount(currentTime) {
@@ -1044,13 +1048,15 @@ function animateCounter(element) {
     element.innerHTML = `${prefix}${currentValue}${suffix}`;
 
     if (progress < 1) {
-      requestAnimationFrame(updateCount);
+      element.dataset.rafId = requestAnimationFrame(updateCount);
     } else {
       element.innerHTML = `${prefix}${target.toFixed(decimals)}${suffix}`;
+      element.dataset.started = "false";
+      element.dataset.rafId = "";
     }
   }
 
-  requestAnimationFrame(updateCount);
+  element.dataset.rafId = requestAnimationFrame(updateCount);
 }
 
 // Process Switcher
