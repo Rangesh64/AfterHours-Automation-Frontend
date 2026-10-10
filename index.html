@@ -1193,11 +1193,11 @@
           <input type="password" id="login-password" placeholder="••••••••••••" required />
         </div>
 
-        <div class="form-options">
+       <div class="form-options">
           <label class="remember-me">
             <input type="checkbox" checked /> Remember session
           </label>
-          <a href="#" onclick="alert('Password reset instructions sent to registered account administrator.'); return false;" class="forgot-link">Forgot password?</a>
+          <span class="forgot-link" style="cursor: not-allowed; opacity: 0.6;" title="Password recovery disabled pending admin verification.">Forgot password?</span>
         </div>
 
         <button type="submit" id="btn-submit-login" class="btn btn-shimmer-trigger modal-submit-btn">
