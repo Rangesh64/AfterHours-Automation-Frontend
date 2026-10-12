@@ -1245,65 +1245,23 @@ function initLoginModal() {
   }
 }
 
-// Landing Page Interactive Simulator
-function initDashboardSimulator() {
-  const isDashboard = window.location.pathname.includes('dashboard.html');
-  if (isDashboard) return;
-
-  const feed = document.getElementById('activity-feed');
-  const activities = [
-    { time: 'Just now', text: 'Inbound call answered by Voice AI from +1 (555) 019-2831' },
-    { time: '2s ago', text: 'Caller intake details & address logged' },
-    { time: '14s ago', text: 'WhatsApp appointment confirmation dispatched' },
-    { time: '1m ago', text: 'Synced lead entry to CRM' }
-  ];
-
-  if (feed) {
-    feed.innerHTML = activities.map(a => `
-      <div class="feed-row">
-        <span>${a.text}</span>
-        <span style="color:var(--text-muted);">${a.time}</span>
-      </div>
-    `).join('');
-  }
-
-  const btnSim = document.getElementById('btn-trigger-sim');
-  const phoneInput = document.getElementById('sim-phone');
-  
-  if (btnSim && phoneInput) {
-    btnSim.addEventListener('click', () => {
-      const phoneVal = phoneInput.value.txt || phoneInput.value.trim() || '+1 (555) 019-2831';
-      
-      const valLeads = document.getElementById('val-leads');
-      const valCalls = document.getElementById('val-calls');
-      if (valLeads) {
-        const curL = parseInt(valLeads.dataset.value || valLeads.textContent, 10) + 1;
-        valLeads.dataset.value = curL;
-        valLeads.textContent = curL;
-      }
-      if (valCalls) {
-        const curC = parseInt(valCalls.dataset.value || valCalls.textContent, 10) + 1;
-        valCalls.dataset.value = curC;
-        valCalls.textContent = curC;
-      }
-
-      const simInbound = document.getElementById('sim-inbound-text');
-      const simOutbound = document.getElementById('sim-outbound-text');
-      if (simInbound) simInbound.textContent = `Inbound call received from ${phoneVal}`;
-      if (simOutbound) simOutbound.textContent = `"Hello! Thanks for calling Apex Enterprises. I am your 24/7 AI Receptionist. I can answer your questions and book a consultation for you right now."`;
-
-      const newRow = document.createElement('div');
-      newRow.className = 'feed-row';
-      newRow.innerHTML = `<span>Inbound call answered from ${phoneVal}</span><span style="color:var(--cyan-accent);">Just now</span>`;
-      if (feed) feed.prepend(newRow);
-    });
-  }
-}
-
 // Live Dashboard Metrics Fetcher for dashboard.html
 async function initLiveDashboard() {
   const isDashboard = window.location.pathname.includes('dashboard.html');
   if (!isDashboard) return;
+
+  // DOM-XSS SANITIZER (Audit Fix AH-SEC-02)
+  // Converts dangerous characters into safe HTML entities so malicious code cannot execute.
+  const sanitize = (str) => {
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag]));
+  };
 
   const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
   const token = localStorage.getItem('token') || session.token;
@@ -1338,13 +1296,13 @@ async function initLiveDashboard() {
         const sidebarBadgeEl = document.getElementById('sub-sidebar-badge');
         const sidebarDaysEl = document.getElementById('sub-sidebar-days');
 
-        if (planEl) planEl.textContent = data.subscription.plan_name;
-        if (cycleEl) cycleEl.textContent = data.subscription.billing_cycle;
-        if (daysEl) daysEl.textContent = `${data.subscription.days_remaining} Days Remaining`;
-        if (renewalEl) renewalEl.textContent = data.subscription.renewal_date;
-        if (capacityEl) capacityEl.textContent = data.subscription.capacity;
-        if (sidebarBadgeEl) sidebarBadgeEl.textContent = data.subscription.plan_name;
-        if (sidebarDaysEl) sidebarDaysEl.textContent = `${data.subscription.days_remaining} Days Remaining`;
+        if (planEl) planEl.textContent = sanitize(data.subscription.plan_name);
+        if (cycleEl) cycleEl.textContent = sanitize(data.subscription.billing_cycle);
+        if (daysEl) daysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Remaining`;
+        if (renewalEl) renewalEl.textContent = sanitize(data.subscription.renewal_date);
+        if (capacityEl) capacityEl.textContent = sanitize(data.subscription.capacity);
+        if (sidebarBadgeEl) sidebarBadgeEl.textContent = sanitize(data.subscription.plan_name);
+        if (sidebarDaysEl) sidebarDaysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Remaining`;
       }
 
       // 2. Real-Time Credit Balance Rendering
@@ -1385,7 +1343,6 @@ async function initLiveDashboard() {
         }
       };
 
-      // Match remaining 4 KPI cards
       const otherCards = Array.from(cards).filter(c => !c.classList.contains('credit-balance-card'));
       if (otherCards[0]) updateCardCount(otherCards[0], totalLeadsCount);
       if (otherCards[1]) updateCardCount(otherCards[1], activeCallsCount);
@@ -1403,7 +1360,6 @@ async function initLiveDashboard() {
         }
       }
 
-      // Dynamic Percentage Sub-label Bindings
       const dispatchRate = activeCallsCount > 0 ? Math.min(100, Math.round((whatsappCount / activeCallsCount) * 100)) : (whatsappCount > 0 ? 100 : 0);
       const recoveryRate = totalLeadsCount > 0 ? Math.min(100, Math.round(((whatsappCount + activeCallsCount) / (totalLeadsCount * 1.2 || 1)) * 100)) : 0;
 
@@ -1422,7 +1378,7 @@ async function initLiveDashboard() {
         engagementBadge.textContent = `${dispatchRate}% Direct Engagement`;
       }
 
-      // 4. Intercepts Log Table
+      // 4. Intercepts Log Table (Sanitized)
       const logTbody = document.getElementById('intercept-log-tbody');
       if (logTbody) {
         if (interceptsList.length > 0) {
@@ -1438,10 +1394,10 @@ async function initLiveDashboard() {
 
             return `
               <tr>
-                <td><strong>${log.contact || log.lead_contact || log.user_email || '+1 (555) 000-0000'}</strong></td>
-                <td>${timeDisplay}</td>
-                <td>${log.channels || 'WhatsApp + Email'}</td>
-                <td><span class="status-pill ${pillClass}">${outcome}</span></td>
+                <td><strong>${sanitize(log.contact || log.lead_contact || log.user_email || '+1 (555) 000-0000')}</strong></td>
+                <td>${sanitize(timeDisplay)}</td>
+                <td>${sanitize(log.channels || 'WhatsApp + Email')}</td>
+                <td><span class="status-pill ${sanitize(pillClass)}">${sanitize(outcome)}</span></td>
               </tr>
             `;
           }).join('');
@@ -1456,7 +1412,7 @@ async function initLiveDashboard() {
         }
       }
 
-      // 5. Populate Passbook Transaction History Table
+      // 5. Populate Passbook Transaction History Table (Sanitized)
       const ledgerTbody = document.getElementById('credits-ledger-tbody');
       if (ledgerTbody) {
         const transList = Array.isArray(data.creditTransactions) ? data.creditTransactions : [];
@@ -1468,10 +1424,10 @@ async function initLiveDashboard() {
 
             return `
               <tr>
-                <td>${timeStr}</td>
-                <td><strong>${tx.action_type || 'USAGE'}</strong></td>
-                <td>${tx.description || 'Service Execution'}</td>
-                <td><strong style="color: #c59b27;">${tx.amount} Credits</strong></td>
+                <td>${sanitize(timeStr)}</td>
+                <td><strong>${sanitize(tx.action_type || 'USAGE')}</strong></td>
+                <td>${sanitize(tx.description || 'Service Execution')}</td>
+                <td><strong style="color: #c59b27;">${sanitize(tx.amount)} Credits</strong></td>
               </tr>
             `;
           }).join('');
@@ -1486,61 +1442,60 @@ async function initLiveDashboard() {
         }
       }
 
-      // 6. Dynamic Google Sheets Rendering
+      // 6. Dynamic Google Sheets Rendering (Sanitized)
       if (data.sheets) {
-        // Tab 2: Voice AI Call Intercept Logs
         const voiceTbody = document.getElementById('voice-logs-tbody');
         if (voiceTbody && Array.isArray(data.sheets.voice) && data.sheets.voice.length > 1) {
           const rows = data.sheets.voice.slice(1);
           voiceTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${r[0] || '+1 (555) 000-0000'}</strong></td>
-              <td>${r[1] || '1m 00s'}</td>
-              <td>${r[2] || 'Call summary intake logged'}</td>
-              <td>${r[3] || 'Recently'}</td>
-              <td><span class="status-pill state-secured-luxury">${r[4] || 'COMPLETED'}</span></td>
+              <td><strong>${sanitize(r[0] || '+1 (555) 000-0000')}</strong></td>
+              <td>${sanitize(r[1] || '1m 00s')}</td>
+              <td>${sanitize(r[2] || 'Call summary intake logged')}</td>
+              <td>${sanitize(r[3] || 'Recently')}</td>
+              <td><span class="status-pill state-secured-luxury">${sanitize(r[4] || 'COMPLETED')}</span></td>
             </tr>
           `).join('');
         }
 
-        // Tab 3: WhatsApp Interactive Dispatch Logs
         const waTbody = document.getElementById('whatsapp-logs-tbody');
         if (waTbody && Array.isArray(data.sheets.whatsapp) && data.sheets.whatsapp.length > 1) {
           const rows = data.sheets.whatsapp.slice(1);
           waTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${r[0] || '+1 (555) 000-0000'}</strong></td>
-              <td>${r[1] || 'Booking Confirmation & Location Pin'}</td>
-              <td>${r[2] || 'Just now'}</td>
-              <td>${r[3] || 'Recently'}</td>
+              <td><strong>${sanitize(r[0] || '+1 (555) 000-0000')}</strong></td>
+              <td>${sanitize(r[1] || 'Booking Confirmation & Location Pin')}</td>
+              <td>${sanitize(r[2] || 'Just now')}</td>
+              <td>${sanitize(r[3] || 'Recently')}</td>
             </tr>
           `).join('');
         }
 
-        // Tab 4: Automated Email Sequence Logs
         const emailTbody = document.getElementById('email-logs-tbody');
         if (emailTbody && Array.isArray(data.sheets.email) && data.sheets.email.length > 1) {
           const rows = data.sheets.email.slice(1);
           emailTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${r[0] || 'lead@domain.com'}</strong></td>
-              <td>${r[1] || 'Appointment Booking Confirmation'}</td>
-              <td><span class="status-pill state-secured-luxury">${r[2] || 'Confirmation Mail'}</span></td>
-              <td>${r[3] || 'Just now'}</td>
+              <td><strong>${sanitize(r[0] || 'lead@domain.com')}</strong></td>
+              <td>${sanitize(r[1] || 'Appointment Booking Confirmation')}</td>
+              <td><span class="status-pill state-secured-luxury">${sanitize(r[2] || 'Confirmation Mail')}</span></td>
+              <td>${sanitize(r[3] || 'Just now')}</td>
             </tr>
           `).join('');
         }
       }
 
-      // 7. Activity Feed Preview
+      // 7. Activity Feed Preview (Sanitized)
       const feed = document.getElementById('activity-feed') || document.querySelector('.activity-log, .feed-container, .luxury-card-feed');
       if (feed && interceptsList.length > 0) {
-        feed.innerHTML = interceptsList.map(log => `
+        feed.innerHTML = interceptsList.map(log => {
+          const timeDisplay = log.created_at ? new Date(log.created_at).toLocaleTimeString() : 'Recent';
+          return `
           <div class="feed-row" style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-            <span>${log.action || log.message || log.outcome || log.channels || 'Inquiry Logged'}</span>
-            <span style="color:var(--text-muted, #888);">${log.created_at ? new Date(log.created_at).toLocaleTimeString() : 'Recent'}</span>
+            <span>${sanitize(log.action || log.message || log.outcome || log.channels || 'Inquiry Logged')}</span>
+            <span style="color:var(--text-muted, #888);">${sanitize(timeDisplay)}</span>
           </div>
-        `).join('');
+        `}).join('');
       }
     }
   } catch (err) {
