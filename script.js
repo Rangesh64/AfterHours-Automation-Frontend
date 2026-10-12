@@ -1,7 +1,7 @@
 /**
  * AfterHours Automation - Max-Intelligence RaSH Assistant & Live Console Bridge
  */
-window.RAZORPAY_KEY_ID = "rzp_live_TaO8Lf925G4J84";
+window.RAZORPAY_KEY_ID = "rzp_live_TnAGzb4Izo5NKS";
 let targetStage = 1;
 let workflowInterval = null;
 let workflowStarted = false;
