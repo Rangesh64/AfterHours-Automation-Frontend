@@ -591,41 +591,76 @@
 
         requestAnimationFrame(updateCount);
       });
-      // Dashboard Top-Up Checkout Handler with 2% Convenience Fee
+      // SECURE Dashboard Top-Up Checkout Handler (Audit Fix AH-SEC-01)
       document.querySelectorAll('.dash-topup-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', async (e) => {
           e.preventDefault();
           const sku = btn.dataset.sku;
-          const base = parseFloat(btn.dataset.base || '0');
-          const fee = Math.round(base * 0.024);
-          const total = base + fee;
           const userEmail = sessionData?.email || 'admin@enterprise.com';
 
-          console.log(`[DASHBOARD TOPUP] SKU: ${sku} | Base: ₹${base} | Fee: ₹${fee} | Total: ₹${total}`);
+          console.log(`[DASHBOARD TOPUP SECURE] Initiating checkout for SKU: ${sku}`);
+          
+          try {
+            const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
+              ? API_CONFIG.BASE_URL 
+              : 'https://afterhours-backend-i9nc.onrender.com/api';
 
-        if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
-         const options = {
-           key: window.RAZORPAY_KEY_ID,
-           amount: total * 100, // Amount in paise (includes 2.40% fee)
-           currency: "INR",
-           name: "AfterHours Automation",
-           description: `Credit Wallet Recharge - ${sku}`,
-           handler: function (response) {
-             alert(`Top-Up Successful! Payment ID: ${response.razorpay_payment_id}`);
-             console.log("[DASHBOARD RAZORPAY SUCCESS]", response);
-           },
-           theme: {
-             color: "#c59b27"
-           }
-         };
-         const rzp = new Razorpay(options);
-         rzp.open();
-       } else {
-         alert("Razorpay SDK not loaded. Please check your internet connection.");
-       }
+            // 1. Ask backend to mathematically generate the price and order ID
+            const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sku: sku })
+            });
+
+            if (!orderRes.ok) throw new Error("Failed to generate secure order");
+            const orderData = await orderRes.json();
+
+            if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
+              const options = {
+                key: window.RAZORPAY_KEY_ID,
+                amount: orderData.amount, // Now securely fetched from backend
+                currency: orderData.currency,
+                name: "AfterHours Automation",
+                description: `Credit Wallet Recharge - ${sku}`,
+                order_id: orderData.id, // The crucial backend Order ID
+                handler: async function (response) {
+                  // 2. Mathematically verify the successful payment signature
+                  const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature
+                    })
+                  });
+                  
+                  const verifyData = await verifyRes.json();
+                  if (verifyData.success) {
+                    alert(`Top-Up Successful & Verified! Payment ID: ${response.razorpay_payment_id}`);
+                    window.location.reload(); // Reload to fetch fresh credits
+                  } else {
+                    alert("Payment verification failed! Potential tampering detected.");
+                  }
+                },
+                prefill: {
+                  email: userEmail
+                },
+                theme: {
+                  color: "#c59b27"
+                }
+              };
+              const rzp = new Razorpay(options);
+              rzp.open();
+            } else {
+              alert("Razorpay SDK not loaded. Please check your internet connection.");
+            }
+          } catch (error) {
+            console.error("[CHECKOUT ERROR]", error);
+            alert("Error initiating secure checkout. Please try again.");
+          }
         });
       });
-    });
   </script>
   <script src="api-config.js"></script>
   <script src="script.js"></script>
