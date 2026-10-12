@@ -1195,7 +1195,7 @@ function initLoginModal() {
         submitBtn.disabled = true;
       }
 
-      // Live Render Backend API Authentication
+    // Live Render Backend API Authentication
       try {
         const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
           ? API_CONFIG.BASE_URL 
@@ -1204,21 +1204,20 @@ function initLoginModal() {
         const res = await fetch(`${baseUrl}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          credentials: 'include', // <--- TELLS BROWSER TO RECEIVE THE SECURE COOKIE
           body: JSON.stringify({ email: emailVal, password: passwordVal })
         });
 
         const data = await res.json();
-        const realToken = data.token || data.session?.token || data.access_token;
 
-        if (res.ok && realToken) {
+        if (res.ok) {
           const userEmail = data.user?.email || data.email || emailVal;
 
-          localStorage.setItem('token', realToken);
+          // Token is now secured by the browser cookie. Only save UI session state here.
           localStorage.setItem('userEmail', userEmail);
           localStorage.setItem('afterhours_session', JSON.stringify({
             email: userEmail,
-            authenticated: true,
-            token: realToken
+            authenticated: true
           }));
 
           window.location.href = 'dashboard.html';
