@@ -1262,8 +1262,7 @@ async function initLiveDashboard() {
     }[tag]));
   };
 
-  const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
-  const token = localStorage.getItem('token') || session.token;
+const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
   const userEmail = localStorage.getItem('userEmail') || session.email || 'rangeshmishra9@gmail.com';
 
   try {
@@ -1274,14 +1273,13 @@ async function initLiveDashboard() {
     const response = await fetch(`${baseUrl}/dashboard/data`, {
       method: 'GET',
       headers: {
-        'Authorization': `Bearer ${token || ''}`,
         'Content-Type': 'application/json',
         'x-user-email': userEmail
-      }
+      },
+      credentials: 'include' // <--- AUTOMATICALLY SENDS THE SECURE COOKIE
     });
 
     if (!response.ok) return;
-
     const data = await response.json();
 
     if (data) {
