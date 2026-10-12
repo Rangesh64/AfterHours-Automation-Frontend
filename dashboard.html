@@ -501,16 +501,13 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const sessionData = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
-      const token = localStorage.getItem('token') || sessionData.token;
+    const sessionData = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
       const emailDisplay = document.getElementById('user-display-email');
 
-      // Verify JWT authentication existence
-      if (!sessionData.authenticated || !token) {
+      // Verify session state (Token itself is now securely handled by the browser)
+      if (!sessionData.authenticated) {
         alert("Access Denied. Please log in.");
         localStorage.removeItem('afterhours_session');
-        localStorage.removeItem('token');
         localStorage.removeItem('userEmail');
         window.location.href = 'index.html';
         return;
@@ -520,8 +517,16 @@
         emailDisplay.textContent = sessionData.email;
       }
 
-      document.getElementById('btn-logout').addEventListener('click', () => {
+      // SECURE LOGOUT HANDLER
+      document.getElementById('btn-logout').addEventListener('click', async () => {
+        try {
+          const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
+            ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
+          await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
+        } catch (e) { console.error('Logout error', e); }
+        
         localStorage.removeItem('afterhours_session');
+        localStorage.removeItem('userEmail');
         window.location.href = 'index.html';
       });
 
