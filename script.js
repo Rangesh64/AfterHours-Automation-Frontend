@@ -1195,7 +1195,8 @@ function initLoginModal() {
         submitBtn.disabled = true;
       }
 
-    // Live Render Backend API Authentication
+      let isSuccess = false; // Flag to stop mobile redirect cancellation
+
       try {
         const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
           ? API_CONFIG.BASE_URL 
@@ -1204,12 +1205,11 @@ function initLoginModal() {
         const res = await fetch(`${baseUrl}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          credentials: 'include', // <--- TELLS BROWSER TO RECEIVE THE SECURE COOKIE
+          credentials: 'include',
           body: JSON.stringify({ email: emailVal, password: passwordVal })
         });
 
         const data = await res.json();
-
         const realToken = data.token || data.session?.token || data.access_token;
 
         if (res.ok) {
@@ -1223,7 +1223,13 @@ function initLoginModal() {
             token: realToken
           }));
 
-          window.location.href = 'dashboard.html';
+          isSuccess = true;
+          submitBtn.textContent = 'Connecting Securely...';
+          
+          // Slight delay ensures mobile browsers execute the redirect properly
+          setTimeout(() => {
+            window.location.assign('dashboard.html');
+          }, 300);
           return;
         } else {
           if (errorMsg) {
@@ -1238,7 +1244,8 @@ function initLoginModal() {
           errorMsg.classList.remove('hidden');
         }
       } finally {
-        if (submitBtn) {
+        // Only reset the button if login FAILED
+        if (submitBtn && !isSuccess) {
           submitBtn.textContent = 'Authenticate & Launch';
           submitBtn.disabled = false;
         }
