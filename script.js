@@ -1273,15 +1273,17 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
       ? API_CONFIG.BASE_URL 
       : 'https://afterhours-backend-i9nc.onrender.com/api';
 
+   const token = localStorage.getItem('token') || session.token;
+
     const response = await fetch(`${baseUrl}/dashboard/data`, {
       method: 'GET',
       headers: {
+        'Authorization': `Bearer ${token || ''}`,
         'Content-Type': 'application/json',
         'x-user-email': userEmail
       },
-      credentials: 'include' // <--- AUTOMATICALLY SENDS THE SECURE COOKIE
+      credentials: 'include'
     });
-
     if (!response.ok) return;
     const data = await response.json();
 
