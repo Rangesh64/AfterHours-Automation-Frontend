@@ -1888,7 +1888,7 @@ document.addEventListener('DOMContentLoaded', () => {
     userInterrupted = true;
   }, { passive: true });
 
-  initDashboardSimulator();
+  
   initLiveDashboard();
 });
 /* ==========================================================================
