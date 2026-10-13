@@ -504,13 +504,17 @@
     const sessionData = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
       const emailDisplay = document.getElementById('user-display-email');
 
-      // Verify session state (Token itself is now securely handled by the browser)
-      if (!sessionData.authenticated) {
+      // Verify session state
+      if (!sessionData || !sessionData.authenticated) {
         alert("Access Denied. Please log in.");
-        localStorage.removeItem('afterhours_session');
-        localStorage.removeItem('userEmail');
         window.location.href = 'index.html';
       }
+
+      const userEmail = localStorage.getItem('userEmail') || sessionData.email;
+      if (emailDisplay && userEmail) {
+        emailDisplay.textContent = userEmail;
+      }
+      
 
       if (sessionData && sessionData.email) {
         emailDisplay.textContent = sessionData.email;
