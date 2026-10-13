@@ -1210,14 +1210,17 @@ function initLoginModal() {
 
         const data = await res.json();
 
+        const realToken = data.token || data.session?.token || data.access_token;
+
         if (res.ok) {
           const userEmail = data.user?.email || data.email || emailVal;
 
-          // Token is now secured by the browser cookie. Only save UI session state here.
+          if (realToken) localStorage.setItem('token', realToken);
           localStorage.setItem('userEmail', userEmail);
           localStorage.setItem('afterhours_session', JSON.stringify({
             email: userEmail,
-            authenticated: true
+            authenticated: true,
+            token: realToken
           }));
 
           window.location.href = 'dashboard.html';
