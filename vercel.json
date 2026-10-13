@@ -21,6 +21,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "after-hours-automation.vercel.app"
+        }
+      ],
+      "destination": "https://www.afterhoursautomation.in/:path*",
+      "permanent": true
+    }
   ]
 }
-
