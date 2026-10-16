@@ -32,6 +32,67 @@
   <script src="vendor/lenis.min.js"></script>
   <!-- DEFERRED RAZORPAY TO FIX MOBILE LCP AUDIT -->
   <script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+ <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "AfterHours Automation",
+        "url": "https://www.afterhoursautomation.in/",
+        "logo": "https://www.afterhoursautomation.in/pfp.jpeg",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "contact@afterhoursautomation.in",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "name": "AfterHours Automation",
+        "url": "https://www.afterhoursautomation.in/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the Voice AI sound like a robotic automated phone system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at all. Our Voice AI Agent uses ultra-fast neural speech synthesis. It speaks with natural cadence, adapts accent inflections, handles interruptions seamlessly, and conducts realistic human conversations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the AI handle caller addresses and appointment booking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "During the call, the AI asks for and verifies caller details line-by-line. It extracts names, phone numbers, addresses, and service needs, then locks the booking directly into your calendar and dispatches a WhatsApp location pin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AfterHours integrate with my existing CRM or Google Sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We provide native sync pipelines for Salesforce, HubSpot, GoHighLevel, Google Sheets, and custom Webhooks. Every call recording, transcript, and lead card syncs in real time with zero manual data entry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the monthly subscription costs and plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our subscription tiers are tailored to your company's monthly call and lead recovery volume. To receive a customized pricing quote for your business, simply click 'Book Demo' or email us directly at afterhoursautomation714@gmail.com."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
