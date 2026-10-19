@@ -108,6 +108,21 @@
     ]
   }
   </script>
+ <!-- Conditional Google Analytics 4 Loader -->
+  <script>
+    window.GA_MEASUREMENT_ID = window.GA_MEASUREMENT_ID || ''; // Injected via Vercel / api-config.js
+    if (window.GA_MEASUREMENT_ID) {
+      var script1 = document.createElement('script');
+      script1.async = true;
+      script1.src = 'https://www.googletagmanager.com/gtag.js?id=' + window.GA_MEASUREMENT_ID;
+      document.head.appendChild(script1);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', window.GA_MEASUREMENT_ID);
+    }
+  </script>
 </head>
 <body>
 
