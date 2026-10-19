@@ -2064,34 +2064,3 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardSpotlights();
   initRaSHPricingEngine();
 });
-/**
- * 5. GOOGLE ANALYTICS 4 EVENT TRACKING
- */
-document.addEventListener('DOMContentLoaded', () => {
-  // Helper for safe GA4 event dispatch
-  function trackEvent(eventName, eventParams) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, eventParams);
-    }
-  }
-
-  // Track Book Demo Button Clicks with location parameter
-  document.querySelectorAll('a[href*="cal.com"]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      let location = 'hero';
-      if (btn.closest('footer')) location = 'footer';
-      else if (btn.closest('#exit-modal')) location = 'exit_popup';
-      else if (btn.closest('.navbar')) location = 'nav';
-
-      trackEvent('book_demo_click', { location: location });
-    });
-  });
-
-  // Track Pricing Plan Button Clicks
-  document.querySelectorAll('.pricing-buy-btn, .topup-buy-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const planName = btn.dataset.sku || 'unknown_plan';
-      trackEvent('pricing_click', { plan_name: planName });
-    });
-  });
-});
