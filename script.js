@@ -1069,12 +1069,12 @@ function initProcessSwitcher() {
     tabAfter.classList.add('active');
     tabBefore.classList.remove('active');
 
-    if (switchBadge) switchBadge.textContent = "AFTERHOURS RECOVERY PIPELINE";
-    if (switchTitle) switchTitle.textContent = "Instant Voice AI Call Answer & Direct Sync";
-    if (switchDesc) switchDesc.textContent = "Inbound call rings → Voice AI answers instantly → Collects caller name, address, and service need → WhatsApp confirmation sent & booked to CRM.";
+    if (switchBadge) switchBadge.textContent = "AFTERHOURS OPERATIONS PIPELINE";
+    if (switchTitle) switchTitle.textContent = "Instant Call Answer, Qualification & Direct Sync";
+    if (switchDesc) switchDesc.textContent = "Inbound call rings → AfterHours AI answers instantly → Qualifies lead, logs details, and schedules → Confirmation sent & synced to CRM.";
     if (valTime) { valTime.textContent = "< 1s"; valTime.className = "s-val text-cyan"; }
-    if (valRate) { valRate.textContent = "100%"; valRate.className = "s-val text-cyan"; }
-    if (valLeak) { valLeak.textContent = "0%"; valLeak.className = "s-val text-emerald"; }
+    if (valRate) { valRate.textContent = "Every Call Answered"; valRate.className = "s-val text-cyan"; }
+    if (valLeak) { valLeak.textContent = "Eliminated"; valLeak.className = "s-val text-emerald"; }
   });
 }
 
