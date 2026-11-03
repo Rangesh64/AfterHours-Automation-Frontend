@@ -59,10 +59,10 @@ function initTimeBanner() {
 
   if (currentHour >= 18 || currentHour < 8) {
     if (icon) icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-    text.textContent = `It is currently ${formatAMPM(new Date())}. Your office may be closed, but AfterHours Voice AI is active answering calls.`;
+    text.textContent = `It is currently ${formatAMPM(new Date())}. Your office may be closed, but AfterHours AI is running operations 24/7.`;
   } else {
     if (icon) icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg>';
-    text.textContent = `Peak outreach hours active (${formatAMPM(new Date())}). AfterHours Voice AI answers inbound calls in under 1 ring.`;
+    text.textContent = `Peak operations active (${formatAMPM(new Date())}). AfterHours AI answers calls and runs workflows in under 1 ring.`;
   }
 }
 
@@ -82,11 +82,11 @@ function initActivityRibbon() {
   if (!ribbonText) return;
 
   const logs = [
-    '<svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Voice AI handled inbound call in Chicago (3s ago)',
+    '<svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> AfterHours AI handled inbound call in Chicago (3s ago)',
     '<svg class="icon" aria-hidden="true"><use href="#icon-message-circle"></use></svg> WhatsApp booking confirmation sent in Miami (12s ago)',
-    '<svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg> 1 Lead synced to CRM (28s ago)',
-    '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> 24/7 AI Receptionist booked appointment in London (45s ago)',
-    '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Instant Call Pickup executed in New York (1m ago)'
+    '<svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg> 1 Lead qualified & synced to CRM (28s ago)',
+    '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> AfterHours AI completed intake & booked slot in London (45s ago)',
+    '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Automated follow-up workflow executed in New York (1m ago)'
   ];
 
   let logIndex = 0;
