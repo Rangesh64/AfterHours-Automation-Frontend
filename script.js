@@ -104,44 +104,40 @@ function initActivityRibbon() {
 function initSpeechToCRMSimulator() {
   const pills = document.querySelectorAll('.parser-pill');
   const typingEl = document.getElementById('parser-typing-text');
-  const valName = document.getElementById('crm-val-name');
-  const valService = document.getElementById('crm-val-service');
-  const valAddress = document.getElementById('crm-val-address');
-  const valUrgency = document.getElementById('crm-val-urgency');
-  const valSlot = document.getElementById('crm-val-slot');
+  const fieldsGrid = document.querySelector('.crm-fields-grid');
 
-  if (!pills.length || !typingEl) return;
+  if (!pills.length || !typingEl || !fieldsGrid) return;
 
   const scenarios = {
     hvac: {
       transcript: `"Hi, this is Sarah Connor. My AC unit completely stopped blowing cold air at 104 Park Avenue. Can someone come emergency repair it tomorrow morning?"`,
-      crm: {
-        name: "Sarah Connor",
-        service: "Emergency AC Repair",
-        address: "104 Park Avenue",
-        urgency: "HIGH (Emergency)",
-        slot: "Tomorrow 8:30 AM (Confirmed)"
-      }
+      crm: [
+        { label: "Caller Name:", val: "Sarah Connor", class: "text-cyan" },
+        { label: "Service Type:", val: "Emergency AC Repair", class: "" },
+        { label: "Property Address:", val: "104 Park Avenue", class: "" },
+        { label: "Urgency Level:", val: "HIGH (Emergency)", class: "text-red" },
+        { label: "Booking Slot:", val: "Tomorrow 8:30 AM (Confirmed)", class: "text-emerald" }
+      ]
     },
     dental: {
       transcript: `"Hello, my name is Michael Chang. I have severe tooth pain and need an emergency consultation at 450 Fifth Avenue as soon as possible."`,
-      crm: {
-        name: "Michael Chang",
-        service: "Emergency Dental Consultation",
-        address: "450 Fifth Avenue",
-        urgency: "HIGH (Pain Urgent)",
-        slot: "Tomorrow 9:00 AM (Confirmed)"
-      }
+      crm: [
+        { label: "Caller Name:", val: "Michael Chang", class: "text-cyan" },
+        { label: "Service Type:", val: "Emergency Dental Consultation", class: "" },
+        { label: "Clinic Location:", val: "450 Fifth Avenue", class: "" },
+        { label: "Urgency Level:", val: "HIGH (Pain Urgent)", class: "text-red" },
+        { label: "Booking Slot:", val: "Tomorrow 9:00 AM (Confirmed)", class: "text-emerald" }
+      ]
     },
-    realestate: {
-      transcript: `"Hi! This is Elena Rostova. I am interested in viewing the luxury penthouse listing at 780 Ocean Drive this Saturday afternoon."`,
-      crm: {
-        name: "Elena Rostova",
-        service: "VIP Property Walkthrough",
-        address: "780 Ocean Drive",
-        urgency: "STANDARD (VIP Buyer)",
-        slot: "Saturday 2:00 PM (Confirmed)"
-      }
+    insurance: {
+      transcript: `"Hey, this is Priya Shah. I just bought a 2023 Honda Civic and need full coverage starting next week."`,
+      crm: [
+        { label: "Caller Name:", val: "Priya Shah", class: "text-cyan" },
+        { label: "Request Type:", val: "New Auto Policy – Full Coverage", class: "" },
+        { label: "Vehicle:", val: "2023 Honda Civic", class: "" },
+        { label: "Start Date:", val: "Next Week", class: "text-red" },
+        { label: "Intake Status:", val: "Quote Ready (Confirmed)", class: "text-emerald" }
+      ]
     }
   };
 
@@ -152,6 +148,15 @@ function initSpeechToCRMSimulator() {
     if (typingTimeout) clearTimeout(typingTimeout);
 
     typingEl.textContent = "";
+    
+    // Reset CRM fields to empty while typing
+    fieldsGrid.innerHTML = data.crm.map(f => `
+      <div class="crm-field-row">
+        <span class="f-label">${f.label}</span>
+        <strong class="f-val ${f.class}">...</strong>
+      </div>
+    `).join('');
+
     let idx = 0;
 
     function typeChar() {
@@ -160,11 +165,13 @@ function initSpeechToCRMSimulator() {
         idx++;
         typingTimeout = setTimeout(typeChar, 18);
       } else {
-        if (valName) valName.textContent = data.crm.name;
-        if (valService) valService.textContent = data.crm.service;
-        if (valAddress) valAddress.textContent = data.crm.address;
-        if (valUrgency) valUrgency.textContent = data.crm.urgency;
-        if (valSlot) valSlot.textContent = data.crm.slot;
+        // Populate CRM fields when typing finishes
+        fieldsGrid.innerHTML = data.crm.map(f => `
+          <div class="crm-field-row">
+            <span class="f-label">${f.label}</span>
+            <strong class="f-val ${f.class}">${f.val}</strong>
+          </div>
+        `).join('');
       }
     }
 
@@ -405,8 +412,8 @@ function initAudioVoicePlayer() {
     hvac: {
       transcript: `"Hello! Thanks for reaching Apex Climate Services. Is your AC completely down? I can dispatch an emergency technician to your address at 8:30 AM."`
     },
-    banquet: {
-      transcript: `"Greetings from Grand Palace Banquets! I can confirm hall availability for your preferred date and text you our luxury brochure right now."`
+    insurance: {
+      transcript: `"Hi! Thanks for calling Summit Insurance. I can start your auto quote right now. What year, make, and model is your car?"`
     }
   };
 
