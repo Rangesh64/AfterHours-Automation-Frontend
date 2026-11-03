@@ -878,35 +878,35 @@ function initIndustrySelector() {
   const indData = {
     dental: {
       badge: "DENTAL & HEALTHCARE",
-      title: "Emergency & Consultation Immediate Recovery",
-      desc: "When a patient calls with urgent inquiries after hours, AfterHours AI Voice answers immediately, collects symptom details, books morning consultations, and dispatches a WhatsApp booking link.",
+      title: "Patient Intake, Triage & Clinic Operations on Autopilot",
+      desc: "When a patient reaches out with an urgent inquiry or appointment request, AfterHours AI answers instantly, triages symptoms, collects insurance and intake forms, books the chair, sends pre-visit instructions, and follows up automatically. Your doctors treat patients. AI runs the front desk.",
       rec: "$18,400",
-      cond: "Inbound call picked up in < 1 ring between 6:00 PM - 8:00 AM or weekend closures.",
-      msg: `"Hi! Thanks for speaking with Apex Dental AI. Your emergency appointment slot is reserved for tomorrow at 9:00 AM. Location Pin: [Link]"`
+      cond: "Inbound patient call, web booking request, or recall follow-up handled 24/7.",
+      msg: `"Hi! Thanks for contacting Apex Dental. Your consultation is confirmed for tomorrow at 9:00 AM. Please complete your quick digital intake form before arrival: [Link]"`
     },
     hvac: {
-      badge: "HVAC & HOME SERVICES",
-      title: "Breakdown & Dispatch Immediate Scheduling",
-      desc: "AC unit breakdown at night? Voice AI answers panicked homeowners instantly, collects home address & breakdown type, and schedules an emergency technician slot.",
+      badge: "TRADE & HOME SERVICES",
+      title: "Emergency Jobs Booked, Day or Night",
+      desc: "When a homeowner calls with a broken AC, a burst pipe, or a power issue, AfterHours AI answers instantly, qualifies the job, books the technician, confirms with the customer, and alerts you the moment a new lead lands.",
       rec: "$24,200",
-      cond: "Inbound call answered on main line during peak emergency night surges.",
-      msg: `"Hi! Thanks for calling Apex Climate Services. Your emergency repair dispatch slot is confirmed for 8:30 AM. Address logged: [Address]"`
-    },
-    banquet: {
-      badge: "BANQUET & EVENT VENUES",
-      title: "High-Value Event Date & Intake Reservation",
-      desc: "Wedding planners and event shoppers call multiple halls. Voice AI answers immediately, takes guest count & preferred date, and emails event brochure instantly.",
-      rec: "$42,000",
-      cond: "Inbound call answered instantly during evening wedding banquets or weekend galas.",
-      msg: `"Greetings from Grand Palace Banquets! Thank you for calling. Your hall viewing tour is reserved for Saturday at 2:00 PM: [Brochure Link]"`
+      cond: "Inbound call or web request picked up in under 1 ring, 24/7, including nights and weekends.",
+      msg: `"Hi! Thanks for calling Peak Comfort Services. Your emergency repair is booked for tomorrow at 8:30 AM. Your technician will text you when they’re on the way."`
     },
     realestate: {
-      badge: "REAL ESTATE & LEGAL",
-      title: "Property Viewing & Consultation Intake",
-      desc: "High-net-worth buyers expect instant call answers. Voice AI collects property inquiries, answers listing questions, and sends virtual walkthrough links.",
+      badge: "REAL ESTATE",
+      title: "Every Buyer Lead Answered, Qualified & Booked",
+      desc: "When a buyer or seller calls about a listing, AfterHours AI answers immediately, qualifies budget and timeline, books the showing, sends the details, and follows up until the lead is ready for your agent.",
       rec: "$35,000",
-      cond: "Inbound call picked up instantly outside standard firm operating hours.",
-      msg: `"Hi! Thanks for speaking with Prime Realty. Your private property walkthrough appointment has been confirmed: [Calendar Link]"`
+      cond: "Inbound listing call or portal inquiry, answered instantly at any hour.",
+      msg: `"Hi! Thanks for your interest in 42 Maple Drive. Your private showing is confirmed for Saturday at 2:00 PM. Here’s the listing and location: [Link]"`
+    },
+    insurance: {
+      badge: "INSURANCE & FINANCE",
+      title: "Quote Intake, Renewals & Policy Service on Autopilot",
+      desc: "AfterHours AI answers every quote request, collects every detail your agents need, reads incoming policy documents to pull key terms and renewal dates, contacts customers before renewal, and handles routine requests like proof of insurance. Your team reviews and approves. AI does the legwork.",
+      rec: "$14,200",
+      cond: "New quote request, incoming policy document, or renewal date 30 days away.",
+      msg: `"Hi! Your auto policy renews in 30 days. Here’s a quick summary of your current coverage. Reply YES to keep it as-is, or tap here to talk to your agent: [Link]"`
     }
   };
 
