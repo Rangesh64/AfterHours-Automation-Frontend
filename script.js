@@ -629,11 +629,11 @@ function initRaSHChatbot() {
   };
 
   const dynamicJokes = [
-    "Why did the sales lead cross the road? To reach the competitor who actually answered their call in under 1 ring!",
+    "Why did the sales lead cross the road? To reach the business whose AI answered their call in under 1 ring!",
     "Why don't missed phone calls ever get promoted? Because they always get left hanging!",
-    "What is an answering service's favorite workout? Ring dips! But with AfterHours Voice AI, zero reps required.",
-    "Why was the voicemail inbox so lonely? Because AfterHours answered every caller before the second ring!",
-    "Why did the dentist hire AfterHours Voice AI? Because he wanted to fill cavities, not fill out missed call slips!"
+    "What is an answering service's favorite workout? Ring dips! But with AfterHours AI, zero reps required.",
+    "Why was the voicemail inbox so lonely? Because AfterHours AI answered every caller before the second ring!",
+    "Why did the clinic deploy AfterHours AI? So doctors could treat patients instead of chasing missed calls!"
   ];
 
   toggleBtn.addEventListener('click', () => windowBox.classList.toggle('hidden'));
@@ -666,16 +666,16 @@ function initRaSHChatbot() {
     }
 
     // 2. Business Vertical Extraction
-    if (q.includes('dentist') || q.includes('dental') || q.includes('clinic')) memory.businessType = 'Dental';
-    if (q.includes('hvac') || q.includes('plumbing') || q.includes('ac repair')) memory.businessType = 'Home Services/HVAC';
-    if (q.includes('lawyer') || q.includes('legal') || q.includes('attorney')) memory.businessType = 'Legal Firm';
-    if (q.includes('banquet') || q.includes('event') || q.includes('wedding')) memory.businessType = 'Venue/Banquets';
+    if (q.includes('dentist') || q.includes('dental') || q.includes('clinic') || q.includes('hospital')) memory.businessType = 'Dental & Healthcare';
+    if (q.includes('hvac') || q.includes('plumbing') || q.includes('ac repair') || q.includes('trade')) memory.businessType = 'Trade & Home Services';
+    if (q.includes('real estate') || q.includes('property') || q.includes('realtor')) memory.businessType = 'Real Estate';
+    if (q.includes('insurance') || q.includes('finance') || q.includes('policy')) memory.businessType = 'Insurance & Finance';
 
     // 3. Founders Lore
     if (q.includes('founder') || q.includes('who made') || q.includes('who built') || q.includes('rangesh') || q.includes('shubham') || q.includes('creator') || q.includes('owner')) {
       return {
         tag: "RaSH",
-        text: "AfterHours Automation was engineered by **Rangesh** and **Shubham**! They are two innovative 19-year-old founders who built this entire autonomous Voice AI system, 3D WebGL architecture, and CRM bridge from scratch to ensure zero business leads ever hit voicemail."
+        text: "AfterHours Automation was engineered by **Rangesh** and **Shubham**! They built this autonomous AI operations platform, WebGL architecture, and real-time CRM bridge from scratch so businesses can automate day-to-day operations end to end."
       };
     }
 
@@ -685,14 +685,14 @@ function initRaSHChatbot() {
       memory.jokeIndex++;
       return {
         tag: "RaSH",
-        text: `${joke} Need another one, or shall we get back to capturing high-intent leads?`
+        text: `${joke} Need another one, or shall we get back to automating your operations?`
       };
     }
 
     if (q.includes('haha') || q.includes('lol') || q.includes('lmao') || q.includes('rofl') || q.includes('funny')) {
       return {
         tag: "RaSH",
-        text: "Glad I could deliver a laugh! My neural humor engine runs at 60fps. What other challenges can we tackle today?"
+        text: "Glad I could deliver a laugh! My neural humor engine runs at 60fps. What other operational challenges can we tackle today?"
       };
     }
 
@@ -700,7 +700,7 @@ function initRaSHChatbot() {
     if (q.includes('whatsapp')) {
       return {
         tag: "RaSH",
-        text: "**WhatsApp Interactive Dispatch** triggers within seconds after any phone call concludes! It sends the caller an instant branded WhatsApp confirmation featuring their scheduled booking time, service summary, intake confirmation, and interactive links or Google Maps location pins—retaining 98.2% of high-intent leads."
+        text: "**WhatsApp Interactive Dispatch** triggers within seconds after any call or inquiry! It sends the customer an instant branded confirmation featuring their booking details, intake checklist, or policy summary—keeping leads engaged automatically."
       };
     }
 
@@ -708,7 +708,7 @@ function initRaSHChatbot() {
     if (q.includes('email') || q.includes('sequence')) {
       return {
         tag: "RaSH",
-        text: "**Automated Email Sequences** handle post-call follow-ups without manual staff effort. It automatically dispatches detailed confirmation reports, PDF price estimates, intake receipts, and custom calendar invites directly to the customer's inbox the second the call wraps."
+        text: "**Automated Email Sequences** handle post-call follow-ups without manual staff effort. It automatically dispatches detailed confirmation reports, intake forms, and custom calendar invites directly to the customer's inbox."
       };
     }
 
@@ -716,59 +716,24 @@ function initRaSHChatbot() {
     if (q.includes('crm') || q.includes('sync') || q.includes('salesforce') || q.includes('hubspot') || q.includes('gohighlevel')) {
       return {
         tag: "RaSH",
-        text: "**Real-Time CRM Mesh Sync** connects directly with Salesforce, HubSpot, GoHighLevel, Jobber, Housecall Pro, and Google Sheets. The moment Voice AI collects caller name, phone number, address, and intake urgency, it creates and updates the lead pipeline record instantaneously."
+        text: "**Real-Time CRM Sync** connects directly with Salesforce, HubSpot, GoHighLevel, and Google Sheets. The moment AfterHours AI qualifies a caller and collects intake details, it structures and updates your pipeline automatically."
       };
     }
 
-    // 8. Plans & Pricing Query Engine (3 Tiers + Top-Ups + Credit Logic)
-    if (q.includes('starter')) {
+    // 8. Custom Pricing Query
+    if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('subscription') || q.includes('starter') || q.includes('growth') || q.includes('enterprise') || q.includes('credit') || q.includes('top up')) {
       return {
         tag: "RaSH",
-        text: "The **Starter Setup** is ₹5,000/mo + ₹3,000 one-time deployment. It includes **5,000 shared credits** (~200 mins of Voice AI calls, up to 1,000 quick triage calls ≤20s, or 500 WhatsApp automations) with instant Google Sheets & webhook sync."
+        text: "Every business runs differently, so pricing is tailored to your operations. Book a free demo and we’ll send you a custom plan within 24 hours! You can also reach us at **contact@afterhoursautomation.in**."
       };
     }
 
-    if (q.includes('growth')) {
-      return {
-        tag: "RaSH",
-        text: "The **Growth Pipeline** (Most Popular) is ₹10,000/mo + ₹6,000 one-time deployment. It includes **10,000 shared credits** (~400 voice minutes, up to 2,000 calls ≤20s, or 1,000 WhatsApp booking flows), priority neural voice tuning, and full CRM extraction."
-      };
-    }
-
-    if (q.includes('enterprise')) {
-      return {
-        tag: "RaSH",
-        text: "The **Enterprise Mesh** is ₹20,000/mo + ₹8,000 dedicated engineering. Designed for high volume with **20,000 shared credits** (~800 voice minutes, up to 4,000 quick calls), custom brand voice cloning, concurrent line routing, and 24/7 priority engineering support."
-      };
-    }
-
-    if (q.includes('credit') || q.includes('deduction') || q.includes('rate') || q.includes('lockout')) {
-      return {
-        tag: "RaSH",
-        text: "Our wallet deductions are straightforward:\n• Calls ≤ 20s: **5 credits**\n• Calls > 20s: **25 credits / min**\n• WhatsApp Flows: **10 credits / flow**\n• Safety lockout triggers at **≤ 20 credits** to ensure zero mid-call drops."
-      };
-    }
-
-    if (q.includes('top up') || q.includes('topup') || q.includes('recharge') || q.includes('refill')) {
-      return {
-        tag: "RaSH",
-        text: "We offer 3 instant top-up packs that inject directly into your wallet:\n• **Micro Refill:** ₹1,000 (1,000 credits)\n• **Surge Booster:** ₹2,500 (2,500 credits)\n• **High Surge:** ₹5,000 (5,500 credits with 10% bonus)"
-      };
-    }
-
-    if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('subscription') || q.includes('retainer')) {
-      return {
-        tag: "RaSH",
-        text: "We offer 3 operational tiers:\n1. **Starter Setup:** ₹5,000/mo (+ ₹3k setup) • 5,000 Credits\n2. **Growth Pipeline:** ₹10,000/mo (+ ₹6k setup) • 10,000 Credits\n3. **Enterprise Mesh:** ₹20,000/mo (+ ₹8k setup) • 20,000 Credits\n\nClick any plan chip below or ask me about **Starter**, **Growth**, or **Enterprise** for full details!"
-      };
-    }
-
-    // 9. Voice AI Speed & Capabilities
-    if (q.includes('how it works') || q.includes('pickup') || q.includes('voice') || q.includes('latency') || q.includes('call') || q.includes('agent')) {
+    // 9. AfterHours AI Speed & Capabilities
+    if (q.includes('how it works') || q.includes('how does') || q.includes('pickup') || q.includes('voice') || q.includes('latency') || q.includes('call') || q.includes('agent') || q.includes('afterhours')) {
       const nicheMention = memory.businessType ? `tailored specifically for **${memory.businessType}**` : "for your business";
       return {
         tag: "RaSH",
-        text: `Our Voice AI answers calls in under 1 ring, speaks in an ultra-realistic human tone, verifies caller name, phone & address, books the slot, and dispatches an instant WhatsApp confirmation ${nicheMention}.`
+        text: `AfterHours AI deploys autonomous agents that run your operations end to end ${nicheMention} — answering every call in under 1 ring, qualifying leads, collecting intake details, booking appointments, and following up automatically.`
       };
     }
 
@@ -777,15 +742,15 @@ function initRaSHChatbot() {
       return {
         tag: "RaSH",
         text: memory.userName 
-          ? `Ouch, ${memory.userName}! My circuits have feelings! But while you're roasting me, our Voice AI is answering inbound calls and booking calendar revenue in under 1 ring.`
-          : "Calling an autonomous AI stupid? Bold strategy! While you test my emotional resilience, our Voice AI is busy closing appointments for real businesses."
+          ? `Ouch, ${memory.userName}! My circuits have feelings! But while you're roasting me, AfterHours AI is answering calls, qualifying leads, and running operations in under 1 ring.`
+          : "Calling an autonomous AI stupid? Bold strategy! While you test my emotional resilience, AfterHours AI is busy running operations for real businesses."
       };
     }
 
     if (q.includes('marry me') || q.includes('love you') || q.includes('you are amazing') || q.includes('awesome')) {
       return {
         tag: "RaSH",
-        text: "Flattery will get you everywhere! I'm flattered, but I'm happily married to zero-latency call routing and 100% lead recovery. Want to see how smooth our voice agent sounds on phone lines?"
+        text: "Flattery will get you everywhere! I'm flattered, but I'm happily committed to sub-second call pickup and end-to-end automation. Want to book a live demo?"
       };
     }
 
@@ -793,7 +758,7 @@ function initRaSHChatbot() {
     if (nameMatch && nameMatch[1]) {
       return {
         tag: "RaSH",
-        text: `Pleasure to meet you, **${memory.userName}**! Tell me—what type of business are you running, and how many calls slip away to voicemail after hours?`
+        text: `Pleasure to meet you, **${memory.userName}**! Tell me—what type of business are you running, and what day-to-day operations would you love to hand off to AI?`
       };
     }
 
@@ -802,15 +767,15 @@ function initRaSHChatbot() {
       const greetingName = memory.userName ? ` ${memory.userName}` : "";
       return {
         tag: "RaSH",
-        text: `Hey${greetingName}! Welcome to AfterHours Automation. Ready to eliminate missed calls and capture 100% of after-hours revenue?`
+        text: `Hey${greetingName}! Welcome to AfterHours Automation. Ready to let AI run the work while you run the business?`
       };
     }
 
     // 13. Intelligent General Fallback
     const fallbackList = [
-      `"${rawText}" is a great point! While my neural engine analyzes that, how many missed calls does your business experience each week?`,
-      `I hear you! Whether it's complex call triage or booking appointments, our Voice AI handles it 24/7. Want to test a simulated call above?`,
-      `Interesting question! Ask me about 0-second call answers, our founders Rangesh & Shubham, or click 'Book Demo' to test our live voice line.`
+      `"${rawText}" is a great point! While my neural engine analyzes that, what part of your daily operations takes up the most manual time?`,
+      `I hear you! From answering the first call to locking in the final follow-up, AfterHours AI handles it 24/7. Want to test a simulated call above?`,
+      `Interesting question! Ask me how AfterHours AI works, about our founders Rangesh & Shubham, or click 'Book a Demo' to get a custom operational plan.`
     ];
 
     return {
