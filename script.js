@@ -562,56 +562,106 @@ function initAudioVoicePlayer() {
     timeDisplay.textContent = '0:00';
   });
 }
-// Reaction Speed Game Logic
-function initReactionGame() {
+function initSpeedGame() {
   const startBtn = document.getElementById('btn-start-game');
   const submitBtn = document.getElementById('btn-submit-game');
-  const inputArea = document.getElementById('game-input');
+  const inputEl = document.getElementById('game-input');
   const timerDisplay = document.getElementById('game-timer-display');
   const resultsBox = document.getElementById('game-results-box');
-  const humanTimeVal = document.getElementById('res-human-time');
-  const lossPctVal = document.getElementById('res-loss-pct');
+  const humanTimeEl = document.getElementById('res-human-time');
+  const lossPctEl = document.getElementById('res-loss-pct');
+  const promptBox = document.getElementById('game-target-prompt');
 
-  if (!startBtn || !submitBtn || !inputArea) return;
+  if (!startBtn || !submitBtn || !inputEl || !timerDisplay) return;
 
+  const targetSentence = "i'm sorry to miss your call, i will call you back in a moment.";
   let startTime = 0;
   let timerInterval = null;
+  let gameActive = false;
+
+  function normalizeText(str) {
+    return str
+      .toLowerCase()
+      .replace(/['’]/g, "'")
+      .replace(/[.,!?;:]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  const normalizedTarget = normalizeText(targetSentence);
+
+  function finishGame() {
+    if (!gameActive) return;
+    gameActive = false;
+    clearInterval(timerInterval);
+
+    const elapsed = (performance.now() - startTime) / 1000;
+    const formattedTime = `${elapsed.toFixed(2)}s`;
+
+    timerDisplay.textContent = formattedTime;
+    inputEl.disabled = true;
+    submitBtn.disabled = true;
+    startBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Try Speed Test Again';
+
+    if (humanTimeEl) humanTimeEl.textContent = formattedTime;
+
+    const aiSpeed = 0.80;
+    const delayRatio = Math.max(0, elapsed - aiSpeed);
+    const calculatedLoss = Math.min(96, Math.max(18, Math.round(25 + delayRatio * 6.5)));
+
+    if (lossPctEl) lossPctEl.textContent = `${calculatedLoss}% Risk`;
+    if (resultsBox) resultsBox.classList.remove('hidden');
+  }
 
   startBtn.addEventListener('click', () => {
-    inputArea.disabled = false;
-    submitBtn.disabled = false;
-    inputArea.value = '';
-    inputArea.focus();
-    resultsBox.classList.add('hidden');
+    clearInterval(timerInterval);
+    gameActive = true;
+    inputEl.value = '';
+    inputEl.disabled = false;
+    submitBtn.disabled = true;
+    if (resultsBox) resultsBox.classList.add('hidden');
+    if (promptBox) promptBox.classList.remove('matched');
 
+    inputEl.focus();
     startTime = performance.now();
-    startBtn.disabled = true;
+    timerDisplay.textContent = '0.00s';
 
     timerInterval = setInterval(() => {
-      const elapsed = (performance.now() - startTime) / 1000;
-      timerDisplay.textContent = `${elapsed.toFixed(2)}s`;
+      const currentElapsed = (performance.now() - startTime) / 1000;
+      timerDisplay.textContent = `${currentElapsed.toFixed(2)}s`;
     }, 30);
   });
 
+  inputEl.addEventListener('input', () => {
+    if (!gameActive) return;
+    const currentInput = normalizeText(inputEl.value);
+
+    if (currentInput === normalizedTarget) {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('btn-secondary');
+      submitBtn.classList.add('btn-shimmer-trigger');
+      if (promptBox) promptBox.classList.add('matched');
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('btn-secondary');
+      submitBtn.classList.remove('btn-shimmer-trigger');
+      if (promptBox) promptBox.classList.remove('matched');
+    }
+  });
+
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !submitBtn.disabled) {
+      e.preventDefault();
+      finishGame();
+    }
+  });
+
   submitBtn.addEventListener('click', () => {
-    if (!startTime) return;
-
-    clearInterval(timerInterval);
-    const totalTime = (performance.now() - startTime) / 1000;
-
-    startBtn.disabled = false;
-    inputArea.disabled = true;
-    submitBtn.disabled = true;
-
-    if (humanTimeVal) humanTimeVal.textContent = `${totalTime.toFixed(2)}s`;
-    
-    const risk = Math.min(Math.round((totalTime / 15) * 100), 98);
-    if (lossPctVal) lossPctVal.textContent = `${risk}% Risk`;
-
-    if (resultsBox) resultsBox.classList.remove('hidden');
+    if (!submitBtn.disabled) {
+      finishGame();
+    }
   });
 }
-
 // ============================================================================
 // MAX-INTELLIGENCE UPGRADED RaSH ASSISTANT ENGINE
 // ============================================================================
@@ -1858,7 +1908,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCalculator();
   initRevenueAuditExporter();
   initAudioVoicePlayer();
-  initReactionGame();
+  initSpeedGame();
   initRaSHChatbot();
   initProcessSwitcher();
   initTimeBanner();
