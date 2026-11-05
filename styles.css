@@ -3259,8 +3259,7 @@ footer {
     right: 0 !important;
   }
 }
-/* --- Seamless Monochrome Monogram (Contour Glow & Screen Blend) --- */
-/* --- Completely Invisible Box Monogram --- */
+/* --- Seamless Monogram & Animated Brand Text --- */
 .logo-crop-wrapper {
   width: 40px;
   height: 40px;
@@ -3280,27 +3279,31 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: contain;
-
-  /* Screen blending: turns true black 100% see-through */
   mix-blend-mode: screen !important;
-
-  /*
-     High contrast crushes all near-black noise to pure 0,0,0 black.
-     Full desaturation strips any brass/gold cast to clean silver-white,
-     matching the monochrome palette exactly.
-     Zero drop-shadow so no box or halo can ever form around the edges.
-  */
-  filter: contrast(170%) brightness(1.15) saturate(0);
-
+  /* Permanent bright blue tint instead of grayscale */
+  filter: grayscale(0.2) sepia(1) hue-rotate(190deg) saturate(3) contrast(1.85) brightness(1.15) !important;
   pointer-events: none;
   user-select: none;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
-/* Subtle brighten on the emblem on hover */
 .logo:hover .logo-3d-raw {
   transform: scale(1.04);
-  filter: brightness(1.15);
+}
+
+/* Flowing White-to-Blue Loop for Brand Header */
+.logo .logo-text {
+  background: linear-gradient(90deg, #ffffff 0%, #3b82f6 35%, #93c5fd 50%, #3b82f6 65%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brandTextWave 4.5s linear infinite;
+}
+
+@keyframes brandTextWave {
+  0% { background-position: 0% center; }
+  100% { background-position: -220% center; }
 }
 
 /* Mobile sizing */
