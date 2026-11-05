@@ -307,8 +307,7 @@
         </div>
       </div>
     </section>
-    <!-- 24/7 VOICE AI SHOWCASE SECTION -->
-    <section class="voice-section" id="voice-ai">
+   <section class="voice-section" id="voice-ai">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Next-Gen Voice Operations</span>
         <h2 class="shimmer-text">Ultra-Fast Human-Like AfterHours AI</h2>
@@ -316,131 +315,133 @@
       </div>
 
       <div class="glass-card tilt-card reveal-on-scroll voice-card-container">
-        <div class="voice-badge">
-          <span class="status-pill state-active">Live Voice Engine</span>
-        </div>
-        <h2 class="voice-card-title">Real Conversational AI for Your Calls</h2>
-        <p class="voice-card-desc">
-          No phone menus or robotic prompts. Your callers get a natural conversation. The AI listens to their issue, answers questions, and books the appointment right on the call.
-        </p>
-            
-        <div class="voice-feature-list">
-          <div class="voice-feature-item">
-            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Instant Call Pickup</strong> (Never misses a ringing call)
-          </div>
-          <div class="voice-feature-item">
-            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Caller Name, Phone & Address Extraction</strong>
-          </div>
-          <div class="voice-feature-item">
-            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automated Calendar Scheduling & Rescheduling</strong>
-          </div>
-          <div class="voice-feature-item">
-            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Real-Time CRM & Google Sheets Integration</strong>
-          </div>
-          <div class="voice-feature-item">
-            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automatic WhatsApp Confirmation Dispatched</strong>
-          </div>
-        </div>
-
-        <div class="more-voice-samples-box">
-          <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-shimmer-trigger btn-sm more-samples-btn">
-            <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Listen to More Voice AI Samples &amp; Book Demo
-          </a>
-        </div>
-
-        <!-- Animated Audio Telemetry Visualizer & Voice Sample Player -->
-        <div class="voice-telemetry-box">
-          <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
-          <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
-          
-          <div class="voice-equalizer" id="voice-equalizer-bars">
-            <span class="eq-bar eq-1"></span>
-            <span class="eq-bar eq-2"></span>
-            <span class="eq-bar eq-3"></span>
-            <span class="eq-bar eq-4"></span>
-            <span class="eq-bar eq-5"></span>
-            <span class="eq-bar eq-6"></span>
-          </div>
-
-          <div class="voice-audio-player">
-            <span class="audio-player-label">Live Call Samples</span>
-            <div class="sample-selector-pills">
-              <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
-              <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
-              <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
+        <div class="voice-main-split">
+          <div class="voice-info-col">
+            <div class="voice-badge">
+              <span class="status-pill state-active">Live Voice Engine</span>
             </div>
-            
-            <div class="audio-controls-row">
-              <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </button>
-              <div class="audio-waveform-progress">
-                <div id="sample-progress" class="audio-progress-fill"></div>
-                <span id="sample-time" class="audio-time-display">0:00</span>
-              </div>
-            </div>
-            
-            <div class="sample-transcript-box">
-              <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
-            </div>
-
-            <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
-          </div>
-
-          <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
-        </div>
-      </div>
-
-      <!-- LIVE SPEECH TO CRM PARSING SIMULATOR -->
-      <div class="crm-parser-wrapper">
-        <div class="section-header" style="margin-bottom: 24px;">
-          <span class="section-tag">Structured Automated Intake</span>
-          <h3 class="shimmer-text" style="font-size: 1.6rem; font-family: var(--font-heading);">Speech-to-CRM Live Parsing Simulator</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted);">Click a call scenario to see how raw human conversation is structured into CRM fields instantly.</p>
-        </div>
-
-        <div class="parser-pills-row">
-          <button class="parser-pill active" data-scenario="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Emergency AC Breakdown</button>
-          <button class="parser-pill" data-scenario="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental Consultation</button>
-          <button class="parser-pill" data-scenario="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Auto Insurance Quote</button>
-        </div>
-
-        <div class="parser-grid">
-          <div class="parser-panel transcript-panel">
-            <div class="panel-tag-header">
-              <span class="mini-pulse cyan"></span>
-              <span>RAW CALL TRANSCRIPT</span>
-            </div>
-            <p id="parser-typing-text" class="parser-transcript-text">
-              "Hi, this is Sarah Connor. My AC unit completely stopped blowing cold air at 104 Park Avenue. Can someone come emergency repair it tomorrow morning?"
+            <h2 class="voice-card-title">Real Conversational AI for Your Calls</h2>
+            <p class="voice-card-desc">
+              No phone menus or robotic prompts. Your callers get a natural conversation. The AI listens to their issue, answers questions, and books the appointment right on the call.
             </p>
+                
+            <div class="voice-feature-list">
+              <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Instant Call Pickup</strong> (Never misses a ringing call)
+              </div>
+              <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Caller Name, Phone &amp; Address Extraction</strong>
+              </div>
+              <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automated Calendar Scheduling &amp; Rescheduling</strong>
+              </div>
+              <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Real-Time CRM &amp; Google Sheets Integration</strong>
+              </div>
+              <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automatic WhatsApp Confirmation Dispatched</strong>
+              </div>
+            </div>
+
+            <div class="more-voice-samples-box">
+              <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-shimmer-trigger btn-sm more-samples-btn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Listen to More Voice AI Samples &amp; Book Demo
+              </a>
+            </div>
           </div>
 
-          <div class="parser-panel crm-output-panel">
-            <div class="panel-tag-header">
-              <span class="mini-dot emerald"></span>
-              <span>STRUCTURED CRM DATA</span>
+          <div class="voice-telemetry-box">
+            <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
+            <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
+            
+            <div class="voice-equalizer" id="voice-equalizer-bars">
+              <span class="eq-bar eq-1"></span>
+              <span class="eq-bar eq-2"></span>
+              <span class="eq-bar eq-3"></span>
+              <span class="eq-bar eq-4"></span>
+              <span class="eq-bar eq-5"></span>
+              <span class="eq-bar eq-6"></span>
             </div>
-            <div class="crm-fields-grid">
-              <div class="crm-field-row">
-                <span class="f-label">Caller Name:</span>
-                <strong class="f-val text-cyan" id="crm-val-name">Sarah Connor</strong>
+
+            <div class="voice-audio-player">
+              <span class="audio-player-label">Live Call Samples</span>
+              <div class="sample-selector-pills">
+                <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
+                <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
+                <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
               </div>
-              <div class="crm-field-row">
-                <span class="f-label">Service Type:</span>
-                <strong class="f-val" id="crm-val-service">Emergency AC Repair</strong>
+              
+              <div class="audio-controls-row">
+                <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <div class="audio-waveform-progress">
+                  <div id="sample-progress" class="audio-progress-fill"></div>
+                  <span id="sample-time" class="audio-time-display">0:00</span>
+                </div>
               </div>
-              <div class="crm-field-row">
-                <span class="f-label">Property Address:</span>
-                <strong class="f-val" id="crm-val-address">104 Park Avenue</strong>
+              
+              <div class="sample-transcript-box">
+                <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
               </div>
-              <div class="crm-field-row">
-                <span class="f-label">Urgency Level:</span>
-                <strong class="f-val text-red" id="crm-val-urgency">HIGH (Emergency)</strong>
+
+              <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
+            </div>
+
+            <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
+          </div>
+        </div>
+
+        <div class="crm-parser-wrapper">
+          <div class="section-header" style="margin-bottom: 24px;">
+            <span class="section-tag">Structured Automated Intake</span>
+            <h3 class="shimmer-text" style="font-size: 1.6rem; font-family: var(--font-heading);">Speech-to-CRM Live Parsing Simulator</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Click a call scenario to see how raw human conversation is structured into CRM fields instantly.</p>
+          </div>
+
+          <div class="parser-pills-row">
+            <button class="parser-pill active" data-scenario="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Emergency AC Breakdown</button>
+            <button class="parser-pill" data-scenario="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental Consultation</button>
+            <button class="parser-pill" data-scenario="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Auto Insurance Quote</button>
+          </div>
+
+          <div class="parser-grid">
+            <div class="parser-panel transcript-panel">
+              <div class="panel-tag-header">
+                <span class="mini-pulse cyan"></span>
+                <span>RAW CALL TRANSCRIPT</span>
               </div>
-              <div class="crm-field-row">
-                <span class="f-label">Booking Slot:</span>
-                <strong class="f-val text-emerald" id="crm-val-slot">Tomorrow 8:30 AM (Confirmed)</strong>
+              <p id="parser-typing-text" class="parser-transcript-text">
+                "Hi, this is Sarah Connor. My AC unit completely stopped blowing cold air at 104 Park Avenue. Can someone come emergency repair it tomorrow morning?"
+              </p>
+            </div>
+
+            <div class="parser-panel crm-output-panel">
+              <div class="panel-tag-header">
+                <span class="mini-dot emerald"></span>
+                <span>STRUCTURED CRM DATA</span>
+              </div>
+              <div class="crm-fields-grid">
+                <div class="crm-field-row">
+                  <span class="f-label">Caller Name:</span>
+                  <strong class="f-val text-cyan" id="crm-val-name">Sarah Connor</strong>
+                </div>
+                <div class="crm-field-row">
+                  <span class="f-label">Service Type:</span>
+                  <strong class="f-val" id="crm-val-service">Emergency AC Repair</strong>
+                </div>
+                <div class="crm-field-row">
+                  <span class="f-label">Property Address:</span>
+                  <strong class="f-val" id="crm-val-address">104 Park Avenue</strong>
+                </div>
+                <div class="crm-field-row">
+                  <span class="f-label">Urgency Level:</span>
+                  <strong class="f-val text-red" id="crm-val-urgency">HIGH (Emergency)</strong>
+                </div>
+                <div class="crm-field-row">
+                  <span class="f-label">Booking Slot:</span>
+                  <strong class="f-val text-emerald" id="crm-val-slot">Tomorrow 8:30 AM (Confirmed)</strong>
+                </div>
               </div>
             </div>
           </div>
