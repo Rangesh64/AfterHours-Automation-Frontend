@@ -1,7 +1,4 @@
-/**
- * AfterHours Automation - Max-Intelligence RaSH Assistant & Live Console Bridge
- */
-window.RAZORPAY_KEY_ID = "rzp_live_TnAGzb4Izo5NKS";
+
 let targetStage = 1;
 let workflowInterval = null;
 let workflowStarted = false;
@@ -59,10 +56,10 @@ function initTimeBanner() {
 
   if (currentHour >= 18 || currentHour < 8) {
     if (icon) icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>';
-    text.textContent = `It is currently ${formatAMPM(new Date())}. Your office may be closed, but AfterHours AI is running operations 24/7.`;
+    text.textContent = `${formatAMPM(new Date())} local time — After-hours coverage is active.`;
   } else {
     if (icon) icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg>';
-    text.textContent = `Peak operations active (${formatAMPM(new Date())}). AfterHours AI answers calls and runs workflows in under 1 ring.`;
+    text.textContent = `${formatAMPM(new Date())} local time — Live call and workflow routing active.`;
   }
 }
 
@@ -1245,7 +1242,7 @@ async function initLiveDashboard() {
   };
 
 const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
-  const userEmail = localStorage.getItem('userEmail') || session.email || 'rangeshmishra9@gmail.com';
+  const userEmail = localStorage.getItem('userEmail') || session.email || '';
 
   try {
     const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
