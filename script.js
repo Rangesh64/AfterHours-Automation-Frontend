@@ -574,21 +574,21 @@ function initSpeedGame() {
 
   if (!startBtn || !submitBtn || !inputEl || !timerDisplay) return;
 
-  const targetSentence = "i'm sorry to miss your call, i will call you back in a moment.";
   let startTime = 0;
   let timerInterval = null;
   let gameActive = false;
 
-  function normalizeText(str) {
-    return str
-      .toLowerCase()
-      .replace(/['’]/g, "'")
-      .replace(/[.,!?;:]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
+  function stopClockOnly() {
+    gameActive = false;
+    clearInterval(timerInterval);
+    inputEl.disabled = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('btn-secondary');
+    submitBtn.classList.remove('btn-shimmer-trigger');
+    startBtn.classList.remove('game-stop-active');
+    startBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Trigger Inbound Call';
+    if (promptBox) promptBox.classList.remove('matched');
   }
-
-  const normalizedTarget = normalizeText(targetSentence);
 
   function finishGame() {
     if (!gameActive) return;
@@ -601,6 +601,9 @@ function initSpeedGame() {
     timerDisplay.textContent = formattedTime;
     inputEl.disabled = true;
     submitBtn.disabled = true;
+    submitBtn.classList.add('btn-secondary');
+    submitBtn.classList.remove('btn-shimmer-trigger');
+    startBtn.classList.remove('game-stop-active');
     startBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Try Speed Test Again';
 
     if (humanTimeEl) humanTimeEl.textContent = formattedTime;
@@ -614,13 +617,23 @@ function initSpeedGame() {
   }
 
   startBtn.addEventListener('click', () => {
+    if (gameActive) {
+      stopClockOnly();
+      return;
+    }
+
     clearInterval(timerInterval);
     gameActive = true;
     inputEl.value = '';
     inputEl.disabled = false;
     submitBtn.disabled = true;
+    submitBtn.classList.add('btn-secondary');
+    submitBtn.classList.remove('btn-shimmer-trigger');
     if (resultsBox) resultsBox.classList.add('hidden');
     if (promptBox) promptBox.classList.remove('matched');
+
+    startBtn.classList.add('game-stop-active');
+    startBtn.textContent = 'Stop Stopwatch';
 
     inputEl.focus();
     startTime = performance.now();
@@ -634,9 +647,9 @@ function initSpeedGame() {
 
   inputEl.addEventListener('input', () => {
     if (!gameActive) return;
-    const currentInput = normalizeText(inputEl.value);
+    const charCount = inputEl.value.trim().length;
 
-    if (currentInput === normalizedTarget) {
+    if (charCount > 20) {
       submitBtn.disabled = false;
       submitBtn.classList.remove('btn-secondary');
       submitBtn.classList.add('btn-shimmer-trigger');
