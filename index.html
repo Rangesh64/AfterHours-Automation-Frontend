@@ -310,16 +310,16 @@
 
       <div class="workflow-layout reveal-on-scroll">
         <div class="workflow-rail">
-          <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
-
-          
+          <div class="rail-track">
+            <div class="rail-fill" id="rail-fill-line"></div>
+          </div>
 
           <div class="step-card tilt-card active" data-step="1" id="step-node-1">
             <div class="step-top">
               <span class="step-id">01</span>
-              <span class="status-pill state-incoming">CALL_INBOUND_PICKUP</span>
+              <span class="status-pill state-incoming">Instant Answer</span>
             </div>
-            <h3>24/7 Instant Call Pickup</h3>
+            <h3>24/7 Call Pickup</h3>
             <p>Inbound phone call is answered in under 1 ring by AfterHours AI in a natural, conversational voice.</p>
             <div class="step-hud">
               <span>Channel: Live Voice Call</span>
@@ -330,52 +330,52 @@
           <div class="step-card tilt-card" data-step="2" id="step-node-2">
             <div class="step-top">
               <span class="step-id">02</span>
-              <span class="status-pill state-active">HUMAN_DIALOG_INTAKE</span>
+              <span class="status-pill state-active">Qualification</span>
             </div>
-            <h3>Natural Voice Dialog & Intake</h3>
-            <p>AfterHours AI engages in fluent conversation, takes caller name, service needs, address, and booking preferences.</p>
+            <h3>Natural Voice Dialog</h3>
+            <p>AfterHours AI engages in fluent conversation, qualifies the lead, and determines the exact service needed.</p>
             <div class="step-hud">
-              <span>Voice Engine: Realistic Speech Flow</span>
-              <span class="hud-highlight">Response Speed: Instant</span>
+              <span>Voice Engine: Realistic Speech</span>
+              <span class="hud-highlight">Latency: Ultra-Low</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="3" id="step-node-3">
             <div class="step-top">
               <span class="step-id">03</span>
-              <span class="status-pill state-missed">DATA_EXTRACTION</span>
+              <span class="status-pill state-missed">Scheduling</span>
             </div>
-            <h3>Appointment Locked & Logged</h3>
+            <h3>Appointment Locked</h3>
             <p>Inquiry details, qualification notes, and appointment timestamps are structured automatically.</p>
             <div class="step-hud">
-              <span>Data Process: Structured automatically</span>
-              <span class="hud-highlight">Accuracy: Verified accurate</span>
+              <span>Data Process: Structured Output</span>
+              <span class="hud-highlight">Accuracy: Verified</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="4" id="step-node-4">
             <div class="step-top">
               <span class="step-id">04</span>
-              <span class="status-pill state-sent">WHATSAPP_DISPATCH</span>
+              <span class="status-pill state-sent">Confirmation</span>
             </div>
-            <h3>Instant WhatsApp & Email Summary</h3>
-            <p>Caller immediately receives a personalized WhatsApp confirmation text with booking summary and location pin.</p>
+            <h3>Automated Dispatch</h3>
+            <p>Branded confirmation messages and calendar invites are sent to the client the moment the call concludes.</p>
             <div class="step-hud">
-              <span>Channels: WhatsApp + Email + SMS</span>
-              <span class="hud-highlight">Dispatch: Immediate</span>
+              <span>Action: Instant Dispatch</span>
+              <span class="hud-highlight">Deliverability: 100%</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="5" id="step-node-5">
             <div class="step-top">
               <span class="step-id">05</span>
-              <span class="status-pill state-secured">CRM_SHEET_SYNC</span>
+              <span class="status-pill state-secured">CRM Sync</span>
             </div>
-            <h3>Synced to CRM & Spreadsheets</h3>
-            <p>Lead contact card, address details, call recording, and scheduled booking sync automatically into your CRM.</p>
+            <h3>Database Update</h3>
+            <p>The structured lead card and full call transcript are injected directly into your existing CRM.</p>
             <div class="step-hud">
-              <span>CRM Status: Booked & Synced</span>
-              <span class="hud-highlight">Outcome: CONVERTED</span>
+              <span>Sync Status: Real-Time</span>
+              <span class="hud-highlight">Manual Entry: Eliminated</span>
             </div>
           </div>
         </div>
@@ -438,29 +438,28 @@
               <span class="eq-bar eq-6"></span>
             </div>
 
-            <div class="voice-audio-player">
-              <span class="audio-player-label">PREVIEW VOICE AI SAMPLES</span>
+           <div class="voice-audio-player">
+              <span class="audio-player-label">Live Call Samples</span>
               <div class="sample-selector-pills">
                 <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
                 <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
                 <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
               </div>
+              
               <div class="audio-controls-row">
-                <button id="btn-play-voice-sample" class="audio-play-btn" aria-label="Play Voice Demo">
-                  <span id="play-icon">▶</span>
-                </button>
+                <button class="audio-play-btn" id="btn-play-sample"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
                 <div class="audio-waveform-progress">
-                  <div id="audio-progress-bar" class="audio-progress-fill"></div>
-                  <span id="sample-timer-text" class="audio-time-display">0:00 / 0:08</span>
+                  <div class="audio-progress-fill" id="sample-progress"></div>
+                  <span class="audio-time-display" id="sample-time">0:00</span>
                 </div>
               </div>
-              <p id="sample-transcript-text" class="sample-transcript-box">
-                "Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"
-              </p>
-            </div>
+              
+              <div class="sample-transcript-box">
+                <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
+              </div>
 
-            <span class="voice-subtext">Zero Phone Menus • Natural Human Tone</span>
-          </div>
+              <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
+            </div>
         </div>
 
         <!-- LIVE SPEECH TO CRM PARSING SIMULATOR -->
