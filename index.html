@@ -175,21 +175,21 @@
 
     <nav class="nav-links" id="nav-links-menu">
       <a href="#workflow" class="nav-item">Workflow</a>
+      <a href="#voice-ai" class="nav-item">Voice AI</a>
       <a href="#industry" class="nav-item">Industries</a>
-      <a href="#game" class="nav-item">Speed Test</a>
-      <a href="#dashboard" class="nav-item">Console</a>
+      <a href="#workforce" class="nav-item">AI Workforce</a>
       <a href="/blog" class="nav-item">Blog</a>
 
       <div class="nav-dropdown">
         <span class="nav-dropdown-trigger">More ▼</span>
         <div class="nav-dropdown-menu">
           <a href="#workflow">Workflow</a>
-          <a href="#voice-ai">AfterHours AI</a>
+          <a href="#voice-ai">Voice AI</a>
           <a href="#industry">Industries</a>
           <a href="#workforce">AI Workforce</a>
           <a href="#game">Speed Test</a>
+          <a href="#calc">Calculator</a>
           <a href="#capabilities">Capabilities</a>
-          <a href="#ecosystem">Ecosystem</a>
           <a href="#faq">FAQs</a>
           <a href="/blog">Blog</a>
         </div>
@@ -554,22 +554,25 @@
         </div>
       </div>
     </section>
-    <!-- Speed Game -->
-    <section class="game-section" id="game">
+   <section class="game-section" id="game">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Response Speed Benchmark</span>
         <h2 class="shimmer-text">Human vs. AI Reaction Speed Test</h2>
-        <p>Click "Trigger Inbound Call" and type a response to test your manual team's speed against AfterHours AI's instant pickup benchmark.</p>
+        <p>Start the clock and type the callback text below to see how manual follow-up compares to a 0.80s instant voice pickup.</p>
       </div>
 
       <div class="game-card tilt-card reveal-on-scroll">
         <div class="game-top-bar">
           <button id="btn-start-game" class="btn btn-shimmer-trigger btn-sm"><svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Trigger Inbound Call</button>
+          <div class="game-target-prompt" id="game-target-prompt">
+            <span class="prompt-label">Type this:</span>
+            <span class="prompt-quote">"I'm sorry to miss your call, I will call you back in a moment."</span>
+          </div>
           <div class="game-timer" id="game-timer-display">0.00s</div>
         </div>
 
         <div class="game-workspace">
-          <textarea id="game-input" placeholder="Click 'Trigger Inbound Call' above to start the clock, then type your manual intake reply here..." disabled></textarea>
+          <textarea id="game-input" placeholder="Click 'Trigger Inbound Call' above, then type: I'm sorry to miss your call, I will call you back in a moment." disabled></textarea>
           <button id="btn-submit-game" class="btn btn-secondary btn-sm" disabled>Send Manual Reply</button>
         </div>
 
@@ -584,7 +587,7 @@
           </div>
           <div class="res-block">
             <span class="r-label">Estimated Lead Loss Risk</span>
-            <strong class="r-val text-red" id="res-loss-pct">85% Risk</strong>
+            <strong class="r-val text-red" id="res-loss-pct">0% Risk</strong>
           </div>
         </div>
       </div>
