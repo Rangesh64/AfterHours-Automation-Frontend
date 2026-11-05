@@ -390,126 +390,87 @@ populateVoices();
 if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
   window.speechSynthesis.onvoiceschanged = populateVoices;
 }
-
-// Client-Side Voice Sample Player
 function initAudioVoicePlayer() {
-  const playBtn = document.getElementById('btn-play-voice-sample');
-  const playIcon = document.getElementById('play-icon');
-  const progressBar = document.getElementById('audio-progress-bar');
-  const timerText = document.getElementById('sample-timer-text');
+  const pills = document.querySelectorAll('.sample-pill');
+  const playBtn = document.getElementById('btn-play-sample');
   const transcriptText = document.getElementById('sample-transcript-text');
-  const samplePills = document.querySelectorAll('.sample-pill');
+  const progressFill = document.getElementById('sample-progress');
+  const timeDisplay = document.getElementById('sample-time');
+  const audioEl = document.getElementById('real-audio-player');
 
-  if (!playBtn) return;
+  if (!pills.length || !playBtn || !audioEl) return;
 
   const samples = {
     dental: {
+      file: 'audio/dental-female.mp3',
       transcript: `"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"`
     },
     hvac: {
-      transcript: `"Hello! Thanks for reaching Apex Climate Services. Is your AC completely down? I can dispatch an emergency technician to your address at 8:30 AM."`
+      file: 'audio/hvac-male.mp3',
+      transcript: `"Hello! Thanks for reaching Peak Comfort Services. Is your AC completely down? I can dispatch an emergency technician to your address at 8:30 AM."`
     },
     insurance: {
+      file: 'audio/insurance-female.mp3',
       transcript: `"Hi! Thanks for calling Summit Insurance. I can start your auto quote right now. What year, make, and model is your car?"`
     }
   };
 
-  let currentSampleKey = 'dental';
   let isPlaying = false;
-  let progressInterval = null;
-  let startTime = 0;
-  let estimatedDuration = 8;
 
-  samplePills.forEach(pill => {
+  function formatTime(seconds) {
+    if (isNaN(seconds)) return "0:00";
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function loadSample(key) {
+    const data = samples[key] || samples.dental;
+    audioEl.src = data.file;
+    transcriptText.textContent = data.transcript;
+    isPlaying = false;
+    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    progressFill.style.width = '0%';
+    timeDisplay.textContent = '0:00';
+  }
+
+  pills.forEach(pill => {
     pill.addEventListener('click', () => {
-      samplePills.forEach(p => p.classList.remove('active'));
+      pills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-
-      currentSampleKey = pill.dataset.sample;
-      stopAudio();
-      
-      const sample = samples[currentSampleKey] || samples.dental;
-      if (transcriptText) transcriptText.textContent = sample.transcript;
-      
-      const words = sample.transcript.split(' ').length;
-      estimatedDuration = Math.max(Math.round(words / 2.8), 6);
-      if (timerText) timerText.textContent = `0:00 / 0:${estimatedDuration < 10 ? '0' + estimatedDuration : estimatedDuration}`;
+      loadSample(pill.dataset.sample);
     });
   });
 
-  function stopAudio() {
-    isPlaying = false;
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    if (progressInterval) clearInterval(progressInterval);
-    if (playIcon) playIcon.textContent = "▶";
-    if (progressBar) progressBar.style.width = "0%";
-    if (timerText) timerText.textContent = `0:00 / 0:${estimatedDuration < 10 ? '0' + estimatedDuration : estimatedDuration}`;
-  }
-
   playBtn.addEventListener('click', () => {
     if (isPlaying) {
-      stopAudio();
-      return;
+      audioEl.pause();
+    } else {
+      audioEl.play().catch(() => {});
     }
+  });
 
-    const sample = samples[currentSampleKey] || samples.dental;
-    const words = sample.transcript.split(' ').length;
-    estimatedDuration = Math.max(Math.round(words / 2.8), 6);
-
+  audioEl.addEventListener('play', () => {
     isPlaying = true;
-    if (playIcon) playIcon.textContent = "⏹";
-    startTime = performance.now();
+    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>';
+  });
 
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const textToSpeak = sample.transcript.replace(/"/g, '');
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      
-      populateVoices();
-      
-      const femaleVoice = availableVoices.find(v => 
-        (v.lang.startsWith('en')) && (
-          v.name.toLowerCase().includes('female') || 
-          v.name.toLowerCase().includes('zira') || 
-          v.name.toLowerCase().includes('samantha') || 
-          v.name.toLowerCase().includes('victoria') || 
-          v.name.toLowerCase().includes('karen') || 
-          v.name.toLowerCase().includes('fiona') || 
-          v.name.toLowerCase().includes('google us english') || 
-          v.name.toLowerCase().includes('natural')
-        )
-      );
+  audioEl.addEventListener('pause', () => {
+    isPlaying = false;
+    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+  });
 
-      if (femaleVoice) {
-        utterance.voice = femaleVoice;
-      }
-      
-      utterance.pitch = 1.25; 
-      utterance.rate = 0.95;
+  audioEl.addEventListener('timeupdate', () => {
+    const percent = (audioEl.currentTime / audioEl.duration) * 100 || 0;
+    progressFill.style.width = `${percent}%`;
+    timeDisplay.textContent = formatTime(audioEl.currentTime);
+  });
 
-      utterance.onend = () => { stopAudio(); };
-      utterance.onerror = () => { stopAudio(); };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    progressInterval = setInterval(() => {
-      const elapsedSecs = (performance.now() - startTime) / 1000;
-      const pct = Math.min((elapsedSecs / estimatedDuration) * 100, 100);
-      
-      if (progressBar) progressBar.style.width = `${pct}%`;
-      
-      const secs = Math.floor(elapsedSecs);
-      if (timerText) {
-        const formatSecs = secs < 10 ? '0' + secs : secs;
-        const formatDur = estimatedDuration < 10 ? '0' + estimatedDuration : estimatedDuration;
-        timerText.textContent = `0:${formatSecs} / 0:${formatDur}`;
-      }
-
-      if (elapsedSecs >= estimatedDuration + 0.5) {
-        stopAudio();
-      }
-    }, 100);
+  audioEl.addEventListener('ended', () => {
+    isPlaying = false;
+    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    progressFill.style.width = '0%';
+    timeDisplay.textContent = '0:00';
   });
 }
 
