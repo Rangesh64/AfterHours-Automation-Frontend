@@ -237,13 +237,12 @@
       </div>
 
       <div class="workflow-layout reveal-on-scroll">
-        <div class="workflow-rail">
+       <div class="workflow-rail">
           <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
 
           <div class="step-card tilt-card active" data-step="1" id="step-node-1">
             <div class="step-top">
               <span class="step-id">01</span>
-              <span class="status-pill state-incoming">Instant Answer</span>
             </div>
             <h3>24/7 Call Pickup</h3>
             <p>Inbound phone call is answered in under 1 ring by AfterHours AI in a natural, conversational voice.</p>
@@ -256,7 +255,6 @@
           <div class="step-card tilt-card" data-step="2" id="step-node-2">
             <div class="step-top">
               <span class="step-id">02</span>
-              <span class="status-pill state-active">Qualification</span>
             </div>
             <h3>Natural Voice Dialog</h3>
             <p>AfterHours AI engages in fluent conversation, qualifies the lead, and determines the exact service needed.</p>
@@ -269,7 +267,6 @@
           <div class="step-card tilt-card" data-step="3" id="step-node-3">
             <div class="step-top">
               <span class="step-id">03</span>
-              <span class="status-pill state-missed">Scheduling</span>
             </div>
             <h3>Appointment Locked</h3>
             <p>Inquiry details, qualification notes, and appointment timestamps are structured automatically.</p>
@@ -282,7 +279,6 @@
           <div class="step-card tilt-card" data-step="4" id="step-node-4">
             <div class="step-top">
               <span class="step-id">04</span>
-              <span class="status-pill state-sent">Confirmation</span>
             </div>
             <h3>Automated Dispatch</h3>
             <p>Branded confirmation messages and calendar invites are sent to the client the moment the call concludes.</p>
@@ -295,7 +291,6 @@
           <div class="step-card tilt-card" data-step="5" id="step-node-5">
             <div class="step-top">
               <span class="step-id">05</span>
-              <span class="status-pill state-secured">CRM Sync</span>
             </div>
             <h3>Database Update</h3>
             <p>The structured lead card and full call transcript are injected directly into your existing CRM.</p>
@@ -565,17 +560,16 @@
         <div class="game-top-bar">
           <button id="btn-start-game" class="btn btn-shimmer-trigger btn-sm"><svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg> Trigger Inbound Call</button>
           <div class="game-target-prompt" id="game-target-prompt">
-            <span class="prompt-label">Type this:</span>
-            <span class="prompt-quote">"I'm sorry to miss your call, I will call you back in a moment."</span>
+            <span class="prompt-label">Reference:</span>
+            <span class="prompt-quote">I am sorry to miss your call I will call you back in a moment</span>
           </div>
           <div class="game-timer" id="game-timer-display">0.00s</div>
         </div>
 
         <div class="game-workspace">
-          <textarea id="game-input" placeholder="Click 'Trigger Inbound Call' above, then type: I'm sorry to miss your call, I will call you back in a moment." disabled></textarea>
+          <textarea id="game-input" placeholder="Click 'Trigger Inbound Call' above, then type a callback message (minimum 20 characters)..." disabled></textarea>
           <button id="btn-submit-game" class="btn btn-secondary btn-sm" disabled>Send Manual Reply</button>
         </div>
-
         <div class="game-results hidden" id="game-results-box">
           <div class="res-block">
             <span class="r-label">Your Manual Speed</span>
