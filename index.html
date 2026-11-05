@@ -217,7 +217,7 @@
 
         <h1>Your next hire <span class="gradient-text">isn’t human.</span></h1>
         <p class="hero-subtext">
-          AfterHours deploys AI agents that handle your operations end to end — from the first call to the final follow-up. You handle what only a human can. AI handles everything else.
+          AfterHours deploys AI agents that handle your operations from the first call to the final follow-up. You handle what only a human can. AI handles everything else.
         </p>
         <div class="hero-actions">
           <a href="#voice-ai" class="btn btn-shimmer-trigger magnetic-btn">Experience AfterHours AI</a>
@@ -882,72 +882,71 @@
       </div>
     </section>
 
-    <!-- Dashboard Console -->
-    <section class="dashboard-section" id="dashboard">
+    <section class="dashboard-section" id="ecosystem">
       <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Control Console</span>
-        <h2 class="shimmer-text">Unified Command Center</h2>
-        <p>Live oversight monitoring automated triggers, voice call conduits, and CRM status.</p>
+        <span class="section-tag">Connected Ecosystem</span>
+        <h2 class="shimmer-text">Plugs Right Into Your Existing Stack</h2>
+        <p>No need to rip and replace your software. AfterHours connects directly to your phone lines, calendars, and CRM in minutes.</p>
       </div>
 
-      <div class="dashboard-shell reveal-on-scroll">
-        <div class="dash-bar">
-          <div class="dash-status">
-            <span class="status-dot"></span> System Status: <strong class="text-cyan">ONLINE & READY</strong>
+      <div class="ecosystem-grid reveal-on-scroll">
+        <div class="eco-card tilt-card">
+          <div class="eco-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></span>
+            <span class="eco-tag">Telephony &amp; SIP</span>
           </div>
-          <div class="dash-mode" id="console-mode-tag">Mode: AfterHours AI Interactive Simulator</div>
-        </div>
-
-        <div class="dash-metrics">
-          <div class="metric-card">
-            <span class="m-label">Leads Recovered</span>
-            <span class="m-value count-up" id="val-leads" data-value="142">0</span>
-          </div>
-          <div class="metric-card">
-            <span class="m-label">Calls Handled</span>
-            <span class="m-value count-up" id="val-calls" data-value="189">0</span>
-          </div>
-          <div class="metric-card">
-            <span class="m-label">WhatsApp Dispatched</span>
-            <span class="m-value count-up" id="val-whatsapp" data-value="176">0</span>
-          </div>
-          <div class="metric-card">
-            <span class="m-label">Emails Delivered</span>
-            <span class="m-value count-up" id="val-emails" data-value="158">0</span>
+          <h3 class="eco-title">Existing Phone Numbers</h3>
+          <p class="eco-desc">Forward missed or after-hours calls from your current business line, or let AfterHours answer every incoming call on the first ring.</p>
+          <div class="eco-pills">
+            <span class="eco-pill">Call Forwarding</span>
+            <span class="eco-pill">SIP Trunking</span>
+            <span class="eco-pill">Twilio &amp; VoIP</span>
           </div>
         </div>
 
-        <div class="dash-main-split">
-          <div class="dash-panel">
-            <h3 class="dash-panel-title">Live Automation Activity Feed</h3>
-            <div class="activity-feed" id="activity-feed"></div>
+        <div class="eco-card tilt-card">
+          <div class="eco-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-briefcase"></use></svg></span>
+            <span class="eco-tag">Live Calendars</span>
           </div>
+          <h3 class="eco-title">Real-Time Scheduling</h3>
+          <p class="eco-desc">Checks your team's live availability while on the call, locks in open time slots, and prevents double bookings automatically.</p>
+          <div class="eco-pills">
+            <span class="eco-pill">Google Calendar</span>
+            <span class="eco-pill">Cal.com</span>
+            <span class="eco-pill">Outlook</span>
+          </div>
+        </div>
 
-         <div class="dash-panel">
-            <h3 class="dash-panel-title">Live Interactive AfterHours AI Simulator</h3>
-            <div class="sim-form-box">
-              <label class="sim-label" for="sim-phone">Test Inbound Call Trigger</label>
-              <div class="sim-input-row">
-                <input type="text" id="sim-phone" value="+1 (555) 019-2831" placeholder="Enter Contact / Phone..." />
-                <button class="btn btn-shimmer-trigger btn-sm" id="btn-trigger-sim">Test Trigger</button>
-              </div>
-            </div>
-            
-            <div class="ai-console">
-              <div class="ai-msg msg-in">
-                <span class="msg-type">Simulated Inbound Call</span>
-                <p id="sim-inbound-text">Inbound call received from +1 (555) 019-2831 outside operating hours.</p>
-              </div>
-              <div class="ai-msg msg-ai">
-                <span class="msg-type type-ai">AfterHours AI Response</span>
-                <p id="sim-outbound-text">"Hello! Thanks for calling Apex Enterprises. I can qualify your request, handle your intake details, and lock in your appointment right now."</p>
-              </div>
-            </div>
-          </div> 
+        <div class="eco-card tilt-card">
+          <div class="eco-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle"></use></svg></span>
+            <span class="eco-tag">Instant Dispatch</span>
+          </div>
+          <h3 class="eco-title">WhatsApp, SMS &amp; Email</h3>
+          <p class="eco-desc">Sends booking confirmations to customers and alerts your on-call emergency staff via WhatsApp and email the second a call finishes.</p>
+          <div class="eco-pills">
+            <span class="eco-pill">WhatsApp Business</span>
+            <span class="eco-pill">Automated Email</span>
+            <span class="eco-pill">SMS Alerts</span>
+          </div>
+        </div>
+
+        <div class="eco-card tilt-card">
+          <div class="eco-top">
+            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg></span>
+            <span class="eco-tag">Database Sync</span>
+          </div>
+          <h3 class="eco-title">CRM &amp; Spreadsheets</h3>
+          <p class="eco-desc">Pushes caller contact details, full call recordings, and structured job notes straight into your database with zero manual typing.</p>
+          <div class="eco-pills">
+            <span class="eco-pill">HubSpot</span>
+            <span class="eco-pill">Salesforce</span>
+            <span class="eco-pill">Google Sheets</span>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- CTA -->
     <section class="cta-section" id="contact">
       <div class="cta-card tilt-card reveal-on-scroll">
@@ -1062,7 +1061,7 @@
       <div class="modal-header">
         <span class="modal-badge">BEFORE YOU GO</span>
         <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-top: 6px;">Don't Leave Ringing Lines Behind</h3>
-       <p style="margin-top: 10px;">Deploy AfterHours AI to run your operations end to end — answering every call in under 1 ring, qualifying leads, and handling follow-ups automatically.</p>
+      <p style="margin-top: 10px;">Deploy AfterHours AI to answer every call in under 1 second, qualify leads, and dispatch your team automatically.</p>
       </div>
 
       <div class="exit-modal-actions">
