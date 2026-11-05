@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>AfterHours — Your Next Hire Isn’t Human</title>
+  <title>AfterHours — Your Next Hire Isn’t Human</title>
   <meta name="description" content="AfterHours deploys AI agents that run your business operations end to end - calls, leads, bookings, follow-ups and more. You handle what only a human can. AI handles everything else." />
   <link rel="canonical" href="https://www.afterhoursautomation.in/" />
   
-  <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AfterHours Automation" />
   <meta property="og:locale" content="en_US" />
@@ -19,7 +18,6 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AfterHours — Your Next Hire Isn’t Human" />
   <meta name="twitter:description" content="AfterHours deploys AI agents that run your business operations end to end - calls, leads, bookings, follow-ups and more. You handle what only a human can. AI handles everything else." />
@@ -30,11 +28,9 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
  
-  
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
   
- <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,7 +69,6 @@
               "text": "Not at all. AfterHours AI uses ultra-fast neural speech synthesis. It speaks with natural cadence, adapts accent inflections, handles interruptions seamlessly, and conducts realistic human conversations."
             }
           },
-          },
           {
             "@type": "Question",
             "name": "How does the AI handle caller addresses and appointment booking?",
@@ -103,9 +98,9 @@
     ]
   }
   </script>
- <!-- Conditional Google Analytics 4 Loader -->
+
   <script>
-    window.GA_MEASUREMENT_ID = window.GA_MEASUREMENT_ID || ''; // Injected via Vercel / api-config.js
+    window.GA_MEASUREMENT_ID = window.GA_MEASUREMENT_ID || '';
     if (window.GA_MEASUREMENT_ID) {
       var script1 = document.createElement('script');
       script1.async = true;
@@ -121,135 +116,71 @@
 </head>
 <body>
 
-  <!-- Icon sprite (Lucide, ISC license) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" /></symbol>
-  <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />
-  <path d="M12 19V5" /></symbol>
-  <symbol id="icon-brain" viewBox="0 0 24 24"><path d="M12 18V5" />
-  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
-  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
-  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
-  <path d="M18 18a4 4 0 0 0 2-7.464" />
-  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
-  <path d="M6 18a4 4 0 0 1-2-7.464" />
-  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
-  <symbol id="icon-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-  <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
-  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
-  <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
-  <path d="M5 21h14" /></symbol>
-  <symbol id="icon-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
-  <symbol id="icon-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" />
-  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
-  <path d="M14 18v-7" />
-  <path d="M18 18v-7" />
-  <path d="M3 22h18" />
-  <path d="M6 18v-7" /></symbol>
-  <symbol id="icon-laugh" viewBox="0 0 24 24"><path d="M15 10V9" />
-  <path d="M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302" />
-  <path d="M9 10V9" />
-  <circle cx="12" cy="12" r="10" /></symbol>
-  <symbol id="icon-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
-  <symbol id="icon-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
-  <symbol id="icon-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
-  <symbol id="icon-mic" viewBox="0 0 24 24"><path d="M12 19v3" />
-  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-  <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
-  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
-  <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
-  <rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
-  <symbol id="icon-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-  <path d="M21 3v5h-5" />
-  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-  <path d="M8 16H3v5" /></symbol>
-  <symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18" />
-  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
-  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
-  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
-  <path d="M7 21h10" /></symbol>
-  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
-  <symbol id="icon-smile" viewBox="0 0 24 24"><path d="M15 10V9" />
-  <path d="M16.472 15a6 6 0 01-8.943 0" />
-  <path d="M9 10V9" />
-  <circle cx="12" cy="12" r="10" /></symbol>
-  <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" />
-  <path d="M10 4 8.75 6.5 6 6" />
-  <path d="m14 20 1.25-2.5L18 18" />
-  <path d="m14 4 1.25 2.5L18 6" />
-  <path d="m17 21-3-6h-4" />
-  <path d="m17 3-3 6 1.5 3" />
-  <path d="M2 12h6.5L10 9" />
-  <path d="m20 10-1.5 2 1.5 2" />
-  <path d="M22 12h-6.5L14 15" />
-  <path d="m4 10 1.5 2L4 14" />
-  <path d="m7 21 3-6-1.5-3" />
-  <path d="m7 3 3 6h4" /></symbol>
-  <symbol id="icon-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" />
-  <path d="M5 2v2" />
-  <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
-  <path d="M8 15a6 6 0 0 0 12 0v-3" />
-  <circle cx="20" cy="10" r="2" /></symbol>
-  <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
-  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
-  <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+    <symbol id="icon-brain" viewBox="0 0 24 24"><path d="M12 18V5" /><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" /><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" /><path d="M18 18a4 4 0 0 0 2-7.464" /><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" /><path d="M6 18a4 4 0 0 1-2-7.464" /><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="icon-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></symbol>
+    <symbol id="icon-laugh" viewBox="0 0 24 24"><path d="M15 10V9" /><path d="M7.084 14.302a5.12 5.12 0 009.833 0 .24.24 0 00-.235-.302H7.32a.24.24 0 00-.235.302" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+    <symbol id="icon-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+    <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+    <symbol id="icon-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+    <symbol id="icon-smile" viewBox="0 0 24 24"><path d="M15 10V9" /><path d="M16.472 15a6 6 0 01-8.943 0" /><path d="M9 10V9" /><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" /><path d="M10 4 8.75 6.5 6 6" /><path d="m14 20 1.25-2.5L18 18" /><path d="m14 4 1.25 2.5L18 6" /><path d="m17 21-3-6h-4" /><path d="m17 3-3 6 1.5 3" /><path d="M2 12h6.5L10 9" /><path d="m20 10-1.5 2 1.5 2" /><path d="M22 12h-6.5L14 15" /><path d="m4 10 1.5 2L4 14" /><path d="m7 21 3-6-1.5-3" /><path d="m7 3 3 6h4" /></symbol>
+    <symbol id="icon-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /><path d="M5 2v2" /><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /><path d="M8 15a6 6 0 0 0 12 0v-3" /><circle cx="20" cy="10" r="2" /></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
   </svg>
 
-
-  <!-- Custom Inertia Cursor -->
   <div id="cursor-dot" class="cursor-dot"></div>
   <div id="cursor-ring" class="cursor-ring"></div>
 
-  <!-- Signature shader backdrop (desktop, WebGL-capable, motion-safe only —
-       see initShaderBackground() in script.js). Falls back to the CSS
-       glow orbs below when unavailable. -->
   <canvas id="shader-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Depth Glows (fallback atmosphere when the shader isn't running) -->
   <div class="glow-orb glow-primary"></div>
   <div class="glow-orb glow-secondary"></div>
   <div class="grain-overlay"></div>
   <div class="vignette-overlay"></div>
 
-  <!-- Back To Top Button -->
   <button id="btn-back-to-top" class="back-to-top-btn" aria-label="Back to top">
     <span class="btn-arrow"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></span>
   </button>
 
-  <!-- Floating Glassmorphic Activity Ribbon (Desktop Only) -->
   <div id="activity-ribbon" class="activity-ribbon desktop-only-ribbon">
     <span class="ribbon-dot"></span>
     <span id="ribbon-text" class="ribbon-text"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> AfterHours AI handled inbound call in Chicago (3s ago)</span>
   </div>
 
-  <!-- Header Navigation -->
   <header class="navbar">
     <div class="logo">
-     <span class="logo-crop-wrapper">
-  <img src="logo.jpeg" alt="AfterHours Automation" class="logo-3d-raw" />
-</span>
-<span class="logo-text shimmer-text">AFTERHOURS AUTOMATION</span>
+      <span class="logo-crop-wrapper">
+        <img src="logo.jpeg" alt="AfterHours Automation" class="logo-3d-raw" />
+      </span>
+      <span class="logo-text shimmer-text">AFTERHOURS AUTOMATION</span>
     </div>
 
-    <!-- Mobile Hamburger Toggle -->
     <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
     </button>
 
-   <nav class="nav-links" id="nav-links-menu">
-      <!-- Priority Links -->
+    <nav class="nav-links" id="nav-links-menu">
       <a href="#workflow" class="nav-item">Workflow</a>
       <a href="#industry" class="nav-item">Industries</a>
       <a href="#game" class="nav-item">Speed Test</a>
       <a href="#dashboard" class="nav-item">Console</a>
       <a href="/blog" class="nav-item">Blog</a>
 
-    <div class="nav-dropdown">
+      <div class="nav-dropdown">
         <span class="nav-dropdown-trigger">More ▼</span>
         <div class="nav-dropdown-menu">
           <a href="#workflow">Workflow</a>
@@ -264,17 +195,15 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
       <button id="btn-open-login" class="btn btn-outline nav-btn login-nav-btn">
         <span class="lock-icon"><svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg></span> Client Portal
       </button>
       <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-btn">Book a Demo</a>
-     
     </nav>
   </header>
 
   <main>
-  <section class="hero" id="hero">
+    <section class="hero" id="hero">
       <div class="hero-content reveal-on-scroll">
         <div class="hero-badge">
           <span class="pulse-indicator"></span>
@@ -297,29 +226,26 @@
       </div>
     </section>
 
-    <!-- WORKFLOW SECTION -->
+    <!-- Workflow -->
     <section class="workflow-section" id="workflow">
       <div class="section-header reveal-on-scroll">
         <div class="header-status-line">
           <span class="section-tag">Live Autonomous Sequence</span>
-          <span class="auto-play-indicator"><span class="mini-pulse"></span> AUTO SEQUENCE VIEWPORT</span>
         </div>
         <h2 class="shimmer-text">Automated Call & Lead Recovery Sequence</h2>
-        <p>Watch each stage transition automatically in sequence when viewing this section, or click any stage to take manual control.</p>
+        <p>From the first ring to the final CRM update, here is how AfterHours runs a customer interaction end to end.</p>
       </div>
 
       <div class="workflow-layout reveal-on-scroll">
         <div class="workflow-rail">
           <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
 
-          
-
           <div class="step-card tilt-card active" data-step="1" id="step-node-1">
             <div class="step-top">
               <span class="step-id">01</span>
-              <span class="status-pill state-incoming">CALL_INBOUND_PICKUP</span>
+              <span class="status-pill state-incoming">Instant Answer</span>
             </div>
-            <h3>24/7 Instant Call Pickup</h3>
+            <h3>24/7 Call Pickup</h3>
             <p>Inbound phone call is answered in under 1 ring by AfterHours AI in a natural, conversational voice.</p>
             <div class="step-hud">
               <span>Channel: Live Voice Call</span>
@@ -330,59 +256,59 @@
           <div class="step-card tilt-card" data-step="2" id="step-node-2">
             <div class="step-top">
               <span class="step-id">02</span>
-              <span class="status-pill state-active">HUMAN_DIALOG_INTAKE</span>
+              <span class="status-pill state-active">Qualification</span>
             </div>
-            <h3>Natural Voice Dialog & Intake</h3>
-            <p>AfterHours AI engages in fluent conversation, takes caller name, service needs, address, and booking preferences.</p>
+            <h3>Natural Voice Dialog</h3>
+            <p>AfterHours AI engages in fluent conversation, qualifies the lead, and determines the exact service needed.</p>
             <div class="step-hud">
-              <span>Voice Engine: Realistic Speech Flow</span>
-              <span class="hud-highlight">Response Speed: Instant</span>
+              <span>Voice Engine: Realistic Speech</span>
+              <span class="hud-highlight">Latency: Ultra-Low</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="3" id="step-node-3">
             <div class="step-top">
               <span class="step-id">03</span>
-              <span class="status-pill state-missed">DATA_EXTRACTION</span>
+              <span class="status-pill state-missed">Scheduling</span>
             </div>
-            <h3>Appointment Locked & Logged</h3>
+            <h3>Appointment Locked</h3>
             <p>Inquiry details, qualification notes, and appointment timestamps are structured automatically.</p>
             <div class="step-hud">
-              <span>Data Process: Structured automatically</span>
-              <span class="hud-highlight">Accuracy: Verified accurate</span>
+              <span>Data Process: Structured Output</span>
+              <span class="hud-highlight">Accuracy: Verified</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="4" id="step-node-4">
             <div class="step-top">
               <span class="step-id">04</span>
-              <span class="status-pill state-sent">WHATSAPP_DISPATCH</span>
+              <span class="status-pill state-sent">Confirmation</span>
             </div>
-            <h3>Instant WhatsApp & Email Summary</h3>
-            <p>Caller immediately receives a personalized WhatsApp confirmation text with booking summary and location pin.</p>
+            <h3>Automated Dispatch</h3>
+            <p>Branded confirmation messages and calendar invites are sent to the client the moment the call concludes.</p>
             <div class="step-hud">
-              <span>Channels: WhatsApp + Email + SMS</span>
-              <span class="hud-highlight">Dispatch: Immediate</span>
+              <span>Action: Instant Dispatch</span>
+              <span class="hud-highlight">Deliverability: 100%</span>
             </div>
           </div>
 
           <div class="step-card tilt-card" data-step="5" id="step-node-5">
             <div class="step-top">
               <span class="step-id">05</span>
-              <span class="status-pill state-secured">CRM_SHEET_SYNC</span>
+              <span class="status-pill state-secured">CRM Sync</span>
             </div>
-            <h3>Synced to CRM & Spreadsheets</h3>
-            <p>Lead contact card, address details, call recording, and scheduled booking sync automatically into your CRM.</p>
+            <h3>Database Update</h3>
+            <p>The structured lead card and full call transcript are injected directly into your existing CRM.</p>
             <div class="step-hud">
-              <span>CRM Status: Booked & Synced</span>
-              <span class="hud-highlight">Outcome: CONVERTED</span>
+              <span>Sync Status: Real-Time</span>
+              <span class="hud-highlight">Manual Entry: Eliminated</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 24/7 VOICE AI SHOWCASE SECTION -->
+    <!-- Voice AI -->
     <section class="voice-section" id="voice-ai">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Next-Gen Voice Operations</span>
@@ -391,7 +317,7 @@
       </div>
 
       <div class="glass-card tilt-card reveal-on-scroll voice-card-container">
-       <div class="voice-badge">
+        <div class="voice-badge">
           <span class="status-pill state-active">Live Voice Engine</span>
         </div>
         <h2 class="voice-card-title">Real Conversational AI for Your Calls</h2>
@@ -399,122 +325,122 @@
           No phone menus or robotic prompts. Your callers get a natural conversation. The AI listens to their issue, answers questions, and books the appointment right on the call.
         </p>
             
-            <div class="voice-feature-list">
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Instant Call Pickup</strong> (Never misses a ringing call)
-              </div>
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Caller Name, Phone & Address Extraction</strong>
-              </div>
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automated Calendar Scheduling & Rescheduling</strong>
-              </div>
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Real-Time CRM & Google Sheets Integration</strong>
-              </div>
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automatic WhatsApp Confirmation Dispatched</strong>
-              </div>
-            </div>
-
-            <div class="more-voice-samples-box">
-            <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-shimmer-trigger btn-sm more-samples-btn">
-    <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Listen to More Voice AI Samples &amp; Book Demo
-            </a>
-            </div>
+        <div class="voice-feature-list">
+          <div class="voice-feature-item">
+            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Instant Call Pickup</strong> (Never misses a ringing call)
           </div>
-
-          <!-- Animated Audio Telemetry Visualizer & Voice Sample Player -->
-          <div class="voice-telemetry-box">
-            <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
-            <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
-            
-            <div class="voice-equalizer" id="voice-equalizer-bars">
-              <span class="eq-bar eq-1"></span>
-              <span class="eq-bar eq-2"></span>
-              <span class="eq-bar eq-3"></span>
-              <span class="eq-bar eq-4"></span>
-              <span class="eq-bar eq-5"></span>
-              <span class="eq-bar eq-6"></span>
-            </div>
-
-           <div class="voice-audio-player">
-              <span class="audio-player-label">Live Call Samples</span>
-              <div class="sample-selector-pills">
-                <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
-                <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
-                <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
-              </div>
-             <div class="audio-controls-row">
-                <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </button>
-                <div class="audio-waveform-progress">
-                  <div id="sample-progress" class="audio-progress-fill"></div>
-                  <span id="sample-time" class="audio-time-display">0:00</span>
-                </div>
-              </div>
-              <p id="sample-transcript-text" class="sample-transcript-box">
-                "Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"
-              </p>
-              <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
-            </div>
-
-            <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
+          <div class="voice-feature-item">
+            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Caller Name, Phone & Address Extraction</strong>
+          </div>
+          <div class="voice-feature-item">
+            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automated Calendar Scheduling & Rescheduling</strong>
+          </div>
+          <div class="voice-feature-item">
+            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Real-Time CRM & Google Sheets Integration</strong>
+          </div>
+          <div class="voice-feature-item">
+            <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automatic WhatsApp Confirmation Dispatched</strong>
           </div>
         </div>
 
-        <!-- LIVE SPEECH TO CRM PARSING SIMULATOR -->
-        <div class="crm-parser-wrapper">
-         <div class="section-header" style="margin-bottom: 24px;">
-            <span class="section-tag">Structured Automated Intake</span>
-            <h3 class="shimmer-text" style="font-size: 1.6rem; font-family: var(--font-heading);">Speech-to-CRM Live Parsing Simulator</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Click a call scenario to see how raw human conversation is structured into CRM fields instantly.</p>
-          </div>
+        <div class="more-voice-samples-box">
+          <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-shimmer-trigger btn-sm more-samples-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Listen to More Voice AI Samples &amp; Book Demo
+          </a>
+        </div>
+      </div>
 
-          <div class="parser-pills-row">
-            <button class="parser-pill active" data-scenario="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Emergency AC Breakdown</button>
-            <button class="parser-pill" data-scenario="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental Consultation</button>
-            <button class="parser-pill" data-scenario="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Auto Insurance Quote</button>
-          </div>
+      <div class="voice-telemetry-box">
+        <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
+        <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
+        
+        <div class="voice-equalizer" id="voice-equalizer-bars">
+          <span class="eq-bar eq-1"></span>
+          <span class="eq-bar eq-2"></span>
+          <span class="eq-bar eq-3"></span>
+          <span class="eq-bar eq-4"></span>
+          <span class="eq-bar eq-5"></span>
+          <span class="eq-bar eq-6"></span>
+        </div>
 
-          <div class="parser-grid">
-            <div class="parser-panel transcript-panel">
-              <div class="panel-tag-header">
-                <span class="mini-pulse cyan"></span>
-                <span>RAW CALL TRANSCRIPT</span>
-              </div>
-              <p id="parser-typing-text" class="parser-transcript-text">
-                "Hi, this is Sarah Connor. My AC unit completely stopped blowing cold air at 104 Park Avenue. Can someone come emergency repair it tomorrow morning?"
-              </p>
+        <div class="voice-audio-player">
+          <span class="audio-player-label">Live Call Samples</span>
+          <div class="sample-selector-pills">
+            <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
+            <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
+            <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
+          </div>
+          
+          <div class="audio-controls-row">
+            <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="audio-waveform-progress">
+              <div id="sample-progress" class="audio-progress-fill"></div>
+              <span id="sample-time" class="audio-time-display">0:00</span>
             </div>
+          </div>
+          
+          <div class="sample-transcript-box">
+            <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
+          </div>
 
-            <div class="parser-panel crm-output-panel">
-              <div class="panel-tag-header">
-                <span class="mini-dot emerald"></span>
-                <span>STRUCTURED CRM DATA</span>
+          <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
+        </div>
+
+        <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
+      </div>
+
+      <!-- CRM Simulator -->
+      <div class="crm-parser-wrapper">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <span class="section-tag">Structured Automated Intake</span>
+          <h3 class="shimmer-text" style="font-size: 1.6rem; font-family: var(--font-heading);">Speech-to-CRM Live Parsing Simulator</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Click a call scenario to see how raw human conversation is structured into CRM fields instantly.</p>
+        </div>
+
+        <div class="parser-pills-row">
+          <button class="parser-pill active" data-scenario="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> Emergency AC Breakdown</button>
+          <button class="parser-pill" data-scenario="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental Consultation</button>
+          <button class="parser-pill" data-scenario="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Auto Insurance Quote</button>
+        </div>
+
+        <div class="parser-grid">
+          <div class="parser-panel transcript-panel">
+            <div class="panel-tag-header">
+              <span class="mini-pulse cyan"></span>
+              <span>RAW CALL TRANSCRIPT</span>
+            </div>
+            <p id="parser-typing-text" class="parser-transcript-text">
+              "Hi, this is Sarah Connor. My AC unit completely stopped blowing cold air at 104 Park Avenue. Can someone come emergency repair it tomorrow morning?"
+            </p>
+          </div>
+
+          <div class="parser-panel crm-output-panel">
+            <div class="panel-tag-header">
+              <span class="mini-dot emerald"></span>
+              <span>STRUCTURED CRM DATA</span>
+            </div>
+            <div class="crm-fields-grid">
+              <div class="crm-field-row">
+                <span class="f-label">Caller Name:</span>
+                <strong class="f-val text-cyan" id="crm-val-name">Sarah Connor</strong>
               </div>
-              <div class="crm-fields-grid">
-                <div class="crm-field-row">
-                  <span class="f-label">Caller Name:</span>
-                  <strong class="f-val text-cyan" id="crm-val-name">Sarah Connor</strong>
-                </div>
-                <div class="crm-field-row">
-                  <span class="f-label">Service Type:</span>
-                  <strong class="f-val" id="crm-val-service">Emergency AC Repair</strong>
-                </div>
-                <div class="crm-field-row">
-                  <span class="f-label">Property Address:</span>
-                  <strong class="f-val" id="crm-val-address">104 Park Avenue</strong>
-                </div>
-                <div class="crm-field-row">
-                  <span class="f-label">Urgency Level:</span>
-                  <strong class="f-val text-red" id="crm-val-urgency">HIGH (Emergency)</strong>
-                </div>
-                <div class="crm-field-row">
-                  <span class="f-label">Booking Slot:</span>
-                  <strong class="f-val text-emerald" id="crm-val-slot">Tomorrow 8:30 AM (Confirmed)</strong>
-                </div>
+              <div class="crm-field-row">
+                <span class="f-label">Service Type:</span>
+                <strong class="f-val" id="crm-val-service">Emergency AC Repair</strong>
+              </div>
+              <div class="crm-field-row">
+                <span class="f-label">Property Address:</span>
+                <strong class="f-val" id="crm-val-address">104 Park Avenue</strong>
+              </div>
+              <div class="crm-field-row">
+                <span class="f-label">Urgency Level:</span>
+                <strong class="f-val text-red" id="crm-val-urgency">HIGH (Emergency)</strong>
+              </div>
+              <div class="crm-field-row">
+                <span class="f-label">Booking Slot:</span>
+                <strong class="f-val text-emerald" id="crm-val-slot">Tomorrow 8:30 AM (Confirmed)</strong>
               </div>
             </div>
           </div>
@@ -522,7 +448,7 @@
       </div>
     </section>
 
-    <!-- INDUSTRY SPECIFIC USE-CASE SELECTOR -->
+    <!-- Industry -->
     <section class="industry-section" id="industry">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Tailored Industry Workflows</span>
@@ -568,73 +494,61 @@
       </div>
     </section>
 
-   <section class="workforce-section" id="workforce">
+    <!-- Workforce (Interactive Split-Screen Command Center Shell) -->
+    <section class="workforce-section" id="workforce">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">AI Workforce</span>
         <h2 class="shimmer-text">Your Autonomous Operations Team</h2>
-        <p>Deploy specialized AI agents to handle intake, scheduling, and follow-ups so your team can focus on closing deals and delivering service.</p>
+        <p>Deploy specialized AI agents to handle intake, scheduling, and follow-ups so your team can focus on closing deals.</p>
       </div>
 
-      <div class="card-grid reveal-on-scroll">
-        <div class="glass-card tilt-card">
-          <div class="card-top-bar">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></span>
-            <span class="card-tech-tag">Front Desk</span>
-          </div>
-          <h3>Voice Intake Specialist</h3>
-          <p>Answers inbound calls in under 1 ring, handles multi-turn dialog, triages symptoms or job urgency, and handles objections naturally.</p>
-          <div class="card-status-bar">
-            <span class="mini-dot cyan"></span>
-            <span>Latency: &lt; 800ms</span>
-            <span style="margin-left:auto;">Voice &amp; SMS</span>
-          </div>
+      <div class="command-center-shell reveal-on-scroll">
+        <div class="roster-list">
+          <button class="roster-tab active" data-agent="front-desk">
+            <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></span>
+            <div class="roster-text">
+              <span class="roster-title">Front Desk Agent</span>
+              <span class="roster-desc">Instant Voice Intake</span>
+            </div>
+          </button>
+          <button class="roster-tab" data-agent="operations">
+            <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+            <div class="roster-text">
+              <span class="roster-title">Operations Agent</span>
+              <span class="roster-desc">Lead Qualification</span>
+            </div>
+          </button>
+          <button class="roster-tab" data-agent="dispatch">
+            <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+            <div class="roster-text">
+              <span class="roster-title">Dispatch Agent</span>
+              <span class="roster-desc">Omnichannel Routing</span>
+            </div>
+          </button>
+          <button class="roster-tab" data-agent="database">
+            <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
+            <div class="roster-text">
+              <span class="roster-title">Database Agent</span>
+              <span class="roster-desc">Real-Time CRM Sync</span>
+            </div>
+          </button>
         </div>
 
-        <div class="glass-card tilt-card">
-          <div class="card-top-bar">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg></span>
-            <span class="card-tech-tag">Operations</span>
+        <div class="output-window">
+          <div class="output-header">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-title" id="output-window-title">System Standby</span>
           </div>
-          <h3>Triage &amp; Qualification Agent</h3>
-          <p>Reads incoming requests, extracts structured fields, verifies insurance or policy details, and flags high-priority tickets for your staff.</p>
-          <div class="card-status-bar">
-            <span class="mini-dot indigo"></span>
-            <span>Logic: Dynamic</span>
-            <span style="margin-left:auto;">Data Parsing</span>
-          </div>
-        </div>
-
-        <div class="glass-card tilt-card">
-          <div class="card-top-bar">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle"></use></svg></span>
-            <span class="card-tech-tag">Dispatch</span>
-          </div>
-          <h3>Follow-Up Coordinator</h3>
-          <p>Fires instant confirmation messages, calendar invites, location pins, and multi-day sequence emails the moment a call wraps up.</p>
-          <div class="card-status-bar">
-            <span class="mini-dot emerald"></span>
-            <span>Trigger: Post-Call</span>
-            <span style="margin-left:auto;">Omnichannel</span>
-          </div>
-        </div>
-
-        <div class="glass-card tilt-card">
-          <div class="card-top-bar">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg></span>
-            <span class="card-tech-tag">Database</span>
-          </div>
-          <h3>CRM Sync Architect</h3>
-          <p>Pushes structured lead cards, call transcripts, and status updates directly into Salesforce, HubSpot, or Google Sheets.</p>
-          <div class="card-status-bar">
-            <span class="mini-dot violet"></span>
-            <span>Sync: Real-Time</span>
-            <span style="margin-left:auto;">API Bridge</span>
+          <div class="output-body" id="output-window-body">
+            <div class="log-line"><span class="log-time">System</span> <span class="log-action text-cyan">Awaiting agent selection...</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HUMAN VS AI SPEED GAME -->
+    <!-- Speed Game -->
     <section class="game-section" id="game">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Response Speed Benchmark</span>
@@ -670,7 +584,7 @@
       </div>
     </section>
 
-    <!-- BEFORE VS AFTER PROCESS SWITCHER -->
+    <!-- Compare -->
     <section class="process-switcher-section" id="compare">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Interactive Comparison</span>
@@ -707,7 +621,7 @@
       </div>
     </section>
 
-    <!-- MULTI-CURRENCY CALCULATOR -->
+    <!-- Calculator -->
     <section class="calculator-section" id="calc">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Interactive Revenue Calculator</span>
@@ -763,7 +677,7 @@
       </div>
     </section>
 
-    <!-- CAPABILITIES SECTION -->
+    <!-- Capabilities -->
     <section class="capabilities-section" id="capabilities">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Platform Features</span>
@@ -852,7 +766,7 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE FAQS ACCORDION SECTION -->
+    <!-- FAQ -->
     <section class="faq-section" id="faq">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Knowledge Base</span>
@@ -903,7 +817,7 @@
       </div>
     </section>
 
-    <!-- WHY SECTION -->
+    <!-- Why Section -->
     <section class="why-section" id="why">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Measurable Business Impact</span>
@@ -965,7 +879,7 @@
       </div>
     </section>
 
-    <!-- DASHBOARD CONSOLE & SIMULATOR -->
+    <!-- Dashboard Console -->
     <section class="dashboard-section" id="dashboard">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Control Console</span>
@@ -1031,8 +945,7 @@
       </div>
     </section>
 
-    <!-- FINAL CTA SECTION -->
-    <!-- FINAL CTA SECTION -->
+    <!-- CTA -->
     <section class="cta-section" id="contact">
       <div class="cta-card tilt-card reveal-on-scroll">
         <h2 class="shimmer-text">Let’s make every call count.</h2>
@@ -1044,7 +957,7 @@
     </section>
   </main>
 
-  <!-- RaSH CHATBOT WIDGET -->
+  <!-- RaSH Assistant Widget -->
   <div id="ai-chat-widget" class="ai-chat-widget">
     <button id="ai-chat-toggle" class="ai-chat-toggle" aria-label="Open RaSH Assistant">
       <svg class="rash-btn-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1080,13 +993,13 @@
       </div>
 
       <div class="chat-prompt-chips">
-<button class="chip-btn" data-query="How does AfterHours AI work?"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> AfterHours AI?</button>
-<button class="chip-btn" data-query="How does WhatsApp Automation work?"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle"></use></svg> WhatsApp Automation?</button>
-<button class="chip-btn" data-query="How does Email Automation work?"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> Email Automation?</button>
-<button class="chip-btn" data-query="How does CRM Sync work?"><svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg> CRM Sync?</button>
-<button class="chip-btn" data-query="How does pricing work?"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg> Custom Pricing?</button>
-<button class="chip-btn" data-query="Who are the founders?"><svg class="icon" aria-hidden="true"><use href="#icon-crown"></use></svg> Founders?</button>
-<button class="chip-btn" data-query="Tell me a joke"><svg class="icon" aria-hidden="true"><use href="#icon-laugh"></use></svg> Tell a Joke</button>
+        <button class="chip-btn" data-query="How does AfterHours AI work?"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> AfterHours AI?</button>
+        <button class="chip-btn" data-query="How does WhatsApp Automation work?"><svg class="icon" aria-hidden="true"><use href="#icon-message-circle"></use></svg> WhatsApp Automation?</button>
+        <button class="chip-btn" data-query="How does Email Automation work?"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> Email Automation?</button>
+        <button class="chip-btn" data-query="How does CRM Sync work?"><svg class="icon" aria-hidden="true"><use href="#icon-refresh-cw"></use></svg> CRM Sync?</button>
+        <button class="chip-btn" data-query="How does pricing work?"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg> Custom Pricing?</button>
+        <button class="chip-btn" data-query="Who are the founders?"><svg class="icon" aria-hidden="true"><use href="#icon-crown"></use></svg> Founders?</button>
+        <button class="chip-btn" data-query="Tell me a joke"><svg class="icon" aria-hidden="true"><use href="#icon-laugh"></use></svg> Tell a Joke</button>
       </div>
 
       <div class="chat-window-input">
@@ -1096,7 +1009,7 @@
     </div>
   </div>
 
-  <!-- CLIENT PORTAL LOGIN MODAL -->
+  <!-- Client Portal Login Modal -->
   <div id="login-modal" class="modal-backdrop hidden">
     <div class="modal-card tilt-card">
       <button id="btn-close-modal" class="modal-close-btn" aria-label="Close modal">×</button>
@@ -1138,7 +1051,7 @@
     </div>
   </div>
 
-  <!-- EXIT-INTENT DEMO MODAL -->
+  <!-- Exit-Intent Demo Modal -->
   <div id="exit-modal" class="modal-backdrop hidden">
     <div class="modal-card tilt-card exit-modal-card">
       <button id="btn-close-exit-modal" class="modal-close-btn" aria-label="Close modal">×</button>
@@ -1156,7 +1069,7 @@
     </div>
   </div>
 
-  <!-- REVENUE LOSS AUDIT MODAL -->
+  <!-- Revenue Loss Audit Modal -->
   <div id="loss-audit-modal" class="modal-backdrop hidden">
     <div class="modal-card tilt-card audit-modal-card">
       <button id="btn-close-audit-modal" class="modal-close-btn" aria-label="Close modal">×</button>
