@@ -399,54 +399,69 @@ function initCommandCenter() {
 
   const agentData = {
     'front-desk': {
-      title: 'process: voice_intake_specialist',
+      title: 'Front Desk Agent — Live Call Intake',
       logs: [
-        '<div class="log-line"><span class="log-time">[00:00:01]</span> <span class="log-action">Inbound call detected. Latency: 120ms</span></div>',
-        '<div class="log-line"><span class="log-time">[00:00:02]</span> <span class="log-action text-cyan">AI Voice Engine engaged.</span></div>',
-        '<div class="log-line"><span class="log-time">[00:00:45]</span> <span class="log-action">Symptoms triaged: "AC blowing warm air".</span></div>',
-        '<div class="log-line"><span class="log-time">[00:02:15]</span> <span class="log-action text-emerald">Appointment scheduled for tomorrow 9:00 AM.</span></div>'
+        '<div class="log-line"><span class="log-time">Step 1</span> <span class="log-action">Answers the phone in under 1 second.</span></div>',
+        '<div class="log-line"><span class="log-time">Step 2</span> <span class="log-action text-cyan">Talks naturally with the caller to understand what they need.</span></div>',
+        '<div class="log-line"><span class="log-time">Step 3</span> <span class="log-action">Collects caller name, phone number, and full address.</span></div>',
+        '<div class="log-line"><span class="log-time">Outcome</span> <span class="log-action text-emerald">Lead is qualified and passed to the Operations Agent.</span></div>'
       ]
     },
     'operations': {
-      title: 'process: triage_qualification',
+      title: 'Operations Agent — Priority Check & Routing',
       logs: [
-        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action">Analyzing inbound web request...</span></div>',
-        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action">Extracting structured fields: Name, Address, Urgency.</span></div>',
-        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action text-cyan">Insurance verified: Active.</span></div>',
-        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action text-emerald">Ticket flagged as HIGH PRIORITY.</span></div>'
+        '<div class="log-line"><span class="log-time">Review</span> <span class="log-action">Checks the caller details and job requirements.</span></div>',
+        '<div class="log-line"><span class="log-time">Decision</span> <span class="log-action text-cyan">Splits the request into High Priority or Normal Scheduling.</span></div>',
+        '<div class="log-line"><span class="log-time">If Urgent</span> <span class="log-action text-red">Routes immediately to the Emergency Agent for instant action.</span></div>',
+        '<div class="log-line"><span class="log-time">If Normal</span> <span class="log-action text-emerald">Routes to the Dispatch Agent to book a regular time slot.</span></div>'
+      ]
+    },
+    'emergency': {
+      title: 'Emergency Agent — Urgent Team Dispatch',
+      logs: [
+        '<div class="log-line"><span class="log-time">Alert</span> <span class="log-action text-red">High-priority emergency request received.</span></div>',
+        '<div class="log-line"><span class="log-time">Notify</span> <span class="log-action text-cyan">On-call specialist team is informed automatically via phone and WhatsApp.</span></div>',
+        '<div class="log-line"><span class="log-time">Location</span> <span class="log-action">Caller address and job notes are sent straight to the field worker.</span></div>',
+        '<div class="log-line"><span class="log-time">Status</span> <span class="log-action text-emerald">Emergency worker dispatched to the location immediately.</span></div>'
       ]
     },
     'dispatch': {
-      title: 'process: omnichannel_dispatch',
+      title: 'Dispatch Agent — Standard Scheduling',
       logs: [
-        '<div class="log-line"><span class="log-time">[Gateway]</span> <span class="log-action">Call wrapped. Triggering post-call sequence...</span></div>',
-        '<div class="log-line"><span class="log-time">[WhatsApp]</span> <span class="log-action text-cyan">Confirmation message sent to +1 (555) ***-**31.</span></div>',
-        '<div class="log-line"><span class="log-time">[Email]</span> <span class="log-action text-cyan">Calendar invite dispatched.</span></div>',
-        '<div class="log-line"><span class="log-time">[Gateway]</span> <span class="log-action text-emerald">Omnichannel sequence completed successfully.</span></div>'
+        '<div class="log-line"><span class="log-time">Schedule</span> <span class="log-action">Locks in the exact date and time for a normal appointment.</span></div>',
+        '<div class="log-line"><span class="log-time">Confirm</span> <span class="log-action text-cyan">Sends WhatsApp and email confirmation to the customer.</span></div>',
+        '<div class="log-line"><span class="log-time">Assign</span> <span class="log-action">Notifies the assigned staff member with the booking date and time.</span></div>',
+        '<div class="log-line"><span class="log-time">Status</span> <span class="log-action text-emerald">Worker is scheduled and dispatched at the booked time.</span></div>'
       ]
     },
     'database': {
-      title: 'process: crm_sync',
+      title: 'Database Agent — Automatic Records Update',
       logs: [
-        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action">Initiating secure CRM bridge...</span></div>',
-        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action">Pushing lead card & call transcript to existing CRM.</span></div>',
-        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action text-cyan">Status: 200 OK. Records updated.</span></div>',
-        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action text-emerald">Real-time sync complete. Zero manual entry.</span></div>'
+        '<div class="log-line"><span class="log-time">Connect</span> <span class="log-action">Connects directly to your CRM and Google Sheets.</span></div>',
+        '<div class="log-line"><span class="log-time">Save</span> <span class="log-action text-cyan">Uploads the customer contact card, full call recording, and summary.</span></div>',
+        '<div class="log-line"><span class="log-time">Tag</span> <span class="log-action">Marks the lead as Emergency Dispatched or Standard Booked.</span></div>',
+        '<div class="log-line"><span class="log-time">Status</span> <span class="log-action text-emerald">All records updated automatically with zero manual typing.</span></div>'
       ]
     }
   };
+
+  let activeTimers = [];
 
   function switchAgent(agentKey) {
     const data = agentData[agentKey];
     if (!data) return;
 
+    activeTimers.forEach(t => clearTimeout(t));
+    activeTimers = [];
+
     windowTitle.textContent = data.title;
     windowBody.innerHTML = '';
 
     data.logs.forEach((logHTML, index) => {
-      setTimeout(() => {
-        windowBody.innerHTML += logHTML;
-      }, index * 500); 
+      const timer = setTimeout(() => {
+        windowBody.insertAdjacentHTML('beforeend', logHTML);
+      }, index * 180);
+      activeTimers.push(timer);
     });
   }
 
@@ -460,6 +475,7 @@ function initCommandCenter() {
 
   switchAgent('front-desk');
 }
+
 function initAudioVoicePlayer() {
   const pills = document.querySelectorAll('.sample-pill');
   const playBtn = document.getElementById('btn-play-sample');
@@ -546,7 +562,6 @@ function initAudioVoicePlayer() {
     timeDisplay.textContent = '0:00';
   });
 }
-
 // Reaction Speed Game Logic
 function initReactionGame() {
   const startBtn = document.getElementById('btn-start-game');
