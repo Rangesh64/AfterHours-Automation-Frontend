@@ -474,44 +474,6 @@ function initAudioVoicePlayer() {
   });
 }
 
-// WhatsApp Script Customizer Logic
-function initScriptCustomizer() {
-  const bizInput = document.getElementById('cust-biz-name');
-  const toneBtns = document.querySelectorAll('.tone-btn');
-  const nameDisplay = document.getElementById('phone-contact-name');
-  const scriptText = document.getElementById('whatsapp-script-text');
-
-  if (!bizInput || !scriptText) return;
-
-  const toneScripts = {
-    friendly: (name) => `"Hi there! Thanks for speaking with ${name}. Your appointment details and booking summary have been confirmed. Tap here to view your calendar entry: [Booking Link]"`,
-    executive: (name) => `"Thank you for contacting ${name}. Your voice call intake has been logged. Please review your scheduled appointment window here: [Booking Link]"`,
-    urgent: (name) => `"VIP Dispatch: ${name} logged your voice call. Emergency technician / priority slot confirmed. Tap to review: [Booking Link]"`,
-    luxury: (name) => `"Greetings from ${name}. Thank you for speaking with our Voice Concierge. Allow us to present your private consultation confirmation: [Booking Link]"`
-  };
-
-  let currentTone = 'friendly';
-
-  function updateScript() {
-    const bizName = bizInput.value.trim() || 'Apex Enterprises';
-    if (nameDisplay) nameDisplay.textContent = `${bizName} AI`;
-    
-    const generator = toneScripts[currentTone] || toneScripts['friendly'];
-    scriptText.textContent = generator(bizName);
-  }
-
-  bizInput.addEventListener('input', updateScript);
-
-  toneBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      toneBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTone = btn.dataset.tone;
-      updateScript();
-    });
-  });
-}
-
 // Reaction Speed Game Logic
 function initReactionGame() {
   const startBtn = document.getElementById('btn-start-game');
@@ -1808,7 +1770,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCalculator();
   initRevenueAuditExporter();
   initAudioVoicePlayer();
-  initScriptCustomizer();
   initReactionGame();
   initRaSHChatbot();
   initProcessSwitcher();
