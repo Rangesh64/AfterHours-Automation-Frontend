@@ -399,7 +399,7 @@ function initCommandCenter() {
 
   const agentData = {
     'front-desk': {
-      title: 'Front Desk Agent — Live Call Intake',
+      title: 'Front Desk Agent: Live Call Intake',
       logs: [
         '<div class="log-line"><span class="log-time">Step 1</span> <span class="log-action">Answers the phone in under 1 second.</span></div>',
         '<div class="log-line"><span class="log-time">Step 2</span> <span class="log-action text-cyan">Talks naturally with the caller to understand what they need.</span></div>',
@@ -408,7 +408,7 @@ function initCommandCenter() {
       ]
     },
     'operations': {
-      title: 'Operations Agent — Priority Check & Routing',
+      title: 'Operations Agent: Priority Check & Routing',
       logs: [
         '<div class="log-line"><span class="log-time">Review</span> <span class="log-action">Checks the caller details and job requirements.</span></div>',
         '<div class="log-line"><span class="log-time">Decision</span> <span class="log-action text-cyan">Splits the request into High Priority or Normal Scheduling.</span></div>',
@@ -417,7 +417,7 @@ function initCommandCenter() {
       ]
     },
     'emergency': {
-      title: 'Emergency Agent — Urgent Team Dispatch',
+      title: 'Emergency Agent: Urgent Team Dispatch',
       logs: [
         '<div class="log-line"><span class="log-time">Alert</span> <span class="log-action text-red">High-priority emergency request received.</span></div>',
         '<div class="log-line"><span class="log-time">Notify</span> <span class="log-action text-cyan">On-call specialist team is informed automatically via phone and WhatsApp.</span></div>',
@@ -426,7 +426,7 @@ function initCommandCenter() {
       ]
     },
     'dispatch': {
-      title: 'Dispatch Agent — Standard Scheduling',
+      title: 'Dispatch Agent: Standard Scheduling',
       logs: [
         '<div class="log-line"><span class="log-time">Schedule</span> <span class="log-action">Locks in the exact date and time for a normal appointment.</span></div>',
         '<div class="log-line"><span class="log-time">Confirm</span> <span class="log-action text-cyan">Sends WhatsApp and email confirmation to the customer.</span></div>',
@@ -435,7 +435,7 @@ function initCommandCenter() {
       ]
     },
     'database': {
-      title: 'Database Agent — Automatic Records Update',
+      title: 'Database Agent: Automatic Records Update',
       logs: [
         '<div class="log-line"><span class="log-time">Connect</span> <span class="log-action">Connects directly to your CRM and Google Sheets.</span></div>',
         '<div class="log-line"><span class="log-time">Save</span> <span class="log-action text-cyan">Uploads the customer contact card, full call recording, and summary.</span></div>',
