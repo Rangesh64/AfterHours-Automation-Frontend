@@ -497,12 +497,11 @@
       </div>
     </section>
 
-    <!-- Workforce (Interactive Split-Screen Command Center Shell) -->
-    <section class="workforce-section" id="workforce">
+   <section class="workforce-section" id="workforce">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">AI Workforce</span>
         <h2 class="shimmer-text">Your Autonomous Operations Team</h2>
-        <p>Deploy specialized AI agents to handle intake, scheduling, and follow-ups so your team can focus on closing deals.</p>
+        <p>Five specialized agents that answer calls, check urgency, dispatch your team, and update your database automatically.</p>
       </div>
 
       <div class="command-center-shell reveal-on-scroll">
@@ -511,28 +510,35 @@
             <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg></span>
             <div class="roster-text">
               <span class="roster-title">Front Desk Agent</span>
-              <span class="roster-desc">Instant Voice Intake</span>
+              <span class="roster-desc">Takes Calls &amp; Qualifies Leads</span>
             </div>
           </button>
           <button class="roster-tab" data-agent="operations">
             <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
             <div class="roster-text">
               <span class="roster-title">Operations Agent</span>
-              <span class="roster-desc">Lead Qualification</span>
+              <span class="roster-desc">Priority Check &amp; Routing</span>
+            </div>
+          </button>
+          <button class="roster-tab" data-agent="emergency">
+            <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+            <div class="roster-text">
+              <span class="roster-title">Emergency Agent</span>
+              <span class="roster-desc">High-Priority Team Alert</span>
             </div>
           </button>
           <button class="roster-tab" data-agent="dispatch">
             <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
             <div class="roster-text">
               <span class="roster-title">Dispatch Agent</span>
-              <span class="roster-desc">Omnichannel Routing</span>
+              <span class="roster-desc">Standard Booking &amp; Dispatch</span>
             </div>
           </button>
           <button class="roster-tab" data-agent="database">
             <span class="roster-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></span>
             <div class="roster-text">
               <span class="roster-title">Database Agent</span>
-              <span class="roster-desc">Real-Time CRM Sync</span>
+              <span class="roster-desc">Automatic CRM &amp; Sheet Sync</span>
             </div>
           </button>
         </div>
@@ -542,15 +548,12 @@
             <div class="window-dots">
               <span></span><span></span><span></span>
             </div>
-            <span class="window-title" id="output-window-title">System Standby</span>
+            <span class="window-title" id="output-window-title">Front Desk Agent — Live Call Intake</span>
           </div>
-          <div class="output-body" id="output-window-body">
-            <div class="log-line"><span class="log-time">System</span> <span class="log-action text-cyan">Awaiting agent selection...</span></div>
-          </div>
+          <div class="output-body" id="output-window-body"></div>
         </div>
       </div>
     </section>
-
     <!-- Speed Game -->
     <section class="game-section" id="game">
       <div class="section-header reveal-on-scroll">
