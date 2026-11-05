@@ -415,6 +415,9 @@ function initAudioVoicePlayer() {
     }
   };
 
+  const iconPlay = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const iconPause = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
   let isPlaying = false;
 
   function formatTime(seconds) {
@@ -429,7 +432,7 @@ function initAudioVoicePlayer() {
     audioEl.src = data.file;
     transcriptText.textContent = data.transcript;
     isPlaying = false;
-    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    playBtn.innerHTML = iconPlay;
     progressFill.style.width = '0%';
     timeDisplay.textContent = '0:00';
   }
@@ -452,12 +455,12 @@ function initAudioVoicePlayer() {
 
   audioEl.addEventListener('play', () => {
     isPlaying = true;
-    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-pause"></use></svg>';
+    playBtn.innerHTML = iconPause;
   });
 
   audioEl.addEventListener('pause', () => {
     isPlaying = false;
-    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    playBtn.innerHTML = iconPlay;
   });
 
   audioEl.addEventListener('timeupdate', () => {
@@ -468,7 +471,7 @@ function initAudioVoicePlayer() {
 
   audioEl.addEventListener('ended', () => {
     isPlaying = false;
-    playBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>';
+    playBtn.innerHTML = iconPlay;
     progressFill.style.width = '0%';
     timeDisplay.textContent = '0:00';
   });
