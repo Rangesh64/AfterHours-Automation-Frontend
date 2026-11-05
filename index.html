@@ -307,8 +307,7 @@
         </div>
       </div>
     </section>
-
-    <!-- Voice AI -->
+    <!-- 24/7 VOICE AI SHOWCASE SECTION -->
     <section class="voice-section" id="voice-ai">
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Next-Gen Voice Operations</span>
@@ -348,50 +347,51 @@
             <svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Listen to More Voice AI Samples &amp; Book Demo
           </a>
         </div>
-      </div>
 
-      <div class="voice-telemetry-box">
-        <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
-        <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
-        
-        <div class="voice-equalizer" id="voice-equalizer-bars">
-          <span class="eq-bar eq-1"></span>
-          <span class="eq-bar eq-2"></span>
-          <span class="eq-bar eq-3"></span>
-          <span class="eq-bar eq-4"></span>
-          <span class="eq-bar eq-5"></span>
-          <span class="eq-bar eq-6"></span>
-        </div>
-
-        <div class="voice-audio-player">
-          <span class="audio-player-label">Live Call Samples</span>
-          <div class="sample-selector-pills">
-            <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
-            <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
-            <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
-          </div>
+        <!-- Animated Audio Telemetry Visualizer & Voice Sample Player -->
+        <div class="voice-telemetry-box">
+          <span class="voice-telemetry-tag">LIVE VOICE AGENT PLAYER</span>
+          <div class="voice-mic-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mic"></use></svg></div>
           
-          <div class="audio-controls-row">
-            <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <div class="audio-waveform-progress">
-              <div id="sample-progress" class="audio-progress-fill"></div>
-              <span id="sample-time" class="audio-time-display">0:00</span>
+          <div class="voice-equalizer" id="voice-equalizer-bars">
+            <span class="eq-bar eq-1"></span>
+            <span class="eq-bar eq-2"></span>
+            <span class="eq-bar eq-3"></span>
+            <span class="eq-bar eq-4"></span>
+            <span class="eq-bar eq-5"></span>
+            <span class="eq-bar eq-6"></span>
+          </div>
+
+          <div class="voice-audio-player">
+            <span class="audio-player-label">Live Call Samples</span>
+            <div class="sample-selector-pills">
+              <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
+              <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
+              <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
             </div>
-          </div>
-          
-          <div class="sample-transcript-box">
-            <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
+            
+            <div class="audio-controls-row">
+              <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <div class="audio-waveform-progress">
+                <div id="sample-progress" class="audio-progress-fill"></div>
+                <span id="sample-time" class="audio-time-display">0:00</span>
+              </div>
+            </div>
+            
+            <div class="sample-transcript-box">
+              <p id="sample-transcript-text">"Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"</p>
+            </div>
+
+            <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
           </div>
 
-          <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
+          <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
         </div>
-
-        <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
       </div>
 
-      <!-- CRM Simulator -->
+      <!-- LIVE SPEECH TO CRM PARSING SIMULATOR -->
       <div class="crm-parser-wrapper">
         <div class="section-header" style="margin-bottom: 24px;">
           <span class="section-tag">Structured Automated Intake</span>
@@ -447,7 +447,9 @@
         </div>
       </div>
     </section>
+   
 
+     
     <!-- Industry -->
     <section class="industry-section" id="industry">
       <div class="section-header reveal-on-scroll">
