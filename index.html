@@ -438,28 +438,29 @@
               <span class="eq-bar eq-6"></span>
             </div>
 
-            <div class="voice-audio-player">
-              <span class="audio-player-label">PREVIEW VOICE AI SAMPLES</span>
+           <div class="voice-audio-player">
+              <span class="audio-player-label">Live Call Samples</span>
               <div class="sample-selector-pills">
                 <button class="sample-pill active" data-sample="dental"><svg class="icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg> Dental</button>
                 <button class="sample-pill" data-sample="hvac"><svg class="icon" aria-hidden="true"><use href="#icon-snowflake"></use></svg> HVAC</button>
                 <button class="sample-pill" data-sample="insurance"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg> Insurance</button>
               </div>
               <div class="audio-controls-row">
-                <button id="btn-play-voice-sample" class="audio-play-btn" aria-label="Play Voice Demo">
-                  <span id="play-icon">▶</span>
+                <button id="btn-play-sample" class="audio-play-btn" aria-label="Play Voice Demo">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg>
                 </button>
                 <div class="audio-waveform-progress">
-                  <div id="audio-progress-bar" class="audio-progress-fill"></div>
-                  <span id="sample-timer-text" class="audio-time-display">0:00 / 0:08</span>
+                  <div id="sample-progress" class="audio-progress-fill"></div>
+                  <span id="sample-time" class="audio-time-display">0:00</span>
                 </div>
               </div>
               <p id="sample-transcript-text" class="sample-transcript-box">
                 "Hi! Thanks for calling Apex Dental. I can get you scheduled for an emergency appointment tomorrow morning at 9:00 AM. Shall I lock that in for you?"
               </p>
+              <audio id="real-audio-player" src="audio/dental-female.mp3" preload="metadata" style="display: none;"></audio>
             </div>
 
-            <span class="voice-subtext">Zero Phone Menus • Natural Human Tone</span>
+            <span class="voice-subtext">No phone trees. Just a natural conversation.</span>
           </div>
         </div>
 
