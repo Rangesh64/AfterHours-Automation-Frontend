@@ -390,6 +390,76 @@ populateVoices();
 if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
   window.speechSynthesis.onvoiceschanged = populateVoices;
 }
+function initCommandCenter() {
+  const tabs = document.querySelectorAll('.roster-tab');
+  const windowTitle = document.getElementById('output-window-title');
+  const windowBody = document.getElementById('output-window-body');
+
+  if (!tabs.length || !windowTitle || !windowBody) return;
+
+  const agentData = {
+    'front-desk': {
+      title: 'process: voice_intake_specialist',
+      logs: [
+        '<div class="log-line"><span class="log-time">[00:00:01]</span> <span class="log-action">Inbound call detected. Latency: 120ms</span></div>',
+        '<div class="log-line"><span class="log-time">[00:00:02]</span> <span class="log-action text-cyan">AI Voice Engine engaged.</span></div>',
+        '<div class="log-line"><span class="log-time">[00:00:45]</span> <span class="log-action">Symptoms triaged: "AC blowing warm air".</span></div>',
+        '<div class="log-line"><span class="log-time">[00:02:15]</span> <span class="log-action text-emerald">Appointment scheduled for tomorrow 9:00 AM.</span></div>'
+      ]
+    },
+    'operations': {
+      title: 'process: triage_qualification',
+      logs: [
+        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action">Analyzing inbound web request...</span></div>',
+        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action">Extracting structured fields: Name, Address, Urgency.</span></div>',
+        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action text-cyan">Insurance verified: Active.</span></div>',
+        '<div class="log-line"><span class="log-time">[System]</span> <span class="log-action text-emerald">Ticket flagged as HIGH PRIORITY.</span></div>'
+      ]
+    },
+    'dispatch': {
+      title: 'process: omnichannel_dispatch',
+      logs: [
+        '<div class="log-line"><span class="log-time">[Gateway]</span> <span class="log-action">Call wrapped. Triggering post-call sequence...</span></div>',
+        '<div class="log-line"><span class="log-time">[WhatsApp]</span> <span class="log-action text-cyan">Confirmation message sent to +1 (555) ***-**31.</span></div>',
+        '<div class="log-line"><span class="log-time">[Email]</span> <span class="log-action text-cyan">Calendar invite dispatched.</span></div>',
+        '<div class="log-line"><span class="log-time">[Gateway]</span> <span class="log-action text-emerald">Omnichannel sequence completed successfully.</span></div>'
+      ]
+    },
+    'database': {
+      title: 'process: crm_sync',
+      logs: [
+        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action">Initiating secure CRM bridge...</span></div>',
+        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action">Pushing lead card & call transcript to existing CRM.</span></div>',
+        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action text-cyan">Status: 200 OK. Records updated.</span></div>',
+        '<div class="log-line"><span class="log-time">[API]</span> <span class="log-action text-emerald">Real-time sync complete. Zero manual entry.</span></div>'
+      ]
+    }
+  };
+
+  function switchAgent(agentKey) {
+    const data = agentData[agentKey];
+    if (!data) return;
+
+    windowTitle.textContent = data.title;
+    windowBody.innerHTML = '';
+
+    data.logs.forEach((logHTML, index) => {
+      setTimeout(() => {
+        windowBody.innerHTML += logHTML;
+      }, index * 500); 
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      switchAgent(tab.dataset.agent);
+    });
+  });
+
+  switchAgent('front-desk');
+}
 function initAudioVoicePlayer() {
   const pills = document.querySelectorAll('.sample-pill');
   const playBtn = document.getElementById('btn-play-sample');
@@ -1779,6 +1849,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTimeBanner();
   initIndustrySelector();
   initWorkflowAutoplay();
+  initCommandCenter();
 
   const stepCards = document.querySelectorAll('.step-card');
   stepCards.forEach(card => {
