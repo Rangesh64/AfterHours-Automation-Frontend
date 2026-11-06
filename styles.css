@@ -4784,3 +4784,344 @@ footer {
     justify-content: center !important;
   }
 }
+/* HUMAN-ENGINEERED TYPOGRAPHY & BUTTON CONTRAST OVERRIDES */
+:root {
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+h1, h2, h3, h4, .shimmer-text, .window-title, .output-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+.navbar .btn-primary.nav-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+.navbar .btn-primary.nav-btn:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%) !important;
+  transform: translateY(-1px);
+}
+
+/* SEGMENTED DOCK CONTROLS & CLEAN VOICE CTA LINK */
+.voice-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.voice-action-link:hover {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.telemetry-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.segmented-dock {
+  display: inline-flex !important;
+  background: rgba(6, 9, 16, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.segmented-dock .sample-pill,
+.segmented-dock .parser-pill {
+  border: none !important;
+  border-radius: 7px !important;
+  padding: 8px 16px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+.segmented-dock .sample-pill.active,
+.segmented-dock .parser-pill.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35) !important;
+}
+
+/* VERTICAL STEPPER BUTTONS (UP ON TOP, DOWN ON BOTTOM) */
+.stepper-btn-group.vertical-steppers {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.stepper-btn-group.vertical-steppers .stepper-btn {
+  padding: 2px 7px !important;
+  font-size: 0.65rem !important;
+  line-height: 1 !important;
+  border-radius: 4px !important;
+}
+
+/* ARCHITECTURAL CAPABILITIES GRID (NON-REPETITIVE B2B LAYOUT) */
+.arch-Spec-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(10, 14, 23, 0.78);
+  overflow: hidden;
+}
+
+.arch-spec-item {
+  padding: 34px 30px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background 0.25s ease;
+}
+
+.arch-spec-item:nth-child(3n) {
+  border-right: none;
+}
+
+.arch-spec-item:nth-child(n+4) {
+  border-bottom: none;
+}
+
+.arch-spec-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.arch-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.arch-logo-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arch-index {
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.arch-spec-item h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.arch-spec-item p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* 3D HARDWARE PROCESSOR CHASSIS IN TECH STACK NETWORK */
+.processor-chassis {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #161f33 0%, #070b14 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.processor-die {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: #060911;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+}
+
+.die-top-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #10b981;
+}
+
+.die-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.die-brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  margin: 2px 0;
+}
+
+.chassis-pins {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+}
+
+.chassis-pins span {
+  background: rgba(56, 189, 248, 0.55);
+  border-radius: 2px;
+}
+
+.pins-top, .pins-bottom {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.pins-top { top: -6px; }
+.pins-bottom { bottom: -6px; }
+.pins-top span, .pins-bottom span { width: 4px; height: 6px; }
+
+.pins-left, .pins-right {
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.pins-left { left: -6px; }
+.pins-right { right: -6px; }
+.pins-left span, .pins-right span { width: 6px; height: 4px; }
+
+@media (max-width: 900px) {
+  .arch-Spec-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .arch-spec-item {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 24px 20px !important;
+  }
+  .arch-spec-item:last-child {
+    border-bottom: none !important;
+  }
+}
+
+/* SINGLE-PAGE EXECUTIVE PDF PRINT AUDIT FIX */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body > *:not(#loss-audit-modal) {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #loss-audit-modal {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .audit-modal-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 2px solid #0f172a !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    padding: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+  }
+
+  .audit-modal-card h3,
+  .audit-modal-card p,
+  .audit-modal-card .a-label,
+  .audit-modal-card .a-sublabel {
+    color: #0f172a !important;
+  }
+
+  .audit-stat-box {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 16px !important;
+  }
+
+  .audit-stat-box .a-val {
+    color: #dc2626 !important;
+  }
+
+  .audit-yield-text {
+    color: #0284c7 !important;
+    font-weight: 700 !important;
+  }
+
+  .modal-close-btn,
+  .audit-modal-actions {
+    display: none !important;
+  }
+}
