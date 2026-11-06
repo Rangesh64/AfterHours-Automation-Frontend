@@ -1083,13 +1083,12 @@ function animateCounter(element) {
   element.dataset.rafId = requestAnimationFrame(updateCount);
 }
 
-// Process Switcher
 function initProcessSwitcher() {
   const tabBefore = document.getElementById('tab-before');
   const tabAfter = document.getElementById('tab-after');
-  const switchBadge = document.getElementById('switch-badge');
-  const switchTitle = document.getElementById('switch-title');
-  const switchDesc = document.getElementById('switch-desc');
+  const badge = document.getElementById('switch-badge');
+  const title = document.getElementById('switch-title');
+  const desc = document.getElementById('switch-desc');
   const valTime = document.getElementById('s-val-time');
   const valRate = document.getElementById('s-val-rate');
   const valLeak = document.getElementById('s-val-leak');
@@ -1100,27 +1099,48 @@ function initProcessSwitcher() {
     tabBefore.classList.add('active');
     tabAfter.classList.remove('active');
 
-    if (switchBadge) switchBadge.textContent = "TRADITIONAL MANUAL LOSS";
-    if (switchTitle) switchTitle.textContent = "High Delay & Customer Churn";
-    if (switchDesc) switchDesc.textContent = "Inbound call rings → Hits voicemail → Wait 12+ hours for callback → Caller already booked competitor → Deal lost permanently.";
-    if (valTime) { valTime.textContent = "> 12 Hours"; valTime.className = "s-val text-red"; }
-    if (valRate) { valRate.textContent = "12.4%"; valRate.className = "s-val text-red"; }
-    if (valLeak) { valLeak.textContent = "87.6%"; valLeak.className = "s-val text-red"; }
+    if (badge) badge.textContent = 'WITHOUT AFTERHOURS (MANUAL)';
+    if (title) title.textContent = 'Missed Ringing Lines, Voicemail Drop-Off & Lost Jobs';
+    if (desc) {
+      desc.innerHTML = 'Customer calls after hours or during a busy rush <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Hits voicemail or rings out <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Caller hangs up and dials your competitor.';
+    }
+    if (valTime) {
+      valTime.textContent = '4+ Hours';
+      valTime.className = 's-val text-red';
+    }
+    if (valRate) {
+      valRate.innerHTML = '35% Missed <span class="mobile-line-break">Calls</span>';
+      valRate.className = 's-val text-red';
+    }
+    if (valLeak) {
+      valLeak.textContent = 'High Loss';
+      valLeak.className = 's-val text-red';
+    }
   });
 
   tabAfter.addEventListener('click', () => {
     tabAfter.classList.add('active');
     tabBefore.classList.remove('active');
 
-    if (switchBadge) switchBadge.textContent = "AFTERHOURS OPERATIONS PIPELINE";
-    if (switchTitle) switchTitle.textContent = "Instant Call Answer, Qualification & Direct Sync";
-    if (switchDesc) switchDesc.textContent = "Inbound call rings → AfterHours AI answers instantly → Qualifies lead, logs details, and schedules → Confirmation sent & synced to CRM.";
-    if (valTime) { valTime.textContent = "< 1s"; valTime.className = "s-val text-cyan"; }
-    if (valRate) { valRate.innerHTML = 'Every Call <span class="mobile-line-break">Answered</span>'; valRate.className = "s-val text-cyan"; }
-    if (valLeak) { valLeak.textContent = "Eliminated"; valLeak.className = "s-val text-emerald"; }
+    if (badge) badge.textContent = 'WITH AFTERHOURS AI';
+    if (title) title.textContent = 'Every Call Answered, Booked, and Saved Automatically';
+    if (desc) {
+      desc.innerHTML = 'Customer calls your number <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> AfterHours AI picks up in under 1 second <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Books the appointment and sends WhatsApp confirmation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Saves full details to your CRM.';
+    }
+    if (valTime) {
+      valTime.innerHTML = '&lt; 1s';
+      valTime.className = 's-val text-cyan';
+    }
+    if (valRate) {
+      valRate.innerHTML = 'Every Call <span class="mobile-line-break">Answered</span>';
+      valRate.className = 's-val text-cyan';
+    }
+    if (valLeak) {
+      valLeak.textContent = 'Zero Wait';
+      valLeak.className = 's-val text-emerald';
+    }
   });
 }
-
 // 3D Tilt Physics
 function init3DTilt() {
   if (isMobile) return;
