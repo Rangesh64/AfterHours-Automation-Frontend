@@ -1116,7 +1116,7 @@ function initProcessSwitcher() {
     if (switchTitle) switchTitle.textContent = "Instant Call Answer, Qualification & Direct Sync";
     if (switchDesc) switchDesc.textContent = "Inbound call rings → AfterHours AI answers instantly → Qualifies lead, logs details, and schedules → Confirmation sent & synced to CRM.";
     if (valTime) { valTime.textContent = "< 1s"; valTime.className = "s-val text-cyan"; }
-    if (valRate) { valRate.textContent = "Every Call Answered"; valRate.className = "s-val text-cyan"; }
+    if (valRate) { valRate.innerHTML = 'Every Call <span class="mobile-line-break">Answered</span>'; valRate.className = "s-val text-cyan"; }
     if (valLeak) { valLeak.textContent = "Eliminated"; valLeak.className = "s-val text-emerald"; }
   });
 }
