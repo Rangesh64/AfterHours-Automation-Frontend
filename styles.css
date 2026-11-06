@@ -5125,3 +5125,389 @@ h1, h2, h3, h4, .shimmer-text, .window-title, .output-body {
     display: none !important;
   }
 }
+/* HERO FRAMELESS STATUS BAR & LIVE REC DOT */
+.hero-status-topline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.82rem;
+  color: #e4e4e7;
+}
+
+.topline-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.topline-divider {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.hero-status-topline .time-banner {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: var(--text-muted) !important;
+}
+
+.live-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.voice-kicker-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+/* INDUSTRY ARCHITECTURAL FOLDER TABS (ZERO PILLS) */
+.industry-folder-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.folder-tab-bar {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 0 !important;
+  background: rgba(8, 12, 22, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: none !important;
+  border-radius: 16px 16px 0 0 !important;
+  overflow: hidden !important;
+  margin-bottom: 0 !important;
+}
+
+.folder-tab-bar .ind-tab {
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 16px 14px !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.folder-tab-bar .ind-tab:last-child {
+  border-right: none !important;
+}
+
+.folder-tab-bar .ind-tab.active {
+  background: rgba(14, 165, 233, 0.1) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #38bdf8 !important;
+  box-shadow: none !important;
+}
+
+.folder-body-card {
+  border-radius: 0 0 18px 18px !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+  margin-top: 0 !important;
+}
+
+.ind-kicker-text {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+/* SIDE-BY-SIDE COMPARISON LEDGER TABS (ZERO PILLS) */
+.ledger-shell {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.ledger-tab-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 0 !important;
+  background: rgba(8, 12, 22, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: none !important;
+  border-radius: 14px 14px 0 0 !important;
+  overflow: hidden !important;
+  margin-bottom: 0 !important;
+}
+
+.ledger-tab-row .ledger-tab {
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 16px 20px !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+
+.ledger-tab-row .ledger-tab:last-child {
+  border-right: none !important;
+}
+
+.ledger-tab-row .ledger-tab.active {
+  background: rgba(14, 165, 233, 0.12) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #38bdf8 !important;
+  box-shadow: none !important;
+}
+
+.ledger-body-card {
+  border-radius: 0 0 18px 18px !important;
+  border-top: 1px solid rgba(56, 189, 248, 0.25) !important;
+  margin-top: 0 !important;
+}
+
+.ledger-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #38bdf8;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* SEGMENTED CURRENCY SWITCHER IN CALCULATOR */
+.segmented-currency-bar {
+  display: inline-flex !important;
+  background: rgba(6, 9, 16, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.segmented-currency-bar .curr-btn {
+  border: none !important;
+  border-radius: 7px !important;
+  padding: 8px 18px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+
+.segmented-currency-bar .curr-btn.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+}
+
+/* 3.2s SYNCHRONIZED HEARTBEAT & OUTWARD LASER BURST ENGINE */
+.ai-robot-hub {
+  width: 196px !important;
+  height: 196px !important;
+}
+
+.heartbeat-aura {
+  position: absolute;
+  width: 172px;
+  height: 172px;
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: coreAuraBeat 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.processor-chassis {
+  position: relative;
+  z-index: 2;
+  width: 172px !important;
+  height: 172px !important;
+}
+
+.heartbeat-logo-wrap {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.die-brand-logo {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  transform-origin: center center !important;
+  will-change: transform, box-shadow;
+  animation: coreLogoHeartbeat 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+
+@keyframes coreLogoHeartbeat {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+  }
+  10% {
+    transform: scale(1.18);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+  }
+  20% {
+    transform: scale(0.97);
+  }
+  28% {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+  40%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes coreAuraBeat {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.2;
+  }
+  12% {
+    transform: scale(1.28);
+    opacity: 0.9;
+  }
+  30% {
+    transform: scale(1.12);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(0.95);
+    opacity: 0.2;
+  }
+}
+
+.wire-pulse {
+  fill: none !important;
+  stroke-width: 3.5 !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 26 120 !important;
+  animation: syncLaserBurst 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+
+@keyframes syncLaserBurst {
+  0%, 8% {
+    stroke-dashoffset: 28;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  68% {
+    stroke-dashoffset: -105;
+    opacity: 1;
+  }
+  80%, 100% {
+    stroke-dashoffset: -115;
+    opacity: 0;
+  }
+}
+
+/* ARCHITECTURAL MONOLITH CTA CARD (TALLER, BALANCED PROPORTIONS) */
+.cta-monolith-card {
+  max-width: 780px !important;
+  min-height: 390px !important;
+  margin: 0 auto !important;
+  padding: 68px 48px !important;
+  border-radius: 24px !important;
+  background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.18) 0%, rgba(10, 14, 24, 0.94) 70%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 18px !important;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6) !important;
+}
+
+.cta-kicker-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.cta-monolith-card h2 {
+  font-size: 2.5rem !important;
+  margin: 0 !important;
+}
+
+.cta-monolith-card p {
+  max-width: 540px !important;
+  font-size: 1.02rem !important;
+  line-height: 1.65 !important;
+  color: var(--text-muted) !important;
+  margin: 0 !important;
+}
+
+.cta-trust-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  margin: 6px 0 10px 0;
+}
+
+@media (max-width: 900px) {
+  .hero-status-topline {
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: none;
+  }
+  .topline-divider {
+    display: none;
+  }
+  .folder-tab-bar {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .folder-tab-bar .ind-tab {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    font-size: 0.78rem !important;
+    padding: 12px 10px !important;
+  }
+  .cta-monolith-card {
+    min-height: 320px !important;
+    padding: 44px 22px !important;
+  }
+  .cta-monolith-card h2 {
+    font-size: 1.85rem !important;
+  }
+}
