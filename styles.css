@@ -5492,22 +5492,66 @@ h1, h2, h3, h4, .shimmer-text, .window-title, .output-body {
     gap: 6px;
     border-bottom: none;
   }
+
   .topline-divider {
     display: none;
   }
+
   .folder-tab-bar {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+
   .folder-tab-bar .ind-tab {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    font-size: 0.78rem !important;
-    padding: 12px 10px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+    padding: 11px 6px !important;
+    gap: 5px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    text-align: center !important;
+    word-break: break-word !important;
   }
+
+  .folder-tab-bar .ind-tab svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
   .cta-monolith-card {
-    min-height: 320px !important;
-    padding: 44px 22px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 26px 18px !important;
+    border-radius: 18px !important;
+    gap: 10px !important;
   }
+
+  .cta-kicker-tag {
+    font-size: 0.64rem !important;
+  }
+
   .cta-monolith-card h2 {
-    font-size: 1.85rem !important;
+    font-size: 1.45rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .cta-monolith-card p {
+    font-size: 0.84rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .cta-trust-points {
+    font-size: 0.72rem !important;
+    gap: 6px !important;
+    margin: 2px 0 4px 0 !important;
+  }
+
+  .cta-monolith-card .exit-cta-btn {
+    padding: 10px 18px !important;
+    font-size: 0.84rem !important;
+    width: 100% !important;
+    justify-content: center !important;
   }
 }
