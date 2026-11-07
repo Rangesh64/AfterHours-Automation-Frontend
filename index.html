@@ -162,12 +162,12 @@
   </div>
 
  <header class="navbar">
-    <div class="logo">
+    <a href="#hero" class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="text-decoration: none;">
       <span class="logo-crop-wrapper">
         <img src="logo.jpeg" alt="AfterHours AI" class="logo-3d-raw" />
       </span>
       <span class="logo-text shimmer-text">AFTERHOURS AI</span>
-    </div>
+    </a>
 
     <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
@@ -280,10 +280,10 @@
             <div class="step-top">
               <span class="step-id">04</span>
             </div>
-            <h3>WhatsApp &amp; Email Sent</h3>
-            <p>Sends a booking confirmation message to the customer and alerts your on-call technician the moment the call finishes.</p>
+            <h3>WhatsApp, SMS &amp; Email Sent</h3>
+            <p>Sends a booking confirmation text via WhatsApp or SMS to the customer and alerts your on-call technician the moment the call finishes.</p>
             <div class="step-hud">
-              <span>Delivery: WhatsApp &amp; Gmail</span>
+              <span>Delivery: WhatsApp, SMS &amp; Gmail</span>
               <span class="hud-highlight">Sent Immediately</span>
             </div>
           </div>
@@ -334,8 +334,8 @@
               <div class="voice-feature-item">
                 <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Real-Time CRM &amp; Google Sheets Integration</strong>
               </div>
-              <div class="voice-feature-item">
-                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Automatic WhatsApp Confirmation Dispatched</strong>
+             <div class="voice-feature-item">
+                <span class="voice-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span> <strong>Instant WhatsApp or SMS Confirmation Dispatched</strong>
               </div>
             </div>
 
@@ -480,11 +480,11 @@
 
           <div class="ind-preview-grid">
             <div class="ind-box">
-              <span class="ind-box-label">When A Call Comes In</span>
+              <span class="ind-box-label">When A Request Comes In</span>
               <p id="ind-cond">Answers patient calls, reschedules visits, and handles urgent toothache inquiries 24/7.</p>
             </div>
             <div class="ind-box ind-whatsapp-box">
-              <span class="ind-box-label">WhatsApp Sent To Caller</span>
+              <span class="ind-box-label">WhatsApp or SMS Sent To Caller</span>
               <p id="ind-msg">"Hi! Thanks for calling Apex Dental. Your visit is booked for tomorrow at 9:00 AM. Here is our clinic location pin and a quick form to fill out before you arrive."</p>
             </div>
           </div>
@@ -601,10 +601,10 @@
           <button id="tab-after" class="switcher-tab ledger-tab active">With AfterHours AI</button>
         </div>
 
-        <div class="switcher-content-card ledger-body-card tilt-card" id="switcher-card">
+       <div class="switcher-content-card ledger-body-card tilt-card" id="switcher-card">
           <div class="ledger-kicker" id="switch-badge">WITH AFTERHOURS AI</div>
           <h3 id="switch-title">Every Call Answered, Booked, and Saved Automatically</h3>
-          <p id="switch-desc">Customer calls your number <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> AfterHours AI picks up in under 1 second <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Books the appointment and sends WhatsApp confirmation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Saves full details to your CRM.</p>
+          <p id="switch-desc">Customer calls your number <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> AfterHours AI picks up in under 1 second <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Books the appointment and sends a WhatsApp or SMS confirmation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Saves full details to your CRM.</p>
           
           <div class="switcher-metrics-row">
             <div class="s-metric">
@@ -707,8 +707,8 @@
             </div>
             <span class="arch-index">02</span>
           </div>
-          <h3>WhatsApp Confirmation &amp; Chat</h3>
-          <p>Sends instant WhatsApp booking confirmations, clinic location pins, and digital intake forms to the caller's phone the moment they hang up.</p>
+          <h3>WhatsApp &amp; SMS Confirmations</h3>
+          <p>Sends instant WhatsApp or SMS booking confirmations, location pins, and digital intake forms to the caller's phone the moment they hang up.</p>
         </div>
 
         <div class="arch-spec-item">
@@ -782,7 +782,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer-panel">
-            <p>While talking to the caller, the AI asks for their name, address, and what service they need. It checks your live calendar for open slots, locks in the time, and sends the customer a WhatsApp and email confirmation right away.</p>
+            <p>While talking to the caller, the AI asks for their name, address, and what service they need. It checks your live calendar for open slots, locks in the time, and sends the customer a WhatsApp or SMS confirmation and email right away.</p>
           </div>
         </div>
 
@@ -792,7 +792,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer-panel">
-            <p>You tell us what counts as an emergency for your business, such as a burst pipe, a broken AC unit, or severe tooth pain. When the AI hears an urgent issue, it immediately alerts your on-call staff by phone and WhatsApp with the caller's address so your team can head straight to the job.</p>
+            <p>You tell us what counts as an emergency for your business, such as a burst pipe, a broken AC unit, or severe tooth pain. When the AI hears an urgent issue, it immediately alerts your on-call staff by phone, SMS, or WhatsApp with the caller's address so your team can head straight to the job.</p>
           </div>
         </div>
 
@@ -832,7 +832,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer-panel">
-            <p>We handle the entire setup for you and can have your AI receptionist live within 48 hours. Pricing is tailored to your monthly call volume and the tools you want connected. Book a 15-minute demo call and we will send you a clear custom quote the same day.</p>
+            <p>We handle the entire setup for you and can have your AI team live within 48 hours. Pricing is tailored to your monthly call volume and the tools you want connected. Book a 15-minute demo call and we will send you a clear custom quote the same day.</p>
           </div>
         </div>
       </div>
@@ -842,7 +842,7 @@
       <div class="section-header reveal-on-scroll">
         <span class="section-tag">Live Operational Network</span>
         <h2 class="shimmer-text">One Autonomous Core. Every Channel Connected.</h2>
-        <p>With every beat, AfterHours AI answers incoming calls and fires instant updates out to your WhatsApp, emergency team, Gmail, and database.</p>
+        <p>With every beat, AfterHours AI answers incoming calls and fires instant updates out to your WhatsApp, SMS, emergency team, Gmail, and database.</p>
       </div>
 
       <div class="neural-stage-wrap reveal-on-scroll">
@@ -921,7 +921,7 @@
               <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10" fill="#25D366"/><path fill="#fff" d="M16.6 14.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1-.1.2-.6.7-.7.9-.1.1-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.5.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
             </div>
             <div class="node-meta">
-              <strong>WhatsApp Business</strong>
+              <strong>WhatsApp &amp; SMS</strong>
               <span>Instant Confirmations</span>
             </div>
           </div>
@@ -1040,7 +1040,7 @@
                 <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10" fill="#25D366"/><path fill="#fff" d="M16.6 14.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.3-.1-.5.1-.1.2-.6.7-.7.9-.1.1-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.5.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
               </span>
               <div class="ch-text">
-                <strong>WhatsApp Confirmation Sent</strong>
+                <strong>WhatsApp or SMS Confirmation Sent</strong>
                 <span>Location pin &amp; booking details delivered</span>
               </div>
             </div>
@@ -1057,7 +1057,7 @@
           <div class="bento-copy">
             <span class="bento-kicker">Instant Customer &amp; Team Alerts</span>
             <h3>WhatsApp, SMS &amp; Gmail</h3>
-            <p>Messages the customer and alerts your field staff the exact second a phone call finishes.</p>
+            <p>Texts the customer via WhatsApp or SMS and alerts your field staff the exact second a phone call finishes.</p>
           </div>
         </div>
 
@@ -1094,15 +1094,15 @@
     <!-- CTA -->
     <section class="cta-section" id="contact">
       <div class="cta-card cta-monolith-card tilt-card reveal-on-scroll">
-        <span class="cta-kicker-tag">READY TO GO LIVE IN 48 HOURS</span>
-        <h2 class="shimmer-text">Let’s make every call count.</h2>
-        <p>Stop losing paying customers to missed calls and voicemail. Let AfterHours AI answer every ring, book your calendar, and update your team 24/7.</p>
+        <span class="cta-kicker-tag">AUTONOMOUS OPERATIONS IN 48 HOURS</span>
+        <h2 class="shimmer-text">Put your operations on autopilot.</h2>
+        <p>From front-desk calls and emergency dispatch to WhatsApp, SMS, and CRM updates, AfterHours AI runs your daily workflows end to end so your team can focus on delivering great work.</p>
         <div class="cta-trust-points">
           <span>Works With Your Current Number</span>
-          <span>•</span>
+          <span class="trust-dot">•</span>
           <span>Live in 48 Hours</span>
-          <span>•</span>
-          <span>Direct WhatsApp &amp; CRM Sync</span>
+          <span class="trust-dot">•</span>
+          <span>Direct WhatsApp, SMS &amp; CRM Sync</span>
         </div>
         <div class="cta-actions">
           <a href="https://cal.com/afterhoursautomation-6ssdyl/demo" target="_blank" rel="noopener noreferrer" class="btn btn-shimmer-trigger btn-lg exit-cta-btn">Book Your Free 15-Minute Demo</a>
