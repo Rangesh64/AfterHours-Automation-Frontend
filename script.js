@@ -417,19 +417,19 @@ function initCommandCenter() {
       ]
     },
     'emergency': {
-      title: 'Emergency Agent: Urgent Team Dispatch',
+      title: 'Emergency Agent — Urgent Team Dispatch',
       logs: [
         '<div class="log-line"><span class="log-time">Alert</span> <span class="log-action text-red">High-priority emergency request received.</span></div>',
-        '<div class="log-line"><span class="log-time">Notify</span> <span class="log-action text-cyan">On-call specialist team is informed automatically via phone and WhatsApp.</span></div>',
+        '<div class="log-line"><span class="log-time">Notify</span> <span class="log-action text-cyan">On-call specialist team is alerted automatically via phone, SMS, and WhatsApp.</span></div>',
         '<div class="log-line"><span class="log-time">Location</span> <span class="log-action">Caller address and job notes are sent straight to the field worker.</span></div>',
         '<div class="log-line"><span class="log-time">Status</span> <span class="log-action text-emerald">Emergency worker dispatched to the location immediately.</span></div>'
       ]
     },
     'dispatch': {
-      title: 'Dispatch Agent: Standard Scheduling',
+      title: 'Dispatch Agent — Standard Scheduling',
       logs: [
         '<div class="log-line"><span class="log-time">Schedule</span> <span class="log-action">Locks in the exact date and time for a normal appointment.</span></div>',
-        '<div class="log-line"><span class="log-time">Confirm</span> <span class="log-action text-cyan">Sends WhatsApp and email confirmation to the customer.</span></div>',
+        '<div class="log-line"><span class="log-time">Confirm</span> <span class="log-action text-cyan">Sends instant WhatsApp or SMS and email confirmation to the customer.</span></div>',
         '<div class="log-line"><span class="log-time">Assign</span> <span class="log-action">Notifies the assigned staff member with the booking date and time.</span></div>',
         '<div class="log-line"><span class="log-time">Status</span> <span class="log-action text-emerald">Worker is scheduled and dispatched at the booked time.</span></div>'
       ]
@@ -1125,7 +1125,7 @@ function initProcessSwitcher() {
     if (badge) badge.textContent = 'WITH AFTERHOURS AI';
     if (title) title.textContent = 'Every Call Answered, Booked, and Saved Automatically';
     if (desc) {
-      desc.innerHTML = 'Customer calls your number <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> AfterHours AI picks up in under 1 second <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Books the appointment and sends WhatsApp confirmation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Saves full details to your CRM.';
+      desc.innerHTML = 'Customer calls your number <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> AfterHours AI picks up in under 1 second <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Books the appointment and sends a WhatsApp or SMS confirmation <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg> Saves full details to your CRM.';
     }
     if (valTime) {
       valTime.innerHTML = '&lt; 1s';
