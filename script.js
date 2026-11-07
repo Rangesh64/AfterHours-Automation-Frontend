@@ -59,7 +59,7 @@ function initTimeBanner() {
     text.textContent = `${formatAMPM(new Date())} Local Time | 24/7 Live Coverage Active`;
   } else {
     if (icon) icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-zap"></use></svg>';
-    text.textContent = `${formatAMPM(new Date())} local time — Live call and workflow routing active.`;
+    text.textContent = `${formatAMPM(new Date())} local time | Live call and workflow routing active.`;
   }
 }
 
