@@ -1332,6 +1332,14 @@ async function initLiveDashboard() {
     }[tag]));
   };
 
+  const formatSimpleAction = (rawAction) => {
+    const act = String(rawAction || '').toUpperCase();
+    if (act.includes('VOICE')) return 'Phone Call Answered';
+    if (act.includes('WHATSAPP')) return 'WhatsApp Booking Sent';
+    if (act.includes('ADVANCE')) return 'Booking Deposit Link Sent';
+    return sanitize(rawAction || 'AI Task Completed');
+  };
+
   const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
   const userEmail = localStorage.getItem('userEmail') || session.email || '';
 
@@ -1366,11 +1374,11 @@ async function initLiveDashboard() {
 
         if (planEl) planEl.textContent = sanitize(data.subscription.plan_name);
         if (cycleEl) cycleEl.textContent = sanitize(data.subscription.billing_cycle);
-        if (daysEl) daysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Remaining`;
+        if (daysEl) daysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Left`;
         if (renewalEl) renewalEl.textContent = sanitize(data.subscription.renewal_date);
         if (capacityEl) capacityEl.textContent = sanitize(data.subscription.capacity);
         if (sidebarBadgeEl) sidebarBadgeEl.textContent = sanitize(data.subscription.plan_name);
-        if (sidebarDaysEl) sidebarDaysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Remaining`;
+        if (sidebarDaysEl) sidebarDaysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Left`;
       }
 
       const creditVal = data.creditsBalance ?? (data.subscription ? data.subscription.credits_balance : 0);
@@ -1403,21 +1411,20 @@ async function initLiveDashboard() {
       if (pipelineEl) pipelineEl.textContent = `$${Number(livePipelineValue).toLocaleString()}`;
 
       const dispatchRate = activeCallsCount > 0 ? Math.min(100, Math.round((whatsappCount / activeCallsCount) * 100)) : (whatsappCount > 0 ? 100 : 0);
-      const recoveryRate = totalLeadsCount > 0 ? Math.min(100, Math.round(((whatsappCount + activeCallsCount) / (totalLeadsCount * 1.2 || 1)) * 100)) : 0;
 
       const yieldBadge = document.getElementById('monthly-yield-badge');
       if (yieldBadge) {
-        yieldBadge.textContent = totalLeadsCount > 0 ? `▲ +${recoveryRate}% Monthly Yield` : `▲ +0.0% Monthly Yield`;
+        yieldBadge.textContent = totalLeadsCount > 0 ? `All Leads Captured Automatically` : `Waiting for First Call`;
       }
 
       const responseBadge = document.getElementById('response-rate-badge');
       if (responseBadge) {
-        responseBadge.textContent = activeCallsCount > 0 ? `100% Sub-Second Response` : `0% Intercept Active`;
+        responseBadge.textContent = `Answered Under 1 Second`;
       }
 
       const engagementBadge = document.getElementById('engagement-rate-badge');
       if (engagementBadge) {
-        engagementBadge.textContent = `${dispatchRate}% Direct Engagement`;
+        engagementBadge.textContent = `${dispatchRate}% Follow-Up Texts Delivered`;
       }
 
       const logTbody = document.getElementById('intercept-log-tbody');
@@ -1425,7 +1432,7 @@ async function initLiveDashboard() {
         if (interceptsList.length > 0) {
           logTbody.innerHTML = interceptsList.map(log => {
             let pillClass = 'state-secured-luxury';
-            const outcome = (log.outcome || log.status || 'RECOVERED').toUpperCase();
+            const outcome = (log.outcome || log.status || 'COMPLETED').toUpperCase();
             if (outcome.includes('BOOKING') || outcome.includes('SENT')) pillClass = 'state-sent-luxury';
             if (outcome.includes('PROCESS') || outcome.includes('ACTIVE')) pillClass = 'state-active-luxury';
 
@@ -1435,9 +1442,9 @@ async function initLiveDashboard() {
 
             return `
               <tr>
-                <td><strong>${sanitize(log.contact || log.lead_contact || log.user_email || 'Verified Caller')}</strong></td>
+                <td><strong>${sanitize(log.contact || log.lead_contact || log.user_email || 'Customer Call')}</strong></td>
                 <td>${sanitize(timeDisplay)}</td>
-                <td>${sanitize(log.channels || 'Voice AI + WhatsApp')}</td>
+                <td>${sanitize(log.channels || 'Answered Call + Sent Text')}</td>
                 <td><span class="status-pill ${sanitize(pillClass)}">${sanitize(outcome)}</span></td>
               </tr>
             `;
@@ -1445,8 +1452,8 @@ async function initLiveDashboard() {
         } else {
           logTbody.innerHTML = `
             <tr>
-              <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
-                <em>No intercept logs recorded yet for this account.</em>
+              <td colspan="4" style="text-align: center; color: #64748b; padding: 20px;">
+                <em>No customer calls recorded yet for this account.</em>
               </td>
             </tr>
           `;
@@ -1465,17 +1472,17 @@ async function initLiveDashboard() {
             return `
               <tr>
                 <td>${sanitize(timeStr)}</td>
-                <td><strong>${sanitize(tx.action_type || 'USAGE')}</strong></td>
-                <td>${sanitize(tx.description || 'Service Execution')}</td>
-                <td><strong style="color: #c59b27;">${sanitize(tx.amount)} Credits</strong></td>
+                <td><strong>${formatSimpleAction(tx.action_type)}</strong></td>
+                <td>${sanitize(tx.description || 'Handled customer call and follow-up')}</td>
+                <td><strong style="color: #0284c7;">${sanitize(tx.amount)} Credits</strong></td>
               </tr>
             `;
           }).join('');
         } else {
           ledgerTbody.innerHTML = `
             <tr>
-              <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
-                <em>No credit deductions recorded yet for this billing cycle.</em>
+              <td colspan="4" style="text-align: center; color: #64748b; padding: 20px;">
+                <em>No credits used yet during this billing cycle.</em>
               </td>
             </tr>
           `;
@@ -1488,15 +1495,15 @@ async function initLiveDashboard() {
           const rows = data.sheets.voice.slice(1);
           voiceTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || 'Verified Caller')}</strong></td>
+              <td><strong>${sanitize(r[0] || 'Customer Call')}</strong></td>
               <td>${sanitize(r[1] || '1m 00s')}</td>
-              <td>${sanitize(r[2] || 'Call summary intake logged')}</td>
+              <td>${sanitize(r[2] || 'Call answered and customer details saved')}</td>
               <td>${sanitize(r[3] || 'Recently')}</td>
               <td><span class="status-pill state-secured-luxury">${sanitize(r[4] || 'COMPLETED')}</span></td>
             </tr>
           `).join('');
         } else {
-          voiceTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No voice call logs recorded yet.</em></td></tr>`;
+          voiceTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #64748b; padding: 20px;"><em>No phone calls recorded yet.</em></td></tr>`;
         }
       }
 
@@ -1506,14 +1513,14 @@ async function initLiveDashboard() {
           const rows = data.sheets.whatsapp.slice(1);
           waTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || 'Verified Recipient')}</strong></td>
+              <td><strong>${sanitize(r[0] || 'Customer Phone')}</strong></td>
               <td>${sanitize(r[1] || 'Booking Confirmation & Location Pin')}</td>
               <td>${sanitize(r[2] || 'Just now')}</td>
               <td>${sanitize(r[3] || 'Recently')}</td>
             </tr>
           `).join('');
         } else {
-          waTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No WhatsApp dispatch logs recorded yet.</em></td></tr>`;
+          waTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 20px;"><em>No WhatsApp or SMS messages sent yet.</em></td></tr>`;
         }
       }
 
@@ -1523,14 +1530,14 @@ async function initLiveDashboard() {
           const rows = data.sheets.email.slice(1);
           emailTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || 'Verified Email')}</strong></td>
-              <td>${sanitize(r[1] || 'Appointment Booking Confirmation')}</td>
-              <td><span class="status-pill state-secured-luxury">${sanitize(r[2] || 'Confirmation Mail')}</span></td>
+              <td><strong>${sanitize(r[0] || 'Customer Email')}</strong></td>
+              <td>${sanitize(r[1] || 'Appointment Confirmation')}</td>
+              <td><span class="status-pill state-secured-luxury">${sanitize(r[2] || 'Confirmation Email')}</span></td>
               <td>${sanitize(r[3] || 'Just now')}</td>
             </tr>
           `).join('');
         } else {
-          emailTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No automated email logs recorded yet.</em></td></tr>`;
+          emailTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 20px;"><em>No automated emails sent yet.</em></td></tr>`;
         }
       }
     }
