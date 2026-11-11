@@ -1534,28 +1534,73 @@ async function initLiveDashboard() {
       const founderNavTab = document.getElementById('nav-founder-onboard');
       const onboardForm = document.getElementById('founder-onboard-form');
 
-      if (data.isFounder && founderNavTab) {
+     if (data.isFounder && founderNavTab) {
         founderNavTab.style.display = 'flex';
 
         if (onboardForm && !onboardForm.dataset.bound) {
           onboardForm.dataset.bound = 'true';
+
+          const planSelect = document.getElementById('onboard-plan');
+          const cycleSelect = document.getElementById('onboard-cycle');
+          const customMonthsWrap = document.getElementById('custom-months-wrap');
+          const customMonthsInput = document.getElementById('onboard-custom-months');
+          const creditsInput = document.getElementById('onboard-credits');
+          const daysInput = document.getElementById('onboard-days');
+
+          const syncCycleDays = () => {
+            if (!cycleSelect || !daysInput) return;
+            const val = cycleSelect.value;
+            if (val === 'Monthly Recurring') {
+              if (customMonthsWrap) customMonthsWrap.style.display = 'none';
+              daysInput.value = 30;
+            } else if (val === 'Annually Recurring') {
+              if (customMonthsWrap) customMonthsWrap.style.display = 'none';
+              daysInput.value = 365;
+            } else if (val === 'Custom Recurring') {
+              if (customMonthsWrap) customMonthsWrap.style.display = 'block';
+              const months = Math.max(1, parseInt(customMonthsInput?.value, 10) || 1);
+              daysInput.value = months * 30;
+            }
+          };
+
+          if (planSelect) {
+            planSelect.addEventListener('change', () => {
+              const p = planSelect.value;
+              if (p === 'Starter Plan' && creditsInput) creditsInput.value = 5000;
+              else if (p === 'Growth Plan' && creditsInput) creditsInput.value = 10000;
+              else if (p === 'Enterprise Plan' && creditsInput) creditsInput.value = 20000;
+              else if (p === 'Custom Plan' && cycleSelect) {
+                cycleSelect.value = 'Custom Recurring';
+                syncCycleDays();
+              }
+            });
+          }
+
+          if (cycleSelect) cycleSelect.addEventListener('change', syncCycleDays);
+          if (customMonthsInput) customMonthsInput.addEventListener('input', syncCycleDays);
+
           onboardForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitOnboardBtn = document.getElementById('btn-submit-onboard');
             const statusSpan = document.getElementById('onboard-status-msg');
 
+            const rawCycle = document.getElementById('onboard-cycle')?.value || 'Monthly Recurring';
+            const customMonths = Math.max(1, parseInt(document.getElementById('onboard-custom-months')?.value, 10) || 1);
+            const finalBillingCycle = rawCycle === 'Custom Recurring'
+              ? `Custom Recurring (${customMonths} ${customMonths === 1 ? 'Month' : 'Months'})`
+              : rawCycle;
+
             const payload = {
               clientEmail: document.getElementById('onboard-email')?.value,
               companyName: document.getElementById('onboard-company')?.value,
               planName: document.getElementById('onboard-plan')?.value,
-              billingCycle: document.getElementById('onboard-cycle')?.value,
+              billingCycle: finalBillingCycle,
               creditsBalance: document.getElementById('onboard-credits')?.value,
               daysRemaining: document.getElementById('onboard-days')?.value,
               voiceSheet: document.getElementById('onboard-voice-sheet')?.value,
               whatsappSheet: document.getElementById('onboard-whatsapp-sheet')?.value,
               emailSheet: document.getElementById('onboard-email-sheet')?.value
             };
-
             if (submitOnboardBtn) {
               submitOnboardBtn.textContent = 'Provisioning Client Account...';
               submitOnboardBtn.disabled = true;
