@@ -1375,7 +1375,7 @@ async function initLiveDashboard() {
         if (planEl) planEl.textContent = sanitize(data.subscription.plan_name);
         if (cycleEl) cycleEl.textContent = sanitize(data.subscription.billing_cycle);
         if (daysEl) daysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Left`;
-        if (renewalEl) renewalEl.textContent = sanitize(data.subscription.renewal_date);
+        if (renewalEl) renewalEl.textContent = sanitize(String(data.subscription.renewal_date || '').split('T')[0]);
         if (capacityEl) capacityEl.textContent = sanitize(data.subscription.capacity);
         if (sidebarBadgeEl) sidebarBadgeEl.textContent = sanitize(data.subscription.plan_name);
         if (sidebarDaysEl) sidebarDaysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Left`;
