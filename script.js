@@ -1317,13 +1317,10 @@ function initLoginModal() {
   }
 }
 
-// Live Dashboard Metrics Fetcher for dashboard.html
 async function initLiveDashboard() {
   const isDashboard = window.location.pathname.includes('dashboard.html');
   if (!isDashboard) return;
 
-  // DOM-XSS SANITIZER (Audit Fix AH-SEC-02)
-  // Converts dangerous characters into safe HTML entities so malicious code cannot execute.
   const sanitize = (str) => {
     if (str === null || str === undefined) return '';
     return String(str).replace(/[&<>'"]/g, tag => ({
@@ -1335,7 +1332,7 @@ async function initLiveDashboard() {
     }[tag]));
   };
 
-const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
+  const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
   const userEmail = localStorage.getItem('userEmail') || session.email || '';
 
   try {
@@ -1343,7 +1340,7 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
       ? API_CONFIG.BASE_URL 
       : 'https://afterhours-backend-i9nc.onrender.com/api';
 
-   const token = localStorage.getItem('token') || session.token;
+    const token = localStorage.getItem('token') || session.token;
 
     const response = await fetch(`${baseUrl}/dashboard/data`, {
       method: 'GET',
@@ -1358,13 +1355,12 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
     const data = await response.json();
 
     if (data) {
-      // 1. Subscription Overview
       if (data.subscription) {
-        const planEl = document.getElementById('sub-plan') || document.querySelector('[data-sub-plan]');
-        const cycleEl = document.getElementById('sub-cycle') || document.querySelector('[data-sub-cycle]');
-        const daysEl = document.getElementById('sub-days') || document.querySelector('[data-sub-days]');
-        const renewalEl = document.getElementById('sub-renewal') || document.querySelector('[data-sub-renewal]');
-        const capacityEl = document.getElementById('sub-capacity') || document.querySelector('[data-sub-capacity]');
+        const planEl = document.getElementById('sub-plan');
+        const cycleEl = document.getElementById('sub-cycle');
+        const daysEl = document.getElementById('sub-days');
+        const renewalEl = document.getElementById('sub-renewal');
+        const capacityEl = document.getElementById('sub-capacity');
         const sidebarBadgeEl = document.getElementById('sub-sidebar-badge');
         const sidebarDaysEl = document.getElementById('sub-sidebar-days');
 
@@ -1377,22 +1373,13 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
         if (sidebarDaysEl) sidebarDaysEl.textContent = `${sanitize(data.subscription.days_remaining)} Days Remaining`;
       }
 
-      // 2. Real-Time Credit Balance Rendering
-      const creditVal = data.creditsBalance ?? (data.subscription ? data.subscription.credits_balance : 5000);
-      
+      const creditVal = data.creditsBalance ?? (data.subscription ? data.subscription.credits_balance : 0);
       const navCreditEl = document.getElementById('nav-credit-balance');
       const metricCreditEl = document.getElementById('metric-credit-balance');
 
       if (navCreditEl) navCreditEl.textContent = Number(creditVal).toLocaleString();
-      if (metricCreditEl) {
-        metricCreditEl.dataset.value = creditVal;
-        metricCreditEl.dataset.started = "false";
-        metricCreditEl.textContent = Number(creditVal).toLocaleString();
-        animateCounter(metricCreditEl);
-      }
+      if (metricCreditEl) metricCreditEl.textContent = Number(creditVal).toLocaleString();
 
-      // 3. Metric Cards Update
-      const cards = document.querySelectorAll('.metric-card');
       const interceptsList = (Array.isArray(data.recentIntercepts) && data.recentIntercepts.length > 0)
         ? data.recentIntercepts
         : (Array.isArray(data.logs) && data.logs.length > 0 ? data.logs : []);
@@ -1403,34 +1390,17 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
       const totalLeadsCount = data.totalLeads ?? (Array.isArray(data.leads) ? data.leads.length : (interceptsList.length || (voiceRows + whatsappRows) || 0));
       const activeCallsCount = data.inquiriesIntercepted ?? (interceptsList.length || voiceRows || data.activeIntercepts || 0);
       const whatsappCount = data.whatsappDispatched ?? whatsappRows;
+      const livePipelineValue = data.pipelineValue ?? (totalLeadsCount * 250);
 
-      const updateCardCount = (card, value) => {
-        if (!card) return;
-        const countEl = card.querySelector('.count-up') || card.querySelector('h2, h3, .metric-value, div');
-        if (countEl && countEl.id !== 'metric-credit-balance') {
-          countEl.dataset.value = value;
-          countEl.dataset.started = "false";
-          countEl.textContent = value;
-          animateCounter(countEl);
-        }
-      };
+      const leadsEl = document.getElementById('metric-leads-recovered');
+      const inquiriesEl = document.getElementById('metric-inquiries-intercepted');
+      const whatsappEl = document.getElementById('metric-whatsapp-dispatched');
+      const pipelineEl = document.getElementById('metric-pipeline-value');
 
-      const otherCards = Array.from(cards).filter(c => !c.classList.contains('credit-balance-card'));
-      if (otherCards[0]) updateCardCount(otherCards[0], totalLeadsCount);
-      if (otherCards[1]) updateCardCount(otherCards[1], activeCallsCount);
-      if (otherCards[2]) updateCardCount(otherCards[2], whatsappCount);
-
-      if (otherCards[3]) {
-        const pipelineValEl = otherCards[3].querySelector('.count-up') || otherCards[3].querySelector('h2, h3, .metric-value, div');
-        if (pipelineValEl) {
-          const livePipelineValue = data.pipelineValue ?? (totalLeadsCount * 250);
-          pipelineValEl.dataset.prefix = "$";
-          pipelineValEl.dataset.value = livePipelineValue;
-          pipelineValEl.dataset.started = "false";
-          pipelineValEl.textContent = "$" + livePipelineValue;
-          animateCounter(pipelineValEl);
-        }
-      }
+      if (leadsEl) leadsEl.textContent = Number(totalLeadsCount).toLocaleString();
+      if (inquiriesEl) inquiriesEl.textContent = Number(activeCallsCount).toLocaleString();
+      if (whatsappEl) whatsappEl.textContent = Number(whatsappCount).toLocaleString();
+      if (pipelineEl) pipelineEl.textContent = `$${Number(livePipelineValue).toLocaleString()}`;
 
       const dispatchRate = activeCallsCount > 0 ? Math.min(100, Math.round((whatsappCount / activeCallsCount) * 100)) : (whatsappCount > 0 ? 100 : 0);
       const recoveryRate = totalLeadsCount > 0 ? Math.min(100, Math.round(((whatsappCount + activeCallsCount) / (totalLeadsCount * 1.2 || 1)) * 100)) : 0;
@@ -1450,7 +1420,6 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
         engagementBadge.textContent = `${dispatchRate}% Direct Engagement`;
       }
 
-      // 4. Intercepts Log Table (Sanitized)
       const logTbody = document.getElementById('intercept-log-tbody');
       if (logTbody) {
         if (interceptsList.length > 0) {
@@ -1466,9 +1435,9 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
 
             return `
               <tr>
-                <td><strong>${sanitize(log.contact || log.lead_contact || log.user_email || '+1 (555) 000-0000')}</strong></td>
+                <td><strong>${sanitize(log.contact || log.lead_contact || log.user_email || 'Verified Caller')}</strong></td>
                 <td>${sanitize(timeDisplay)}</td>
-                <td>${sanitize(log.channels || 'WhatsApp + Email')}</td>
+                <td>${sanitize(log.channels || 'Voice AI + WhatsApp')}</td>
                 <td><span class="status-pill ${sanitize(pillClass)}">${sanitize(outcome)}</span></td>
               </tr>
             `;
@@ -1476,15 +1445,14 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
         } else {
           logTbody.innerHTML = `
             <tr>
-              <td colspan="4" style="text-align: center; color: #888; padding: 20px;">
-                <em>No intercept logs recorded yet for this session.</em>
+              <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
+                <em>No intercept logs recorded yet for this account.</em>
               </td>
             </tr>
           `;
         }
       }
 
-      // 5. Populate Passbook Transaction History Table (Sanitized)
       const ledgerTbody = document.getElementById('credits-ledger-tbody');
       if (ledgerTbody) {
         const transList = Array.isArray(data.creditTransactions) ? data.creditTransactions : [];
@@ -1514,79 +1482,62 @@ const session = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
         }
       }
 
-      // 6. Dynamic Google Sheets Rendering (Sanitized)
-      if (data.sheets) {
-        const voiceTbody = document.getElementById('voice-logs-tbody');
-        if (voiceTbody && Array.isArray(data.sheets.voice) && data.sheets.voice.length > 1) {
+      const voiceTbody = document.getElementById('voice-logs-tbody');
+      if (voiceTbody) {
+        if (Array.isArray(data.sheets?.voice) && data.sheets.voice.length > 1) {
           const rows = data.sheets.voice.slice(1);
           voiceTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || '+1 (555) 000-0000')}</strong></td>
+              <td><strong>${sanitize(r[0] || 'Verified Caller')}</strong></td>
               <td>${sanitize(r[1] || '1m 00s')}</td>
               <td>${sanitize(r[2] || 'Call summary intake logged')}</td>
               <td>${sanitize(r[3] || 'Recently')}</td>
               <td><span class="status-pill state-secured-luxury">${sanitize(r[4] || 'COMPLETED')}</span></td>
             </tr>
           `).join('');
+        } else {
+          voiceTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No voice call logs recorded yet.</em></td></tr>`;
         }
+      }
 
-        const waTbody = document.getElementById('whatsapp-logs-tbody');
-        if (waTbody && Array.isArray(data.sheets.whatsapp) && data.sheets.whatsapp.length > 1) {
+      const waTbody = document.getElementById('whatsapp-logs-tbody');
+      if (waTbody) {
+        if (Array.isArray(data.sheets?.whatsapp) && data.sheets.whatsapp.length > 1) {
           const rows = data.sheets.whatsapp.slice(1);
           waTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || '+1 (555) 000-0000')}</strong></td>
+              <td><strong>${sanitize(r[0] || 'Verified Recipient')}</strong></td>
               <td>${sanitize(r[1] || 'Booking Confirmation & Location Pin')}</td>
               <td>${sanitize(r[2] || 'Just now')}</td>
               <td>${sanitize(r[3] || 'Recently')}</td>
             </tr>
           `).join('');
+        } else {
+          waTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No WhatsApp dispatch logs recorded yet.</em></td></tr>`;
         }
+      }
 
-        const emailTbody = document.getElementById('email-logs-tbody');
-        if (emailTbody && Array.isArray(data.sheets.email) && data.sheets.email.length > 1) {
+      const emailTbody = document.getElementById('email-logs-tbody');
+      if (emailTbody) {
+        if (Array.isArray(data.sheets?.email) && data.sheets.email.length > 1) {
           const rows = data.sheets.email.slice(1);
           emailTbody.innerHTML = rows.map(r => `
             <tr>
-              <td><strong>${sanitize(r[0] || 'lead@domain.com')}</strong></td>
+              <td><strong>${sanitize(r[0] || 'Verified Email')}</strong></td>
               <td>${sanitize(r[1] || 'Appointment Booking Confirmation')}</td>
               <td><span class="status-pill state-secured-luxury">${sanitize(r[2] || 'Confirmation Mail')}</span></td>
               <td>${sanitize(r[3] || 'Just now')}</td>
             </tr>
           `).join('');
+        } else {
+          emailTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;"><em>No automated email logs recorded yet.</em></td></tr>`;
         }
-      }
-
-      // 7. Activity Feed Preview (Sanitized)
-      const feed = document.getElementById('activity-feed') || document.querySelector('.activity-log, .feed-container, .luxury-card-feed');
-      if (feed && interceptsList.length > 0) {
-        feed.innerHTML = interceptsList.map(log => {
-          const timeDisplay = log.created_at ? new Date(log.created_at).toLocaleTimeString() : 'Recent';
-          return `
-          <div class="feed-row" style="display:flex; justify-content:space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-            <span>${sanitize(log.action || log.message || log.outcome || log.channels || 'Inquiry Logged')}</span>
-            <span style="color:var(--text-muted, #888);">${sanitize(timeDisplay)}</span>
-          </div>
-        `}).join('');
       }
     }
   } catch (err) {
     console.error('[LIVE DASHBOARD ERROR]', err);
   }
 }
-
-// Signature shader backdrop — a slow, soft, domain-warped noise field in
-// the single accent colour, not a 3D object. The previous hero visual
-// (a rotating wireframe torus knot) was removed after direct feedback
-// that it read as a generic "AI product demo." This is categorically
-// different: a full-screen ambient atmosphere in the same register as
-// Stripe's or Linear's animated gradient backgrounds, not something with
-// its own silhouette to stare at. Raw WebGL rather than Three.js — a
-// single full-screen triangle and one fragment shader don't need a scene
-// graph, camera, or 600KB library. Skipped entirely on touch devices,
-// under reduced-motion, or if WebGL isn't available; the CSS glow-orb
-// system (see styles.css) is the automatic fallback in every one of
-// those cases, so the page never looks broken or empty.
 function initShaderBackground() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.matchMedia('(pointer: coarse)').matches) return;
