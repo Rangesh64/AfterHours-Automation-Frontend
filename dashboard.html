@@ -65,3 +65,496 @@
         <span class="luxury-badge" id="sub-sidebar-badge">ACTIVE PLAN</span>
         <p id="sub-sidebar-days">Checking plan...</p>
       </div>
+    </aside>
+
+    <main class="dash-main-content">
+      <div class="dash-header-row">
+        <div>
+          <span class="luxury-tag">LIVE CLIENT PORTAL</span>
+          <h2 class="luxury-title" id="view-title">Business Overview</h2>
+        </div>
+        <div class="status-chip-luxury">
+          <span class="live-dot-bronze"></span> AI RECEPTIONIST: ONLINE 24/7
+        </div>
+      </div>
+
+      <div id="view-overview" class="tab-view active-view">
+        <div class="dash-metrics" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="metric-card luxury-card credit-balance-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="m-label" style="margin-bottom: 0;">Available Credits</span>
+              <div class="ah-coin-scene" style="width: 26px; height: 26px;">
+                <div class="ah-coin">
+                  <div class="coin-face coin-front" style="font-size: 0.85rem;">A</div>
+                  <div class="coin-face coin-back" style="font-size: 0.85rem;">H</div>
+                </div>
+              </div>
+            </div>
+            <span class="m-value text-espresso" id="metric-credit-balance">--</span>
+            <span class="m-sub text-bronze" id="credit-status-badge">● Auto-Topup Ready</span>
+          </div>
+
+          <div class="metric-card luxury-card">
+            <span class="m-label">Total Leads Handled</span>
+            <span class="m-value text-espresso" id="metric-leads-recovered">--</span>
+            <span class="m-sub text-bronze" id="monthly-yield-badge">Checking activity...</span>
+          </div>
+
+          <div class="metric-card luxury-card">
+            <span class="m-label">Phone Calls Answered</span>
+            <span class="m-value text-espresso" id="metric-inquiries-intercepted">--</span>
+            <span class="m-sub text-espresso" id="response-rate-badge">Answered Under 1 Second</span>
+          </div>
+
+          <div class="metric-card luxury-card">
+            <span class="m-label">WhatsApp &amp; SMS Sent</span>
+            <span class="m-value text-espresso" id="metric-whatsapp-dispatched">--</span>
+            <span class="m-sub text-bronze" id="engagement-rate-badge">Instant Confirmations</span>
+          </div>
+
+          <div class="metric-card luxury-card">
+            <span class="m-label">Estimated Revenue Saved</span>
+            <span class="m-value text-espresso" id="metric-pipeline-value">--</span>
+            <span class="m-sub text-bronze">From Answered Calls</span>
+          </div>
+        </div>
+
+        <div class="dash-main-split">
+          <div class="dash-panel luxury-panel">
+            <div class="panel-header-flex">
+              <h3 class="luxury-panel-title">Recent Customer Activity</h3>
+              <span class="hud-code-luxury">UPDATED LIVE</span>
+            </div>
+            <div class="table-container">
+              <table class="dash-table luxury-table">
+                <thead>
+                  <tr>
+                    <th>Customer Phone</th>
+                    <th>Time</th>
+                    <th>Actions Taken</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="intercept-log-tbody">
+                  <tr>
+                    <td colspan="4" style="text-align: center; color: #64748b; padding: 20px;">
+                      <em>Loading recent customer activity...</em>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-panel luxury-panel">
+            <div class="panel-header-flex">
+              <h3 class="luxury-panel-title">Active AI Team &amp; Tools</h3>
+              <span class="hud-code-luxury">ALL SYSTEMS RUNNING</span>
+            </div>
+            <div class="integration-list">
+              <div class="integ-item luxury-integ">
+                <div class="integ-info">
+                  <strong class="text-espresso">24/7 AI Phone Receptionist</strong>
+                  <span>Answers incoming calls &amp; books appointments</span>
+                </div>
+                <span class="status-pill state-secured-luxury">ONLINE</span>
+              </div>
+              <div class="integ-item luxury-integ">
+                <div class="integ-info">
+                  <strong class="text-espresso">WhatsApp &amp; SMS Follow-Up</strong>
+                  <span>Sends instant booking texts &amp; location pins</span>
+                </div>
+                <span class="status-pill state-secured-luxury">ONLINE</span>
+              </div>
+              <div class="integ-item luxury-integ">
+                <div class="integ-info">
+                  <strong class="text-espresso">CRM &amp; Google Sheets Sync</strong>
+                  <span>Saves caller details &amp; job notes automatically</span>
+                </div>
+                <span class="status-pill state-secured-luxury">CONNECTED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-logs" class="tab-view">
+        <div class="dash-panel luxury-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Phone Call History</h3>
+              <p class="sub-card-desc">Every incoming customer phone call answered by your AI receptionist.</p>
+            </div>
+            <span class="hud-code-luxury">24/7 PHONE LINE</span>
+          </div>
+          <div class="table-container" style="margin-top: 20px;">
+            <table class="dash-table luxury-table">
+              <thead>
+                <tr>
+                  <th>Caller Number</th>
+                  <th>Call Length</th>
+                  <th>What The Caller Needed</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="voice-logs-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: #64748b; padding: 20px;">
+                    <em>Loading phone call history...</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-whatsapp" class="tab-view">
+        <div class="dash-panel luxury-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">WhatsApp &amp; SMS Messages Sent</h3>
+              <p class="sub-card-desc">Automatic confirmation texts, appointment reminders, and location links sent to your customers.</p>
+            </div>
+            <span class="hud-code-luxury">INSTANT TEXTING</span>
+          </div>
+          <div class="table-container" style="margin-top: 20px;">
+            <table class="dash-table luxury-table">
+              <thead>
+                <tr>
+                  <th>Customer Phone</th>
+                  <th>Message Sent</th>
+                  <th>First Text Sent</th>
+                  <th>Last Activity</th>
+                </tr>
+              </thead>
+              <tbody id="whatsapp-logs-tbody">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: #64748b; padding: 20px;">
+                    <em>Loading message history...</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-email" class="tab-view">
+        <div class="dash-panel luxury-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Emails Sent</h3>
+              <p class="sub-card-desc">Booking confirmations, calendar invites, and call summaries emailed to customers and staff.</p>
+            </div>
+            <span class="hud-code-luxury">AUTOMATED EMAIL</span>
+          </div>
+          <div class="table-container" style="margin-top: 20px;">
+            <table class="dash-table luxury-table">
+              <thead>
+                <tr>
+                  <th>Email Address</th>
+                  <th>Subject Line</th>
+                  <th>Email Type</th>
+                  <th>Time Sent</th>
+                </tr>
+              </thead>
+              <tbody id="email-logs-tbody">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: #64748b; padding: 20px;">
+                    <em>Loading email history...</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-subscription" class="tab-view">
+        <div class="dash-panel luxury-panel subscription-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Your Plan &amp; Billing</h3>
+              <p class="sub-card-desc">Current Plan: <strong class="text-espresso" id="sub-plan">Loading...</strong></p>
+            </div>
+            <button class="btn btn-luxury-outline btn-sm" onclick="alert('Redirecting to billing support...');">Need Plan Help?</button>
+          </div>
+          <div class="sub-details-grid" style="margin-top:20px;">
+            <div class="sub-stat">
+              <span class="sub-label">Billing Type</span>
+              <strong class="sub-val" id="sub-cycle">--</strong>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-label">Days Left in Cycle</span>
+              <strong class="sub-val text-bronze" id="sub-days">--</strong>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-label">Next Renewal Date</span>
+              <strong class="sub-val" id="sub-renewal">--</strong>
+            </div>
+            <div class="sub-stat">
+              <span class="sub-label">Included Channels</span>
+              <strong class="sub-val" id="sub-capacity">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel luxury-panel dash-topup-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Add More Credits</h3>
+              <p class="sub-card-desc">Top up your credit balance anytime so your AI receptionist never stops answering calls.</p>
+            </div>
+            <span class="hud-code-luxury">INSTANT RECHARGE</span>
+          </div>
+
+          <div class="dash-topup-grid">
+            <div class="dash-topup-card">
+              <div class="dash-topup-card-body">
+                <span class="dash-topup-badge">STARTER PACK</span>
+                <div class="dash-topup-price">₹1,000</div>
+                <div class="dash-topup-credits">+1,000 Credits</div>
+                <p class="dash-topup-desc">Covers ~40 Call Mins or 100 WhatsApp Bookings</p>
+              </div>
+              <button class="btn btn-luxury-outline btn-sm dash-topup-btn" data-sku="topup_1k" data-base="1000">
+                Add ₹1,000
+              </button>
+            </div>
+
+            <div class="dash-topup-card featured">
+              <div class="dash-topup-card-body">
+                <span class="dash-topup-badge gold">MOST POPULAR ★</span>
+                <div class="dash-topup-price gold">₹2,500</div>
+                <div class="dash-topup-credits gold">+2,500 Credits</div>
+                <p class="dash-topup-desc">Covers ~100 Call Mins or 250 WhatsApp Bookings</p>
+              </div>
+              <button class="btn btn-luxury-outline btn-sm dash-topup-btn featured-btn" data-sku="topup_2k5" data-base="2500">
+                Add ₹2,500
+              </button>
+            </div>
+
+            <div class="dash-topup-card">
+              <div class="dash-topup-card-body">
+                <span class="dash-topup-badge">PRO PACK • +10% EXTRA</span>
+                <div class="dash-topup-price">₹5,000</div>
+                <div class="dash-topup-credits">+5,500 Credits</div>
+                <p class="dash-topup-desc">Covers ~220 Call Mins or 550 WhatsApp Bookings</p>
+              </div>
+              <button class="btn btn-luxury-outline btn-sm dash-topup-btn" data-sku="topup_5k" data-base="5000">
+                Add ₹5,000
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel luxury-panel" style="margin-top: 24px;">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Credit Usage History</h3>
+              <p class="sub-card-desc">Simple record of credits used for phone calls and text confirmations.</p>
+            </div>
+            <span class="hud-code-luxury">USAGE LOG</span>
+          </div>
+          <div class="table-container" style="margin-top: 16px;">
+            <table class="dash-table luxury-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Type</th>
+                  <th>Details</th>
+                  <th>Credits Used</th>
+                </tr>
+              </thead>
+              <tbody id="credits-ledger-tbody">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: #64748b; padding: 18px;">
+                    <em>Loading credit usage history...</em>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-integrations" class="tab-view">
+        <div class="dash-panel luxury-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Connected Business Tools</h3>
+              <p class="sub-card-desc">Your phone line, calendar, WhatsApp, and spreadsheets connected to AfterHours AI.</p>
+            </div>
+            <span class="hud-code-luxury">LIVE CONNECTIONS</span>
+          </div>
+          <div class="integration-list" style="margin-top: 20px;">
+            <div class="integ-item luxury-integ">
+              <div class="integ-info">
+                <strong class="text-espresso">Business Phone Line (Voice AI)</strong>
+                <span>Answers incoming calls in under 1 second, 24/7</span>
+              </div>
+              <span class="status-pill state-secured-luxury">ACTIVE</span>
+            </div>
+            <div class="integ-item luxury-integ">
+              <div class="integ-info">
+                <strong class="text-espresso">WhatsApp &amp; SMS Confirmation</strong>
+                <span>Sends instant booking details and location pins</span>
+              </div>
+              <span class="status-pill state-secured-luxury">ACTIVE</span>
+            </div>
+            <div class="integ-item luxury-integ">
+              <div class="integ-info">
+                <strong class="text-espresso">CRM &amp; Calendar Booking</strong>
+                <span>Checks open time slots and prevents double bookings</span>
+              </div>
+              <span class="status-pill state-secured-luxury">SYNC ON</span>
+            </div>
+            <div class="integ-item luxury-integ">
+              <div class="integ-info">
+                <strong class="text-espresso">Google Sheets Live Record</strong>
+                <span>Saves caller name, phone number, and summary</span>
+              </div>
+              <span class="status-pill state-secured-luxury">CONNECTED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const sessionData = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
+    const emailDisplay = document.getElementById('user-display-email');
+
+    if (!sessionData || !sessionData.authenticated) {
+      alert("Access Denied. Please log in.");
+      window.location.href = 'index.html';
+    }
+
+    const userEmail = localStorage.getItem('userEmail') || sessionData.email;
+    if (emailDisplay && userEmail) {
+      emailDisplay.textContent = userEmail;
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      try {
+        const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
+          ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
+        await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
+      } catch (e) { console.error('Logout error', e); }
+      
+      localStorage.removeItem('afterhours_session');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('token');
+      window.location.href = 'index.html';
+    });
+
+    const sidebarLinks = document.querySelectorAll('.sidebar-menu .sidebar-item');
+    const tabViews = document.querySelectorAll('.tab-view');
+    const viewTitle = document.getElementById('view-title');
+
+    const titleMap = {
+      'view-overview': 'Business Overview',
+      'view-logs': 'Phone Call History',
+      'view-whatsapp': 'WhatsApp & SMS Sent',
+      'view-email': 'Emails Sent',
+      'view-subscription': 'Your Plan & Credits',
+      'view-integrations': 'Connected Business Tools'
+    };
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetTabId = link.getAttribute('data-tab');
+        if (!targetTabId) return;
+
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        tabViews.forEach(view => {
+          if (view.id === targetTabId) {
+            view.classList.add('active-view');
+          } else {
+            view.classList.remove('active-view');
+          }
+        });
+
+        if (viewTitle && titleMap[targetTabId]) {
+          viewTitle.textContent = titleMap[targetTabId];
+        }
+      });
+    });
+
+    document.querySelectorAll('.dash-topup-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const sku = btn.dataset.sku;
+        const currentEmail = sessionData?.email || userEmail || '';
+
+        try {
+          const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
+            ? API_CONFIG.BASE_URL 
+            : 'https://afterhours-backend-i9nc.onrender.com/api';
+
+          const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sku: sku })
+          });
+
+          if (!orderRes.ok) throw new Error("Failed to generate secure order");
+          const orderData = await orderRes.json();
+
+          if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
+            const options = {
+              key: window.RAZORPAY_KEY_ID,
+              amount: orderData.amount,
+              currency: orderData.currency,
+              name: "AfterHours AI",
+              description: `Credit Top-Up (${sku})`,
+              order_id: orderData.id,
+              handler: async function (response) {
+                const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+                
+                const verifyData = await verifyRes.json();
+                if (verifyData.success) {
+                  alert(`Credits Added Successfully! Payment ID: ${response.razorpay_payment_id}`);
+                  window.location.reload();
+                } else {
+                  alert("Payment verification failed.");
+                }
+              },
+              prefill: {
+                email: currentEmail
+              },
+              theme: {
+                color: "#0284c7"
+              }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+          } else {
+            alert("Payment system loading. Please check your internet connection.");
+          }
+        } catch (error) {
+          console.error("[CHECKOUT ERROR]", error);
+          alert("Error starting checkout. Please try again.");
+        }
+      });
+    });
+  </script>
+  <script src="api-config.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
