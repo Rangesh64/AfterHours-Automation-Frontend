@@ -69,13 +69,13 @@
     </aside>
 
     <main class="dash-main-content">
-      <div class="dash-header-row">
+     <div class="dash-header-row">
         <div>
           <span class="luxury-tag">LIVE CLIENT PORTAL</span>
           <h2 class="luxury-title" id="view-title">Business Overview</h2>
         </div>
         <div class="status-chip-luxury">
-          <span class="live-dot-bronze"></span> AI RECEPTIONIST: ONLINE 24/7
+          <span class="live-dot-bronze"></span> AFTERHOURS AI: ONLINE 24/7
         </div>
       </div>
 
@@ -422,12 +422,12 @@
         </div>
       </div>
 
-      <div id="view-onboard" class="tab-view">
+     <div id="view-onboard" class="tab-view">
         <div class="dash-panel luxury-panel">
           <div class="panel-header-flex">
             <div>
               <h3 class="luxury-panel-title-large">Onboard New Paying Client</h3>
-              <p class="sub-card-desc">Enter your new client's email, plan details, and their 3 Google Sheet links. Their portal account will be created and a welcome setup email will be sent automatically.</p>
+              <p class="sub-card-desc">Select your new client's plan, billing cycle, and paste their 3 Google Sheet links. Their portal account will be created and a welcome setup email will be sent automatically.</p>
             </div>
             <span class="hud-code-luxury">FOUNDER ADMIN</span>
           </div>
@@ -447,11 +447,24 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
               <div>
                 <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Plan Name</label>
-                <input type="text" id="onboard-plan" value="Enterprise Custom Plan" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+                <select id="onboard-plan" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem; cursor: pointer;">
+                  <option value="Starter Plan">Starter Plan</option>
+                  <option value="Growth Plan">Growth Plan</option>
+                  <option value="Enterprise Plan">Enterprise Plan</option>
+                  <option value="Custom Plan" selected>Custom Plan</option>
+                </select>
               </div>
               <div>
                 <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Billing Cycle</label>
-                <input type="text" id="onboard-cycle" value="Monthly Recurring" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+                <select id="onboard-cycle" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem; cursor: pointer;">
+                  <option value="Monthly Recurring" selected>Monthly Recurring</option>
+                  <option value="Annually Recurring">Annually Recurring</option>
+                  <option value="Custom Recurring">Custom Recurring</option>
+                </select>
+              </div>
+              <div id="custom-months-wrap" style="display: none;">
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Custom Months</label>
+                <input type="number" id="onboard-custom-months" value="3" min="1" max="120" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
               </div>
               <div>
                 <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Starting Credits</label>
