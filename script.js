@@ -1214,7 +1214,6 @@ function initWorkflowAutoplay() {
   observer.observe(workflowSection);
 }
 
-// Login Modal
 function initLoginModal() {
   const openBtn = document.getElementById('btn-open-login');
   const closeBtn = document.getElementById('btn-close-modal');
@@ -1223,14 +1222,53 @@ function initLoginModal() {
   const submitBtn = document.getElementById('btn-submit-login');
   const errorMsg = document.getElementById('login-error-msg');
 
+  const viewSignin = document.getElementById('login-view-signin');
+  const viewReset = document.getElementById('login-view-reset');
+  const linkForgot = document.getElementById('link-forgot-password');
+  const linkBackToLogin = document.getElementById('link-back-to-login');
+  const forgotRequestForm = document.getElementById('forgot-request-form');
+  const resetVerifyForm = document.getElementById('reset-verify-form');
+  const resetEmailInput = document.getElementById('reset-email');
+  const resetStatusMsg = document.getElementById('reset-status-msg');
+  const resetSubtitle = document.getElementById('reset-subtitle-text');
+
   if (!modal || !openBtn) return;
 
-  openBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+  const getBaseUrl = () =>
+    (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL)
+      ? API_CONFIG.BASE_URL
+      : 'https://afterhours-backend-i9nc.onrender.com/api';
+
+  const showSigninView = () => {
+    if (viewSignin) viewSignin.classList.remove('hidden');
+    if (viewReset) viewReset.classList.add('hidden');
     if (errorMsg) {
       errorMsg.textContent = '';
       errorMsg.classList.add('hidden');
     }
+  };
+
+  const showResetView = () => {
+    if (viewSignin) viewSignin.classList.add('hidden');
+    if (viewReset) viewReset.classList.remove('hidden');
+    if (forgotRequestForm) forgotRequestForm.classList.remove('hidden');
+    if (resetVerifyForm) resetVerifyForm.classList.add('hidden');
+    if (resetStatusMsg) {
+      resetStatusMsg.textContent = '';
+      resetStatusMsg.classList.add('hidden');
+    }
+    if (resetSubtitle) {
+      resetSubtitle.textContent = 'Enter your registered client email to receive a 6-digit verification code.';
+    }
+    const loginEmailVal = document.getElementById('login-email')?.value?.trim();
+    if (resetEmailInput && loginEmailVal) {
+      resetEmailInput.value = loginEmailVal;
+    }
+  };
+
+  openBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    showSigninView();
     modal.classList.remove('hidden');
   });
 
@@ -1244,6 +1282,146 @@ function initLoginModal() {
     if (e.target === modal) modal.classList.add('hidden');
   });
 
+  if (linkForgot) {
+    linkForgot.addEventListener('click', (e) => {
+      e.preventDefault();
+      showResetView();
+    });
+  }
+
+  if (linkBackToLogin) {
+    linkBackToLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSigninView();
+    });
+  }
+
+  if (forgotRequestForm) {
+    forgotRequestForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailVal = (resetEmailInput?.value || '').toLowerCase().trim();
+      const sendBtn = document.getElementById('btn-send-otp');
+
+      if (!emailVal) return;
+
+      if (resetStatusMsg) resetStatusMsg.classList.add('hidden');
+      if (sendBtn) {
+        sendBtn.textContent = 'Sending 6-Digit Code...';
+        sendBtn.disabled = true;
+      }
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/auth/forgot-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailVal })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          forgotRequestForm.classList.add('hidden');
+          if (resetVerifyForm) resetVerifyForm.classList.remove('hidden');
+          if (resetSubtitle) {
+            resetSubtitle.textContent = `Enter the 6-digit code sent to ${emailVal} and choose your new password.`;
+          }
+          if (resetStatusMsg) {
+            resetStatusMsg.style.color = '#10b981';
+            resetStatusMsg.textContent = data.message || 'Verification code sent! Check your inbox.';
+            resetStatusMsg.classList.remove('hidden');
+          }
+        } else if (resetStatusMsg) {
+          resetStatusMsg.style.color = 'var(--red-accent)';
+          resetStatusMsg.textContent = data.error || 'Could not send verification code.';
+          resetStatusMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (resetStatusMsg) {
+          resetStatusMsg.style.color = 'var(--red-accent)';
+          resetStatusMsg.textContent = 'Network error. Please try again.';
+          resetStatusMsg.classList.remove('hidden');
+        }
+      } finally {
+        if (sendBtn) {
+          sendBtn.textContent = 'Send 6-Digit Code';
+          sendBtn.disabled = false;
+        }
+      }
+    });
+  }
+
+  if (resetVerifyForm) {
+    resetVerifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailVal = (resetEmailInput?.value || '').toLowerCase().trim();
+      const otpVal = (document.getElementById('reset-otp-code')?.value || '').trim();
+      const newPass = (document.getElementById('reset-new-password')?.value || '').trim();
+      const confirmPass = (document.getElementById('reset-confirm-password')?.value || '').trim();
+      const verifyBtn = document.getElementById('btn-verify-reset');
+
+      if (newPass !== confirmPass) {
+        if (resetStatusMsg) {
+          resetStatusMsg.style.color = 'var(--red-accent)';
+          resetStatusMsg.textContent = 'Passwords do not match. Please re-check.';
+          resetStatusMsg.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (verifyBtn) {
+        verifyBtn.textContent = 'Verifying & Saving...';
+        verifyBtn.disabled = true;
+      }
+
+      let isResetSuccess = false;
+
+      try {
+        const res = await fetch(`${getBaseUrl()}/auth/reset-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email: emailVal, otp: otpVal, newPassword: newPass })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          const userEmail = data.user?.email || emailVal;
+          const realToken = data.token;
+
+          if (realToken) localStorage.setItem('token', realToken);
+          localStorage.setItem('userEmail', userEmail);
+          localStorage.setItem('afterhours_session', JSON.stringify({
+            email: userEmail,
+            authenticated: true,
+            token: realToken
+          }));
+
+          isResetSuccess = true;
+          if (verifyBtn) verifyBtn.textContent = 'Launching Portal...';
+
+          setTimeout(() => {
+            window.location.assign('dashboard.html');
+          }, 300);
+          return;
+        } else if (resetStatusMsg) {
+          resetStatusMsg.style.color = 'var(--red-accent)';
+          resetStatusMsg.textContent = data.error || 'Invalid code or password.';
+          resetStatusMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (resetStatusMsg) {
+          resetStatusMsg.style.color = 'var(--red-accent)';
+          resetStatusMsg.textContent = 'Connection error. Please try again.';
+          resetStatusMsg.classList.remove('hidden');
+        }
+      } finally {
+        if (verifyBtn && !isResetSuccess) {
+          verifyBtn.textContent = 'Save Password & Sign In';
+          verifyBtn.disabled = false;
+        }
+      }
+    });
+  }
+
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1254,18 +1432,14 @@ function initLoginModal() {
 
       if (errorMsg) errorMsg.classList.add('hidden');
       if (submitBtn) {
-        submitBtn.textContent = 'Authenticating...';
+        submitBtn.textContent = 'Signing In...';
         submitBtn.disabled = true;
       }
 
-      let isSuccess = false; // Flag to stop mobile redirect cancellation
+      let isSuccess = false;
 
       try {
-        const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-          ? API_CONFIG.BASE_URL 
-          : 'https://afterhours-backend-i9nc.onrender.com/api';
-
-        const res = await fetch(`${baseUrl}/auth/login`, {
+        const res = await fetch(`${getBaseUrl()}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
@@ -1288,35 +1462,29 @@ function initLoginModal() {
 
           isSuccess = true;
           submitBtn.textContent = 'Connecting Securely...';
-          
-          // Slight delay ensures mobile browsers execute the redirect properly
+
           setTimeout(() => {
             window.location.assign('dashboard.html');
           }, 300);
           return;
-        } else {
-          if (errorMsg) {
-            errorMsg.textContent = data.message || data.error || "Login Error: Invalid credentials.";
-            errorMsg.classList.remove('hidden');
-          }
+        } else if (errorMsg) {
+          errorMsg.textContent = data.message || data.error || 'Invalid email or password.';
+          errorMsg.classList.remove('hidden');
         }
       } catch (err) {
-        console.error('[AUTH ERROR]', err);
         if (errorMsg) {
-          errorMsg.textContent = "Unable to connect to authentication server. Please try again.";
+          errorMsg.textContent = 'Unable to connect to authentication server. Please try again.';
           errorMsg.classList.remove('hidden');
         }
       } finally {
-        // Only reset the button if login FAILED
         if (submitBtn && !isSuccess) {
-          submitBtn.textContent = 'Authenticate & Launch';
+          submitBtn.textContent = 'Sign In to Portal';
           submitBtn.disabled = false;
         }
       }
     });
   }
 }
-
 async function initLiveDashboard() {
   const isDashboard = window.location.pathname.includes('dashboard.html');
   if (!isDashboard) return;
@@ -1363,6 +1531,78 @@ async function initLiveDashboard() {
     const data = await response.json();
 
     if (data) {
+      const founderNavTab = document.getElementById('nav-founder-onboard');
+      const onboardForm = document.getElementById('founder-onboard-form');
+
+      if (data.isFounder && founderNavTab) {
+        founderNavTab.style.display = 'flex';
+
+        if (onboardForm && !onboardForm.dataset.bound) {
+          onboardForm.dataset.bound = 'true';
+          onboardForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitOnboardBtn = document.getElementById('btn-submit-onboard');
+            const statusSpan = document.getElementById('onboard-status-msg');
+
+            const payload = {
+              clientEmail: document.getElementById('onboard-email')?.value,
+              companyName: document.getElementById('onboard-company')?.value,
+              planName: document.getElementById('onboard-plan')?.value,
+              billingCycle: document.getElementById('onboard-cycle')?.value,
+              creditsBalance: document.getElementById('onboard-credits')?.value,
+              daysRemaining: document.getElementById('onboard-days')?.value,
+              voiceSheet: document.getElementById('onboard-voice-sheet')?.value,
+              whatsappSheet: document.getElementById('onboard-whatsapp-sheet')?.value,
+              emailSheet: document.getElementById('onboard-email-sheet')?.value
+            };
+
+            if (submitOnboardBtn) {
+              submitOnboardBtn.textContent = 'Provisioning Client Account...';
+              submitOnboardBtn.disabled = true;
+            }
+            if (statusSpan) {
+              statusSpan.style.color = '#8c5319';
+              statusSpan.textContent = 'Creating database records & sending invite...';
+            }
+
+            try {
+              const onboardRes = await fetch(`${baseUrl}/dashboard/admin/onboard`, {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${token || ''}`,
+                  'Content-Type': 'application/json',
+                  'x-user-email': userEmail
+                },
+                credentials: 'include',
+                body: JSON.stringify(payload)
+              });
+
+              const onboardData = await onboardRes.json();
+              if (onboardRes.ok && onboardData.success) {
+                if (statusSpan) {
+                  statusSpan.style.color = '#059669';
+                  statusSpan.textContent = onboardData.message;
+                }
+                onboardForm.reset();
+              } else if (statusSpan) {
+                statusSpan.style.color = '#dc2626';
+                statusSpan.textContent = onboardData.error || 'Failed to onboard client.';
+              }
+            } catch (err) {
+              if (statusSpan) {
+                statusSpan.style.color = '#dc2626';
+                statusSpan.textContent = 'Network error while onboarding client.';
+              }
+            } finally {
+              if (submitOnboardBtn) {
+                submitOnboardBtn.textContent = 'Create Client & Send Welcome Invite';
+                submitOnboardBtn.disabled = false;
+              }
+            }
+          });
+        }
+      }
+
       if (data.subscription) {
         const planEl = document.getElementById('sub-plan');
         const cycleEl = document.getElementById('sub-cycle');
