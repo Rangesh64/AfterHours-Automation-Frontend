@@ -5555,3 +5555,514 @@ h1, h2, h3, h4, .shimmer-text, .window-title, .output-body {
     justify-content: center !important;
   }
 }
+/* ==========================================================================
+   SENIOR PRODUCT DESIGN OVERHAUL — ZERO AI SLOP / ZERO BOX SYNDROME
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+body {
+  font-family: var(--font-body) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .shimmer-text, .logo-text {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 1. FIX LAPTOP COMPARISON LINE BREAK ("Every Call Answered" on 1 line on laptop) */
+.mobile-line-break {
+  display: inline !important;
+}
+
+.switcher-metrics-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+  padding-top: 24px !important;
+  margin-top: 24px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.s-metric {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.s-metric .s-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #94a3b8 !important;
+}
+
+.s-metric .s-val {
+  font-family: var(--font-heading) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 2. REPLACE ALL CAPSULE PILL BUTTONS WITH PRECISION MACHINED CONTROLS */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-shimmer-trigger,
+.btn-demo-hero,
+.nav-btn,
+.portal-btn {
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Primary Buttons (High-Contrast Alabaster / Tactile Cobalt) */
+.hero-actions .btn-shimmer-trigger,
+.cta-monolith-card .exit-cta-btn,
+.calc-primary-cta {
+  background: #ffffff !important;
+  color: #090d16 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(255, 255, 255, 0.12) !important;
+  padding: 13px 24px !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+}
+
+.hero-actions .btn-shimmer-trigger:hover,
+.cta-monolith-card .exit-cta-btn:hover,
+.calc-primary-cta:hover {
+  background: #e2e8f0 !important;
+  color: #090d16 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Secondary Hero Button ("Book Live Call Demo") */
+.hero-actions .btn-demo-hero {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  padding: 13px 24px !important;
+  font-size: 0.92rem !important;
+}
+
+.hero-actions .btn-demo-hero:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Navbar Buttons ("Client Portal" & "Book a Demo") */
+.navbar .portal-btn {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 7px !important;
+  color: #cbd5e1 !important;
+  padding: 8px 14px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.navbar .portal-btn:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.navbar .btn-primary.nav-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+  border-radius: 7px !important;
+  padding: 8px 16px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+  text-shadow: none !important;
+}
+
+.navbar .btn-primary.nav-btn:hover {
+  background: #1d4ed8 !important;
+  border-color: #60a5fa !important;
+}
+
+/* 3. DE-BOX THE WORKFLOW SECTION (Open Architectural Timeline) */
+.workflow-rail .step-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 28px 16px 28px 28px !important;
+  backdrop-filter: none !important;
+  position: relative;
+  transition: border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.workflow-rail .step-card:hover,
+.workflow-rail .step-card.active {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.06) 0%, transparent 100%) !important;
+  border-bottom-color: rgba(56, 189, 248, 0.35) !important;
+  transform: none !important;
+}
+
+.workflow-rail .step-id {
+  font-family: var(--font-heading) !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+}
+
+.workflow-rail .step-hud {
+  background: transparent !important;
+  border: none !important;
+  padding: 10px 0 0 0 !important;
+  margin-top: 10px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+}
+
+/* 4. DE-BOX THE INDUSTRY SECTION (Editorial Split Instead of Boxes Inside Boxes) */
+.folder-body-card {
+  background: #0a0e17 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5) !important;
+  padding: 40px !important;
+}
+
+.ind-stat-badge {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid #38bdf8 !important;
+  border-radius: 0 !important;
+  padding: 2px 0 2px 18px !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+.ind-stat-badge .s-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #94a3b8 !important;
+}
+
+.ind-stat-badge .s-val {
+  font-family: var(--font-heading) !important;
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+}
+
+.ind-preview-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1.2fr !important;
+  gap: 0 !important;
+  margin-top: 28px !important;
+  padding-top: 28px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ind-box,
+.ind-box.ind-whatsapp-box {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 28px 0 0 !important;
+}
+
+.ind-box.ind-whatsapp-box {
+  padding: 0 0 0 28px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.ind-box-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: #38bdf8 !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+
+.ind-whatsapp-box .ind-box-label {
+  color: #10b981 !important;
+}
+
+.ind-box p {
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.6 !important;
+  color: #e2e8f0 !important;
+}
+
+/* 5. REDESIGN SPEED TEST INTO A RECESSED BENCHMARK WORKBENCH */
+.game-card {
+  background: #090d16 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  padding: 28px !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5) !important;
+}
+
+.game-top-bar {
+  padding-bottom: 18px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.game-target-prompt {
+  background: transparent !important;
+  border: none !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.85rem !important;
+}
+
+.prompt-label {
+  font-family: var(--font-body) !important;
+  text-transform: none !important;
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+}
+
+.game-timer {
+  font-family: var(--font-heading) !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+#game-input {
+  background: #05070c !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  padding: 16px !important;
+}
+
+.game-results {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 0 0 !important;
+  margin-top: 20px !important;
+}
+
+.game-results .res-block {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+}
+
+.game-results .res-block:last-child {
+  border-right: none !important;
+}
+
+/* 6. CALCULATOR DUAL CTA & CLEAN LEDGER PANEL */
+.calc-card {
+  background: #090d16 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 36px !important;
+}
+
+.calc-result-box {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  padding: 28px !important;
+}
+
+.calc-dual-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.calc-primary-cta {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.calc-audit-link {
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  cursor: pointer !important;
+  padding: 4px 8px !important;
+  transition: color 0.15s ease !important;
+}
+
+.calc-audit-link:hover {
+  color: #ffffff !important;
+}
+
+/* 7. DE-BOX THE FAQ SECTION (Continuous Editorial Hairline Accordion) */
+.faq-accordion {
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.faq-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  backdrop-filter: none !important;
+}
+
+.faq-card:hover {
+  background: rgba(255, 255, 255, 0.015) !important;
+  transform: none !important;
+}
+
+.faq-question-btn {
+  padding: 22px 8px !important;
+  font-family: var(--font-heading) !important;
+  font-size: 1.06rem !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  letter-spacing: -0.01em !important;
+}
+
+.faq-answer-panel p {
+  padding: 0 8px 22px 8px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.94rem !important;
+  line-height: 1.65 !important;
+  color: #94a3b8 !important;
+}
+
+/* 8. TECH STACK NODES: FRAMELESS HUD TAGS INSTEAD OF BOXES */
+.tether-node {
+  background: rgba(9, 13, 22, 0.85) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 3px solid #38bdf8 !important;
+  border-radius: 4px 10px 10px 4px !important;
+  padding: 10px 16px !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.node-ml, .node-tr { border-left-color: #25D366 !important; }
+.node-bl { border-left-color: #ef4444 !important; }
+.node-mr { border-left-color: #FF7A59 !important; }
+.node-br { border-left-color: #EA4335 !important; }
+
+.node-emblem {
+  background: transparent !important;
+  border: none !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* 9. RASH LAUNCHER: PRECISION OBSIDIAN COMMAND BUTTON */
+.ai-chat-toggle {
+  border-radius: 10px !important;
+  background: #0c111d !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+  padding: 10px 16px !important;
+}
+
+.ai-chat-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: #131b2e !important;
+}
+
+/* 10. MOBILE OVERRIDES FOR DE-BOXED SECTIONS (< 900px) */
+@media (max-width: 900px) {
+  .mobile-line-break {
+    display: block !important;
+  }
+
+  .switcher-metrics-row {
+    grid-template-columns: 0.85fr 1.15fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .s-metric .s-val {
+    font-size: 0.86rem !important;
+  }
+
+  .folder-body-card {
+    padding: 22px 16px !important;
+  }
+
+  .ind-stat-badge {
+    margin-top: 10px !important;
+  }
+
+  .ind-preview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+  }
+
+  .ind-box,
+  .ind-box.ind-whatsapp-box {
+    padding: 0 !important;
+    border-left: none !important;
+  }
+
+  .ind-box.ind-whatsapp-box {
+    padding-top: 16px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .calc-card {
+    padding: 22px 16px !important;
+  }
+}
