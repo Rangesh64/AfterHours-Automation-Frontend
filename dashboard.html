@@ -52,13 +52,14 @@
 
   <div class="dashboard-wrapper">
     <aside class="dash-sidebar luxury-sidebar">
-      <nav class="sidebar-menu">
+     <nav class="sidebar-menu">
         <a href="#overview" data-tab="view-overview" class="sidebar-item active"><span class="nav-icon">⚡</span> Business Overview</a>
         <a href="#logs" data-tab="view-logs" class="sidebar-item"><span class="nav-icon">📞</span> Call History</a>
         <a href="#whatsapp" data-tab="view-whatsapp" class="sidebar-item"><span class="nav-icon">💬</span> WhatsApp &amp; SMS</a>
         <a href="#email" data-tab="view-email" class="sidebar-item"><span class="nav-icon">✉️</span> Emails Sent</a>
         <a href="#subscription" data-tab="view-subscription" class="sidebar-item"><span class="nav-icon">💎</span> Plan &amp; Credits</a>
         <a href="#integrations" data-tab="view-integrations" class="sidebar-item"><span class="nav-icon">⚙️</span> Connected Tools</a>
+        <a href="#onboard" data-tab="view-onboard" id="nav-founder-onboard" class="sidebar-item" style="display: none; border: 1px dashed rgba(197, 155, 39, 0.55);"><span class="nav-icon">👑</span> Onboard Client</a>
       </nav>
       
       <div class="sidebar-footer-card luxury-footer-card">
@@ -421,6 +422,70 @@
         </div>
       </div>
 
+      <div id="view-onboard" class="tab-view">
+        <div class="dash-panel luxury-panel">
+          <div class="panel-header-flex">
+            <div>
+              <h3 class="luxury-panel-title-large">Onboard New Paying Client</h3>
+              <p class="sub-card-desc">Enter your new client's email, plan details, and their 3 Google Sheet links. Their portal account will be created and a welcome setup email will be sent automatically.</p>
+            </div>
+            <span class="hud-code-luxury">FOUNDER ADMIN</span>
+          </div>
+
+          <form id="founder-onboard-form" style="margin-top: 24px; display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Client Work Email *</label>
+                <input type="email" id="onboard-email" placeholder="owner@clinic.com" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Business / Clinic Name *</label>
+                <input type="text" id="onboard-company" placeholder="Apex Dental Clinic" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Plan Name</label>
+                <input type="text" id="onboard-plan" value="Enterprise Custom Plan" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Billing Cycle</label>
+                <input type="text" id="onboard-cycle" value="Monthly Recurring" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Starting Credits</label>
+                <input type="number" id="onboard-credits" value="5000" min="0" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">Days in Cycle</label>
+                <input type="number" id="onboard-days" value="30" min="1" required style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.9rem;" />
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid rgba(140, 83, 25, 0.12); padding-top: 16px; display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">1. Phone Call History Google Sheet (Paste Full Link or Sheet ID)</label>
+                <input type="text" id="onboard-voice-sheet" placeholder="https://docs.google.com/spreadsheets/d/1AbC.../edit" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.88rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">2. WhatsApp &amp; SMS Google Sheet (Paste Full Link or Sheet ID)</label>
+                <input type="text" id="onboard-whatsapp-sheet" placeholder="https://docs.google.com/spreadsheets/d/1XyZ.../edit" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.88rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #5a3c1e; margin-bottom: 6px;">3. Automated Emails Google Sheet (Paste Full Link or Sheet ID)</label>
+                <input type="text" id="onboard-email-sheet" placeholder="https://docs.google.com/spreadsheets/d/1LmN.../edit" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(140, 83, 25, 0.25); background: #ffffff; color: #21150c; font-size: 0.88rem;" />
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px;">
+              <button type="submit" id="btn-submit-onboard" class="btn btn-luxury-outline" style="background: #8c5319; color: #ffffff; padding: 12px 28px; font-size: 0.92rem;">Create Client &amp; Send Welcome Invite</button>
+              <span id="onboard-status-msg" style="font-size: 0.88rem; font-weight: 600;"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
     </main>
   </div>
 
@@ -461,7 +526,8 @@
       'view-whatsapp': 'WhatsApp & SMS Sent',
       'view-email': 'Emails Sent',
       'view-subscription': 'Your Plan & Credits',
-      'view-integrations': 'Connected Business Tools'
+      'view-integrations': 'Connected Business Tools',
+      'view-onboard': 'Onboard New Client'
     };
 
     sidebarLinks.forEach(link => {
