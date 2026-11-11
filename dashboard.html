@@ -507,9 +507,10 @@
           if (!orderRes.ok) throw new Error("Failed to generate secure order");
           const orderData = await orderRes.json();
 
-          if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
+          const activeKey = window.RAZORPAY_KEY_ID || orderData.key_id || 'rzp_live_TnAGzb4Izo5NKS';
+          if (typeof window.Razorpay !== 'undefined' && activeKey) {
             const options = {
-              key: window.RAZORPAY_KEY_ID,
+              key: activeKey,
               amount: orderData.amount,
               currency: orderData.currency,
               name: "AfterHours AI",
