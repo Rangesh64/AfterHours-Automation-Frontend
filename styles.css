@@ -3847,14 +3847,27 @@ input[type=range] {
   backdrop-filter: blur(16px);
 }
 
+.logo .luxury-brand-text,
 .luxury-brand-text {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #21150c !important;
   color: #21150c !important;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  padding-right: 6px !important;
+  display: inline-block;
+  animation: none !important;
 }
 
-.bronze-accent { color: #8c5319; font-style: italic; font-weight: 500; }
+.bronze-accent {
+  color: #0284c7 !important;
+  -webkit-text-fill-color: #0284c7 !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+}
 
 .luxury-session-badge {
   display: flex;
