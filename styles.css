@@ -4190,66 +4190,71 @@ input[type=range] {
 }
 
 .dash-topup-card {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(197, 155, 39, 0.2);
-  border-radius: 14px;
-  padding: 20px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(140, 83, 25, 0.18);
+  border-radius: 16px;
+  padding: 24px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 8px 24px rgba(44, 26, 14, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dash-topup-card:hover {
   transform: translateY(-3px);
-  border-color: #c59b27;
+  border-color: #8c5319;
+  box-shadow: 0 12px 30px rgba(140, 83, 25, 0.08);
 }
 
 .dash-topup-card.featured {
-  background: rgba(197, 155, 39, 0.08);
-  border-color: #c59b27;
-  box-shadow: 0 0 20px rgba(197, 155, 39, 0.15);
+  background: linear-gradient(180deg, #fffdf9 0%, #fcf6ea 100%);
+  border: 1.5px solid #c59b27;
+  box-shadow: 0 12px 32px rgba(197, 155, 39, 0.14);
 }
 
-.dash-topup-card-body { margin-bottom: 16px; }
+.dash-topup-card-body { margin-bottom: 18px; }
 
 .dash-topup-badge {
   font-size: 0.72rem;
-  color: #c59b27;
+  color: #8c5319;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   display: inline-block;
 }
 
-.dash-topup-badge.gold { font-weight: 800; }
+.dash-topup-badge.gold {
+  color: #b47d12;
+  font-weight: 800;
+}
 
 .dash-topup-price {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
+  font-size: 2rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #21150c;
   margin: 8px 0 4px 0;
 }
 
-.dash-topup-price.gold { color: #c59b27; }
+.dash-topup-price.gold { color: #8c5319; }
 
 .dash-topup-credits {
   font-size: 0.95rem;
-  color: #e2e8f0;
-  font-weight: 600;
-}
-
-.dash-topup-credits.gold {
-  color: #c59b27;
+  color: #21150c;
   font-weight: 700;
 }
 
+.dash-topup-credits.gold {
+  color: #8c5319;
+  font-weight: 800;
+}
+
 .dash-topup-desc {
-  font-size: 0.78rem;
-  color: var(--text-muted, #94a3b8);
+  font-size: 0.8rem;
+  color: #7a5c43;
   margin: 8px 0 0 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .dash-topup-btn { width: 100%; }
