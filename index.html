@@ -1165,45 +1165,77 @@
     </div>
   </div>
 
-  <!-- Client Portal Login Modal -->
-  <div id="login-modal" class="modal-backdrop hidden">
-    <div class="modal-card tilt-card">
-      <button id="btn-close-modal" class="modal-close-btn" aria-label="Close modal">×</button>
-      
-      <div class="modal-header">
-        <span class="modal-badge">CLIENT AUTHENTICATION</span>
-        <h3>Access Command Console</h3>
-        <p>Enter your authorized account email and password to access live metrics.</p>
+<div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-card">
+      <button id="btn-close-modal" class="modal-close-btn">&times;</button>
+
+      <div id="login-view-signin">
+        <div class="modal-header">
+          <span class="modal-badge">CLIENT PORTAL</span>
+          <h3>Sign In to Your Account</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">View your call logs, bookings, and connected tools.</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Work Email Address</label>
+            <input type="email" id="login-email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••••••" required />
+          </div>
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" checked /> Keep Session Active
+            </label>
+            <a href="#" id="link-forgot-password" class="forgot-link">Forgot / Set Password?</a>
+          </div>
+          <button type="submit" id="btn-submit-login" class="btn btn-primary modal-submit-btn">Sign In to Portal</button>
+          <p id="login-error-msg" class="login-error-text hidden"></p>
+        </form>
       </div>
 
-      <form id="login-form" onsubmit="return false;">
-        <div class="form-group">
-          <label for="login-email">Authorized Work Email</label>
-          <input type="email" id="login-email" placeholder="name@company.com" required />
+      <div id="login-view-reset" class="hidden">
+        <div class="modal-header">
+          <span class="modal-badge">ACCOUNT SECURITY</span>
+          <h3>Set or Reset Password</h3>
+          <p id="reset-subtitle-text" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px;">Enter your registered client email to receive a 6-digit verification code.</p>
         </div>
 
-        <div class="form-group">
-          <label for="login-password">Portal Password</label>
-          <input type="password" id="login-password" placeholder="••••••••••••" required />
+        <form id="forgot-request-form">
+          <div class="form-group">
+            <label for="reset-email">Registered Work Email</label>
+            <input type="email" id="reset-email" placeholder="you@company.com" required />
+          </div>
+          <button type="submit" id="btn-send-otp" class="btn btn-primary modal-submit-btn">Send 6-Digit Code</button>
+        </form>
+
+        <form id="reset-verify-form" class="hidden">
+          <div class="form-group">
+            <label for="reset-otp-code">6-Digit Verification Code</label>
+            <input type="text" id="reset-otp-code" placeholder="123456" maxlength="6" pattern="[0-9]{6}" required style="letter-spacing: 4px; font-weight: 700; text-align: center;" />
+          </div>
+          <div class="form-group">
+            <label for="reset-new-password">New Password (Min. 6 characters)</label>
+            <input type="password" id="reset-new-password" placeholder="••••••••••••" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="reset-confirm-password">Confirm New Password</label>
+            <input type="password" id="reset-confirm-password" placeholder="••••••••••••" minlength="6" required />
+          </div>
+          <button type="submit" id="btn-verify-reset" class="btn btn-primary modal-submit-btn">Save Password &amp; Sign In</button>
+        </form>
+
+        <p id="reset-status-msg" class="login-error-text hidden"></p>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <a href="#" id="link-back-to-login" class="forgot-link" style="font-size: 0.82rem;">&larr; Back to Sign In</a>
         </div>
+      </div>
 
-       <div class="form-options">
-          <label class="remember-me">
-            <input type="checkbox" checked /> Remember session
-          </label>
-          <span class="forgot-link" style="cursor: not-allowed; opacity: 0.6;" title="Password recovery disabled pending admin verification.">Forgot password?</span>
-        </div>
-
-        <button type="submit" id="btn-submit-login" class="btn btn-shimmer-trigger modal-submit-btn">
-          Authenticate & Launch
-        </button>
-
-        <div id="login-error-msg" class="login-error-text hidden"></div>
-
-        <div class="modal-footer-note">
-          <span class="mini-dot cyan"></span> Secure Client Portal Bridge
-        </div>
-      </form>
+      <div class="modal-footer-note">
+        <span class="mini-dot emerald"></span> 256-Bit SSL Encrypted Connection
+      </div>
     </div>
   </div>
 
