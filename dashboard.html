@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AfterHours Automation | Executive Client Console</title>
+  <title>AfterHours AI | Executive Client Console</title>
   <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* In-Page Multi-Tab View Styles */
     .tab-view {
       display: none;
       animation: fadeInView 0.35s ease-in-out forwards;
@@ -32,10 +30,8 @@
 </head>
 <body class="dashboard-body luxury-marble-bg">
 
-  <!-- Subtle Gold Ambient Highlight -->
   <div class="glow-orb luxury-gold-orb"></div>
 
-  <!-- Royal Header -->
   <header class="navbar luxury-dash-nav">
     <div class="logo">
       <svg class="logo-knot-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +49,6 @@
       <span class="logo-text luxury-brand-text">AFTERHOURS <span class="bronze-accent">EXECUTIVE</span></span>
     </div>
 
-    <!-- User Controls with 3D Flipping Coin Badge -->
     <div class="dash-user-controls">
       <div class="luxury-coin-badge-container">
         <div class="ah-coin-scene">
@@ -63,20 +58,19 @@
           </div>
         </div>
         <div class="credit-badge-text">
-          <strong id="nav-credit-balance">5,000</strong> <span>Credits</span>
+          <strong id="nav-credit-balance">...</strong> <span>Credits</span>
         </div>
       </div>
 
       <div class="luxury-session-badge">
         <span class="bronze-dot"></span>
-        <span id="user-display-email" class="luxury-email">admin@enterprise.com</span>
+        <span id="user-display-email" class="luxury-email">Loading...</span>
       </div>
       <button id="btn-logout" class="btn btn-luxury-outline btn-sm">Sign Out</button>
     </div>
   </header>
 
   <div class="dashboard-wrapper">
-    <!-- Executive Sidebar -->
     <aside class="dash-sidebar luxury-sidebar">
       <nav class="sidebar-menu">
         <a href="#overview" data-tab="view-overview" class="sidebar-item active"><span class="nav-icon">⚡</span> Executive Overview</a>
@@ -88,12 +82,11 @@
       </nav>
       
       <div class="sidebar-footer-card luxury-footer-card">
-        <span class="luxury-badge" id="sub-sidebar-badge">ENTERPRISE TIER</span>
-        <p id="sub-sidebar-days">242 Days Remaining</p>
+        <span class="luxury-badge" id="sub-sidebar-badge">ACTIVE PLAN</span>
+        <p id="sub-sidebar-days">Syncing plan...</p>
       </div>
     </aside>
 
-    <!-- Main Content Workspace -->
     <main class="dash-main-content">
       <div class="dash-header-row">
         <div>
@@ -105,9 +98,8 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 1: EXECUTIVE OVERVIEW ==================== -->
+      <!-- TAB 1: EXECUTIVE OVERVIEW -->
       <div id="view-overview" class="tab-view active-view">
-        <!-- Metric Tiles Grid -->
         <div class="dash-metrics" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
           <div class="metric-card luxury-card credit-balance-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -119,34 +111,36 @@
                 </div>
               </div>
             </div>
-            <span class="m-value text-espresso count-up" id="metric-credit-balance" data-value="5000">5000</span>
+            <span class="m-value text-espresso" id="metric-credit-balance">--</span>
             <span class="m-sub text-bronze" id="credit-status-badge">● Real-Time Deduction Active</span>
           </div>
+
           <div class="metric-card luxury-card">
             <span class="m-label">Leads Recovered</span>
-            <span class="m-value text-espresso count-up" data-value="142">0</span>
-            <span class="m-sub text-bronze" id="monthly-yield-badge">▲ +18.4% Monthly Yield</span>
+            <span class="m-value text-espresso" id="metric-leads-recovered">--</span>
+            <span class="m-sub text-bronze" id="monthly-yield-badge">Syncing live yield...</span>
           </div>
+
           <div class="metric-card luxury-card">
             <span class="m-label">Inquiries Intercepted</span>
-            <span class="m-value count-up" data-value="189">0</span>
+            <span class="m-value text-espresso" id="metric-inquiries-intercepted">--</span>
             <span class="m-sub text-espresso" id="response-rate-badge">100% Sub-Second Response</span>
           </div>
+
           <div class="metric-card luxury-card">
             <span class="m-label">WhatsApp Dispatched</span>
-            <span class="m-value count-up" data-value="176">0</span>
-            <span class="m-sub text-bronze" id="engagement-rate-badge">98.2% Direct Engagement</span>
+            <span class="m-value text-espresso" id="metric-whatsapp-dispatched">--</span>
+            <span class="m-sub text-bronze" id="engagement-rate-badge">Syncing engagement...</span>
           </div>
+
           <div class="metric-card luxury-card">
             <span class="m-label">Pipeline Value Protected</span>
-            <span class="m-value text-espresso count-up" data-value="28400" data-prefix="$" data-decimals="0">$0</span>
+            <span class="m-value text-espresso" id="metric-pipeline-value">--</span>
             <span class="m-sub text-bronze">Estimated Portfolio Revenue</span>
           </div>
         </div>
 
-        <!-- Main Activity Split -->
         <div class="dash-main-split">
-          <!-- Live Lead Stream Table -->
           <div class="dash-panel luxury-panel">
             <div class="panel-header-flex">
               <h3 class="luxury-panel-title">Recent Intercept Stream</h3>
@@ -163,13 +157,16 @@
                   </tr>
                 </thead>
                 <tbody id="intercept-log-tbody">
-                  <!-- Dynamic Supabase/Backend rows render here -->
+                  <tr>
+                    <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
+                      <em>Fetching live intercept stream...</em>
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- Integration Connectors Preview -->
           <div class="dash-panel luxury-panel">
             <div class="panel-header-flex">
               <h3 class="luxury-panel-title">Active Mesh Connections</h3>
@@ -202,7 +199,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 2: INTERCEPTED LEADS (CALLS) ==================== -->
+      <!-- TAB 2: INTERCEPTED LEADS (CALLS) -->
       <div id="view-logs" class="tab-view">
         <div class="dash-panel luxury-panel">
           <div class="panel-header-flex">
@@ -225,25 +222,9 @@
               </thead>
               <tbody id="voice-logs-tbody">
                 <tr>
-                  <td><strong>+1 (555) 234-8901</strong></td>
-                  <td>1m 42s</td>
-                  <td>Requested emergency AC repair service for tomorrow morning.</td>
-                  <td>12 mins ago</td>
-                  <td><span class="status-pill state-secured-luxury">BOOKED</span></td>
-                </tr>
-                <tr>
-                  <td><strong>+1 (555) 876-1122</strong></td>
-                  <td>2m 15s</td>
-                  <td>Inquired about dental emergency slot; booked 9:00 AM.</td>
-                  <td>45 mins ago</td>
-                  <td><span class="status-pill state-secured-luxury">CONFIRMED</span></td>
-                </tr>
-                <tr>
-                  <td><strong>+1 (555) 901-4433</strong></td>
-                  <td>0m 58s</td>
-                  <td>Requested auto insurance quote & policy renewal review.</td>
-                  <td>2 hours ago</td>
-                  <td><span class="status-pill state-sent-luxury">INFO SENT</span></td>
+                  <td colspan="5" style="text-align: center; color: #7a5c43; padding: 20px;">
+                    <em>Fetching live call logs...</em>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -251,13 +232,13 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 3: WHATSAPP LOGS ==================== -->
+      <!-- TAB 3: WHATSAPP LOGS -->
       <div id="view-whatsapp" class="tab-view">
         <div class="dash-panel luxury-panel">
           <div class="panel-header-flex">
             <div>
               <h3 class="luxury-panel-title-large">WhatsApp Interactive Dispatch Logs</h3>
-              <p class="sub-card-desc">Real-time confirmation dispatches & automated interactive messages sent to callers.</p>
+              <p class="sub-card-desc">Real-time confirmation dispatches &amp; automated interactive messages sent to callers.</p>
             </div>
             <span class="hud-code-luxury">GATEWAY: WA_BUSINESS_DIRECT</span>
           </div>
@@ -273,22 +254,9 @@
               </thead>
               <tbody id="whatsapp-logs-tbody">
                 <tr>
-                  <td><strong>+1 (555) 234-8901</strong></td>
-                  <td>"Appointment Booking Confirmation & Location Pin"</td>
-                  <td>11 mins ago</td>
-                  <td>2 mins ago</td>
-                </tr>
-                <tr>
-                  <td><strong>+1 (555) 876-1122</strong></td>
-                  <td>"Emergency Consultation Slot Reserved - Apex Dental"</td>
-                  <td>44 mins ago</td>
-                  <td>15 mins ago</td>
-                </tr>
-                <tr>
-                  <td><strong>+1 (555) 901-4433</strong></td>
-                  <td>"Summit Insurance Auto Policy Renewal Summary & Quote Link"</td>
-                  <td>2 hours ago</td>
-                  <td>1 hour ago</td>
+                  <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
+                    <em>Fetching live WhatsApp logs...</em>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -296,7 +264,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 4: EMAIL SEQUENCES ==================== -->
+      <!-- TAB 4: EMAIL SEQUENCES -->
       <div id="view-email" class="tab-view">
         <div class="dash-panel luxury-panel">
           <div class="panel-header-flex">
@@ -318,22 +286,9 @@
               </thead>
               <tbody id="email-logs-tbody">
                 <tr>
-                  <td><strong>sarah.connor@domain.com</strong></td>
-                  <td>Your Emergency Repair Ticket & Technician Dispatch</td>
-                  <td><span class="status-pill state-secured-luxury">Confirmation Mail</span></td>
-                  <td>10 mins ago</td>
-                </tr>
-                <tr>
-                  <td><strong>m.chang@healthmail.com</strong></td>
-                  <td>Emergency Dental Appointment Confirmation - Tomorrow 9:00 AM</td>
-                  <td><span class="status-pill state-sent-luxury">Rescheduling Mail</span></td>
-                  <td>42 mins ago</td>
-                </tr>
-                <tr>
-                  <td><strong>elena.rostova@vipbuyers.com</strong></td>
-                  <td>VIP Penthouse Private Walkthrough Confirmation</td>
-                  <td><span class="status-pill state-active-luxury">Informational Mail</span></td>
-                  <td>1 hour ago</td>
+                  <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
+                    <em>Fetching live email logs...</em>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -341,36 +296,36 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 5: MANAGE SUBSCRIPTION ==================== -->
+      <!-- TAB 5: MANAGE SUBSCRIPTION -->
       <div id="view-subscription" class="tab-view">
         <div class="dash-panel luxury-panel subscription-panel">
           <div class="panel-header-flex">
             <div>
               <h3 class="luxury-panel-title-large">Subscription &amp; Tier Oversight</h3>
-              <p class="sub-card-desc">Active Allocation: <strong class="text-espresso" id="sub-plan">Enterprise Multi-Route Plan</strong></p>
+              <p class="sub-card-desc">Active Allocation: <strong class="text-espresso" id="sub-plan">Loading...</strong></p>
             </div>
             <button class="btn btn-luxury-outline btn-sm" onclick="alert('Redirecting to secure billing portal...');">Manage Plan &amp; Invoices</button>
           </div>
           <div class="sub-details-grid" style="margin-top:20px;">
             <div class="sub-stat">
               <span class="sub-label">Billing Cycle</span>
-              <strong class="sub-val" id="sub-cycle">Annual Enterprise</strong>
+              <strong class="sub-val" id="sub-cycle">--</strong>
             </div>
             <div class="sub-stat">
               <span class="sub-label">Time Remaining</span>
-              <strong class="sub-val text-bronze" id="sub-days">242 Days Remaining</strong>
+              <strong class="sub-val text-bronze" id="sub-days">--</strong>
             </div>
             <div class="sub-stat">
               <span class="sub-label">Next Renewal Date</span>
-              <strong class="sub-val" id="sub-renewal">April 12, 2027</strong>
+              <strong class="sub-val" id="sub-renewal">--</strong>
             </div>
             <div class="sub-stat">
               <span class="sub-label">Active Capacity</span>
-              <strong class="sub-val" id="sub-capacity">Unlimited Multi-Channel Routes</strong>
+              <strong class="sub-val" id="sub-capacity">--</strong>
             </div>
           </div>
         </div>
-        <!-- Instant Credit Top-Up Module -->
+
         <div class="dash-panel luxury-panel dash-topup-panel">
           <div class="panel-header-flex">
             <div>
@@ -381,8 +336,6 @@
           </div>
 
           <div class="dash-topup-grid">
-            
-            <!-- Pack 1 -->
             <div class="dash-topup-card">
               <div class="dash-topup-card-body">
                 <span class="dash-topup-badge">MICRO BUFFER</span>
@@ -395,7 +348,6 @@
               </button>
             </div>
 
-            <!-- Pack 2 -->
             <div class="dash-topup-card featured">
               <div class="dash-topup-card-body">
                 <span class="dash-topup-badge gold">SURGE BOOSTER ★</span>
@@ -408,7 +360,6 @@
               </button>
             </div>
 
-            <!-- Pack 3 -->
             <div class="dash-topup-card">
               <div class="dash-topup-card-body">
                 <span class="dash-topup-badge">HIGH SURGE • +10% BONUS</span>
@@ -420,10 +371,9 @@
                 Top Up ₹5,000
               </button>
             </div>
-
           </div>
         </div>
-        <!-- Credits Passbook Transaction History -->
+
         <div class="dash-panel luxury-panel" style="margin-top: 24px;">
           <div class="panel-header-flex">
             <div>
@@ -454,7 +404,7 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 6: MESH CONNECTORS ==================== -->
+      <!-- TAB 6: MESH CONNECTORS -->
       <div id="view-integrations" class="tab-view">
         <div class="dash-panel luxury-panel">
           <div class="panel-header-flex">
@@ -502,173 +452,132 @@
 
   <script>
     const sessionData = JSON.parse(localStorage.getItem('afterhours_session') || '{}');
-      const emailDisplay = document.getElementById('user-display-email');
+    const emailDisplay = document.getElementById('user-display-email');
 
-      // Verify session state
-      if (!sessionData || !sessionData.authenticated) {
-        alert("Access Denied. Please log in.");
-        window.location.href = 'index.html';
-      }
+    if (!sessionData || !sessionData.authenticated) {
+      alert("Access Denied. Please log in.");
+      window.location.href = 'index.html';
+    }
 
-      const userEmail = localStorage.getItem('userEmail') || sessionData.email;
-      if (emailDisplay && userEmail) {
-        emailDisplay.textContent = userEmail;
-      }
+    const userEmail = localStorage.getItem('userEmail') || sessionData.email;
+    if (emailDisplay && userEmail) {
+      emailDisplay.textContent = userEmail;
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      try {
+        const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
+          ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
+        await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
+      } catch (e) { console.error('Logout error', e); }
       
+      localStorage.removeItem('afterhours_session');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('token');
+      window.location.href = 'index.html';
+    });
 
-      if (sessionData && sessionData.email) {
-        emailDisplay.textContent = sessionData.email;
-      }
+    const sidebarLinks = document.querySelectorAll('.sidebar-menu .sidebar-item');
+    const tabViews = document.querySelectorAll('.tab-view');
+    const viewTitle = document.getElementById('view-title');
 
-      // SECURE LOGOUT HANDLER
-      document.getElementById('btn-logout').addEventListener('click', async () => {
+    const titleMap = {
+      'view-overview': 'Autonomous Lead Portfolio',
+      'view-logs': 'Voice AI Intercepted Leads',
+      'view-whatsapp': 'WhatsApp Dispatch Logs',
+      'view-email': 'Automated Email Sequences',
+      'view-subscription': 'Subscription & Tier Oversight',
+      'view-integrations': 'Mesh Connector Integrations'
+    };
+
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetTabId = link.getAttribute('data-tab');
+        if (!targetTabId) return;
+
+        sidebarLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+
+        tabViews.forEach(view => {
+          if (view.id === targetTabId) {
+            view.classList.add('active-view');
+          } else {
+            view.classList.remove('active-view');
+          }
+        });
+
+        if (viewTitle && titleMap[targetTabId]) {
+          viewTitle.textContent = titleMap[targetTabId];
+        }
+      });
+    });
+
+    document.querySelectorAll('.dash-topup-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const sku = btn.dataset.sku;
+        const currentEmail = sessionData?.email || userEmail || '';
+
         try {
           const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-            ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
-          await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
-        } catch (e) { console.error('Logout error', e); }
-        
-        localStorage.removeItem('afterhours_session');
-        localStorage.removeItem('userEmail');
-        window.location.href = 'index.html';
-      });
+            ? API_CONFIG.BASE_URL 
+            : 'https://afterhours-backend-i9nc.onrender.com/api';
 
-      // ================= IN-PAGE MULTI-TAB SWITCHING LOGIC =================
-      const sidebarLinks = document.querySelectorAll('.sidebar-menu .sidebar-item');
-      const tabViews = document.querySelectorAll('.tab-view');
-      const viewTitle = document.getElementById('view-title');
-
-      const titleMap = {
-        'view-overview': 'Autonomous Lead Portfolio',
-        'view-logs': 'Voice AI Intercepted Leads',
-        'view-whatsapp': 'WhatsApp Dispatch Logs',
-        'view-email': 'Automated Email Sequences',
-        'view-subscription': 'Subscription & Tier Oversight',
-        'view-integrations': 'Mesh Connector Integrations'
-      };
-
-      sidebarLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const targetTabId = link.getAttribute('data-tab');
-
-          if (!targetTabId) return;
-
-          sidebarLinks.forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-
-          tabViews.forEach(view => {
-            if (view.id === targetTabId) {
-              view.classList.add('active-view');
-            } else {
-              view.classList.remove('active-view');
-            }
+          const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sku: sku })
           });
 
-          if (viewTitle && titleMap[targetTabId]) {
-            viewTitle.textContent = titleMap[targetTabId];
-          }
-        });
-      });
+          if (!orderRes.ok) throw new Error("Failed to generate secure order");
+          const orderData = await orderRes.json();
 
-      // Dynamic Counter Animation
-      const counters = document.querySelectorAll('.count-up');
-      counters.forEach(counter => {
-        const target = parseFloat(counter.dataset.value);
-        const prefix = counter.dataset.prefix || '';
-        const suffix = counter.dataset.suffix || '';
-        const decimals = parseInt(counter.dataset.decimals || '0', 10);
-        const duration = 1800;
-        const startTime = performance.now();
-
-        function updateCount(currentTime) {
-          const elapsed = currentTime - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          
-          const easeProgress = 1 - Math.pow(1 - progress, 4);
-          const currentValue = (easeProgress * target).toFixed(decimals);
-
-          counter.innerHTML = `${prefix}${currentValue}${suffix}`;
-
-          if (progress < 1) {
-            requestAnimationFrame(updateCount);
-          } else {
-            counter.innerHTML = `${prefix}${target.toFixed(decimals)}${suffix}`;
-          }
-        }
-
-        requestAnimationFrame(updateCount);
-      });
-      // SECURE Dashboard Top-Up Checkout Handler (Audit Fix AH-SEC-01)
-      document.querySelectorAll('.dash-topup-btn').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          e.preventDefault();
-          const sku = btn.dataset.sku;
-          const userEmail = sessionData?.email || 'admin@enterprise.com';
-
-          console.log(`[DASHBOARD TOPUP SECURE] Initiating checkout for SKU: ${sku}`);
-          
-          try {
-            const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-              ? API_CONFIG.BASE_URL 
-              : 'https://afterhours-backend-i9nc.onrender.com/api';
-
-            // 1. Ask backend to mathematically generate the price and order ID
-            const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ sku: sku })
-            });
-
-            if (!orderRes.ok) throw new Error("Failed to generate secure order");
-            const orderData = await orderRes.json();
-
-            if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
-              const options = {
-                key: window.RAZORPAY_KEY_ID,
-                amount: orderData.amount, // Now securely fetched from backend
-                currency: orderData.currency,
-                name: "AfterHours Automation",
-                description: `Credit Wallet Recharge - ${sku}`,
-                order_id: orderData.id, // The crucial backend Order ID
-                handler: async function (response) {
-                  // 2. Mathematically verify the successful payment signature
-                  const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      razorpay_order_id: response.razorpay_order_id,
-                      razorpay_payment_id: response.razorpay_payment_id,
-                      razorpay_signature: response.razorpay_signature
-                    })
-                  });
-                  
-                  const verifyData = await verifyRes.json();
-                  if (verifyData.success) {
-                    alert(`Top-Up Successful & Verified! Payment ID: ${response.razorpay_payment_id}`);
-                    window.location.reload(); // Reload to fetch fresh credits
-                  } else {
-                    alert("Payment verification failed! Potential tampering detected.");
-                  }
-                },
-                prefill: {
-                  email: userEmail
-                },
-                theme: {
-                  color: "#c59b27"
+          if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
+            const options = {
+              key: window.RAZORPAY_KEY_ID,
+              amount: orderData.amount,
+              currency: orderData.currency,
+              name: "AfterHours AI",
+              description: `Credit Wallet Recharge - ${sku}`,
+              order_id: orderData.id,
+              handler: async function (response) {
+                const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+                
+                const verifyData = await verifyRes.json();
+                if (verifyData.success) {
+                  alert(`Top-Up Successful & Verified! Payment ID: ${response.razorpay_payment_id}`);
+                  window.location.reload();
+                } else {
+                  alert("Payment verification failed! Potential tampering detected.");
                 }
-              };
-              const rzp = new Razorpay(options);
-              rzp.open();
-            } else {
-              alert("Razorpay SDK not loaded. Please check your internet connection.");
-            }
-          } catch (error) {
-            console.error("[CHECKOUT ERROR]", error);
-            alert("Error initiating secure checkout. Please try again.");
+              },
+              prefill: {
+                email: currentEmail
+              },
+              theme: {
+                color: "#c59b27"
+              }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+          } else {
+            alert("Razorpay SDK not loaded. Please check your internet connection.");
           }
-        });
+        } catch (error) {
+          console.error("[CHECKOUT ERROR]", error);
+          alert("Error initiating secure checkout. Please try again.");
+        }
       });
+    });
   </script>
   <script src="api-config.js"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
