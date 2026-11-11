@@ -910,9 +910,9 @@ section { position: relative; z-index: 2; background: transparent; width: 100%; 
 
 .rail-track {
   position: absolute;
-  left: 28px;
-  top: 30px;
-  bottom: 30px;
+  left: 12px;
+  top: 28px;
+  bottom: 28px;
   width: 2px;
   background: rgba(255, 255, 255, 0.08);
   z-index: 0;
@@ -929,19 +929,11 @@ section { position: relative; z-index: 2; background: transparent; width: 100%; 
 .step-card {
   position: relative;
   z-index: 1;
-  background: var(--card-bg);
-  border: 1px solid var(--border-glass);
-  border-radius: 20px;
-  padding: 28px 32px;
-  backdrop-filter: blur(20px);
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.step-card.active {
-  border-color: var(--cyan-accent);
-  background: rgba(14, 14, 14, 0.9);
-  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.17), inset 0 0 1px var(--cyan-accent);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 16px 28px 44px;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .step-top {
@@ -953,9 +945,9 @@ section { position: relative; z-index: 2; background: transparent; width: 100%; 
 
 .step-id {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--cyan-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #38bdf8;
 }
 
 .status-pill {
@@ -978,13 +970,14 @@ section { position: relative; z-index: 2; background: transparent; width: 100%; 
 .step-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.5; margin-bottom: 16px; }
 
 .step-hud {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 12px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #64748b;
+  padding-top: 10px;
 }
 
 .hud-highlight { color: var(--text-primary); font-weight: 600; }
@@ -995,12 +988,11 @@ section { position: relative; z-index: 2; background: transparent; width: 100%; 
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 28px 16px 28px 28px !important;
+  padding: 28px 16px 28px 44px !important;
   backdrop-filter: none !important;
   position: relative;
   transition: border-color 0.2s ease, background 0.2s ease !important;
 }
-
 .workflow-rail .step-card:hover,
 .workflow-rail .step-card.active {
   background: linear-gradient(90deg, rgba(37, 99, 235, 0.06) 0%, transparent 100%) !important;
@@ -4457,11 +4449,55 @@ footer {
   .card-icon { font-size: 1rem !important; }
   .card-status-bar { font-size: 0.5rem !important; padding-top: 6px !important; }
 
-  .step-card { padding: 12px !important; border-radius: 12px !important; }
-  .step-id { font-size: 0.9rem !important; }
-  .step-card h3 { font-size: 0.8rem !important; }
-  .step-card p { font-size: 0.6rem !important; margin-bottom: 6px !important; color: #e5e5e5 !important; }
-  .step-hud { font-size: 0.55rem !important; }
+  .rail-track {
+    left: 10px !important;
+    top: 20px !important;
+    bottom: 20px !important;
+  }
+
+  .workflow-rail {
+    gap: 8px !important;
+  }
+
+  .workflow-rail .step-card,
+  .step-card {
+    padding: 18px 8px 18px 30px !important;
+    border-radius: 0 !important;
+  }
+
+  .workflow-rail .step-id,
+  .step-id {
+    font-size: 0.7rem !important;
+    padding: 2px 7px !important;
+  }
+
+  .step-card h3 {
+    font-size: 0.96rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .step-card p {
+    font-size: 0.76rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 8px !important;
+    color: #cbd5e1 !important;
+  }
+
+  .workflow-rail .step-hud,
+  .step-hud {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 0.68rem !important;
+    padding-top: 6px !important;
+  }
+
+  .step-hud span {
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+  }
 
   .voice-card-container {
     padding: 18px 14px !important;
@@ -4534,37 +4570,64 @@ footer {
 
   .folder-tab-bar .ind-tab {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    font-size: 0.72rem !important;
+    font-size: 0.65rem !important;
     line-height: 1.2 !important;
-    padding: 11px 6px !important;
-    gap: 5px !important;
+    letter-spacing: -0.02em !important;
+    padding: 10px 4px !important;
+    gap: 4px !important;
     white-space: normal !important;
     overflow: visible !important;
     text-overflow: clip !important;
     text-align: center !important;
-    word-break: break-word !important;
   }
 
   .folder-tab-bar .ind-tab svg {
-    width: 14px !important;
-    height: 14px !important;
+    width: 12px !important;
+    height: 12px !important;
     flex-shrink: 0 !important;
   }
 
   .industry-display-card,
   .folder-body-card {
-    padding: 22px 16px !important;
+    padding: 20px 16px !important;
   }
 
-  .ind-display-card h3 { font-size: 0.9rem !important; }
-  .ind-desc { font-size: 0.65rem !important; margin-bottom: 12px !important; color: #f2f2f2 !important; }
-  .ind-stat-badge { margin-top: 10px !important; }
+  .ind-kicker-text {
+    font-size: 0.64rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  #ind-title,
+  .ind-display-card h3 {
+    font-size: 1.15rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .ind-stat-badge {
+    margin-top: 6px !important;
+    padding: 2px 0 2px 12px !important;
+  }
+
+  .ind-stat-badge .s-label {
+    font-size: 0.68rem !important;
+  }
+
+  .ind-stat-badge .s-val {
+    font-size: 1.3rem !important;
+  }
+
+  .ind-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 16px !important;
+    color: #cbd5e1 !important;
+  }
 
   .ind-preview-grid {
     grid-template-columns: 1fr !important;
-    gap: 18px !important;
-    margin-top: 20px !important;
-    padding-top: 20px !important;
+    gap: 14px !important;
+    margin-top: 16px !important;
+    padding-top: 16px !important;
   }
 
   .ind-box,
@@ -4574,12 +4637,20 @@ footer {
   }
 
   .ind-box.ind-whatsapp-box {
-    padding-top: 16px !important;
+    padding-top: 14px !important;
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
 
-  .ind-box p { font-size: 0.55rem !important; line-height: 1.3 !important; color: #ffffff !important; }
-  .ind-box-label { font-size: 0.55rem !important; }
+  .ind-box-label {
+    font-size: 0.68rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .ind-box p {
+    font-size: 0.76rem !important;
+    line-height: 1.5 !important;
+    color: #e2e8f0 !important;
+  }
 
   .command-center-shell {
     display: flex !important;
@@ -4641,31 +4712,111 @@ footer {
     font-size: 0.7rem !important;
   }
 
-  .game-card { padding: 12px !important; }
+  .game-card {
+    padding: 18px 14px !important;
+  }
 
   .game-top-bar {
+    display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     justify-content: space-between !important;
     align-items: center !important;
     gap: 10px !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 14px !important;
   }
 
-  .game-timer { font-size: 1rem !important; }
-  .game-results { grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important; }
-  .r-label { font-size: 0.5rem !important; }
-  .r-val { font-size: 0.75rem !important; }
-  .game-workspace textarea, #game-input { font-size: 0.65rem !important; height: 50px !important; padding: 8px !important; }
+  #btn-start-game {
+    order: 1 !important;
+    font-size: 0.72rem !important;
+    padding: 8px 12px !important;
+  }
 
-  .switcher-content-card { padding: 12px !important; border-radius: 12px !important; }
-  .switcher-nav-row { flex-direction: row !important; gap: 6px !important; }
-  .switcher-tab { min-width: 0 !important; padding: 8px !important; font-size: 0.6rem !important; }
+  .game-timer {
+    order: 2 !important;
+    font-size: 1.15rem !important;
+  }
+
+  .game-target-prompt {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 4px !important;
+    padding: 10px 12px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 8px !important;
+    font-size: 0.74rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .prompt-label {
+    font-size: 0.65rem !important;
+  }
+
+  .game-workspace {
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .game-workspace textarea,
+  #game-input {
+    font-size: 0.76rem !important;
+    line-height: 1.45 !important;
+    height: 74px !important;
+    padding: 10px 12px !important;
+  }
+
+  .game-results {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    padding-top: 14px !important;
+    margin-top: 14px !important;
+  }
+
+  .r-label { font-size: 0.6rem !important; }
+  .r-val { font-size: 0.88rem !important; }
+
+  .ledger-tab-row .ledger-tab {
+    padding: 12px 8px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .switcher-content-card,
+  .ledger-body-card {
+    padding: 20px 16px !important;
+    border-radius: 0 0 14px 14px !important;
+  }
+
+  .ledger-kicker {
+    font-size: 0.64rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  #switch-title {
+    font-size: 1.1rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 10px !important;
+  }
+
+  #switch-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+    color: #cbd5e1 !important;
+  }
 
   .switcher-metrics-row {
     display: grid !important;
     grid-template-columns: 0.85fr 1.15fr 1fr !important;
     gap: 8px !important;
     align-items: start !important;
-    padding-top: 12px !important;
+    padding-top: 14px !important;
+    margin-top: 16px !important;
   }
 
   .s-metric {
@@ -4673,17 +4824,18 @@ footer {
     flex-direction: column !important;
     justify-content: flex-start !important;
     align-items: flex-start !important;
+    gap: 4px !important;
   }
 
   .s-metric .s-label {
     font-size: 0.62rem !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 2px !important;
   }
 
   .s-metric .s-val {
-    font-size: 0.86rem !important;
+    font-size: 0.82rem !important;
     line-height: 1.25 !important;
     white-space: normal !important;
   }
