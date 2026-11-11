@@ -1,447 +1,251 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AfterHours AI | Executive Client Console</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfterHours AI | Dashboard</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+  <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    .tab-view {
-      display: none;
-      animation: fadeInView 0.35s ease-in-out forwards;
-    }
-    .tab-view.active-view {
-      display: block;
-    }
-    @keyframes fadeInView {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .sidebar-menu .sidebar-item.active {
-      background: rgba(197, 155, 39, 0.15);
-      border-left: 3px solid #c59b27;
-      color: #c59b27 !important;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="dashboard-body luxury-marble-bg">
+<body class="dash-body-clean">
 
-  <div class="glow-orb luxury-gold-orb"></div>
+  <header class="dash-header-clean">
+    <a href="index.html" class="dash-logo" style="text-decoration: none;">
+      <img src="logo.jpeg" alt="AfterHours AI" class="dash-logo-img">
+      <span class="dash-logo-text">AfterHours AI</span>
+    </a>
 
-  <header class="navbar luxury-dash-nav">
-    <div class="logo">
-      <svg class="logo-knot-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="luxury-knot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#21150c" />
-            <stop offset="50%" stop-color="#8c5319" />
-            <stop offset="100%" stop-color="#c59b27" />
-          </linearGradient>
-        </defs>
-        <path d="M 30 50 C 30 32, 45 32, 50 50 C 55 68, 70 68, 70 50 C 70 32, 55 32, 50 50 C 45 68, 30 68, 30 50 Z" 
-              stroke="url(#luxury-knot-grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="50" cy="50" r="4" fill="#c59b27" />
-      </svg>
-      <span class="logo-text luxury-brand-text">AFTERHOURS <span class="bronze-accent">EXECUTIVE</span></span>
-    </div>
-
-    <div class="dash-user-controls">
-      <div class="luxury-coin-badge-container">
-        <div class="ah-coin-scene">
-          <div class="ah-coin">
-            <div class="coin-face coin-front">A</div>
-            <div class="coin-face coin-back">H</div>
-          </div>
-        </div>
-        <div class="credit-badge-text">
-          <strong id="nav-credit-balance">...</strong> <span>Credits</span>
-        </div>
+    <div class="dash-top-controls">
+      <div class="dash-credit-pill">
+        <span class="credit-dot"></span>
+        <strong id="nav-credit-balance">...</strong> Credits
       </div>
-
-      <div class="luxury-session-badge">
-        <span class="bronze-dot"></span>
-        <span id="user-display-email" class="luxury-email">Loading...</span>
-      </div>
-      <button id="btn-logout" class="btn btn-luxury-outline btn-sm">Sign Out</button>
+      <span id="user-display-email" class="dash-user-email">Loading...</span>
+      <button id="btn-logout" class="dash-btn-outline">Sign Out</button>
     </div>
   </header>
 
-  <div class="dashboard-wrapper">
-    <aside class="dash-sidebar luxury-sidebar">
-      <nav class="sidebar-menu">
-        <a href="#overview" data-tab="view-overview" class="sidebar-item active"><span class="nav-icon">⚡</span> Executive Overview</a>
-        <a href="#logs" data-tab="view-logs" class="sidebar-item"><span class="nav-icon">📞</span> Intercepted Leads</a>
-        <a href="#whatsapp" data-tab="view-whatsapp" class="sidebar-item"><span class="nav-icon">💬</span> WhatsApp Logs</a>
-        <a href="#email" data-tab="view-email" class="sidebar-item"><span class="nav-icon">✉️</span> Email Sequences</a>
-        <a href="#subscription" data-tab="view-subscription" class="sidebar-item"><span class="nav-icon">💎</span> Manage Subscription</a>
-        <a href="#integrations" data-tab="view-integrations" class="sidebar-item"><span class="nav-icon">⚙️</span> Mesh Connectors</a>
+  <div class="dash-layout">
+    <aside class="dash-sidebar-clean">
+      <nav class="dash-nav-menu">
+        <a href="#overview" data-tab="view-overview" class="dash-nav-item active">Overview</a>
+        <a href="#logs" data-tab="view-logs" class="dash-nav-item">Call Logs</a>
+        <a href="#whatsapp" data-tab="view-whatsapp" class="dash-nav-item">Text Messages</a>
+        <a href="#email" data-tab="view-email" class="dash-nav-item">Emails Sent</a>
+        <a href="#subscription" data-tab="view-subscription" class="dash-nav-item">Billing & Plan</a>
+        <a href="#integrations" data-tab="view-integrations" class="dash-nav-item">Connected Apps</a>
       </nav>
       
-      <div class="sidebar-footer-card luxury-footer-card">
-        <span class="luxury-badge" id="sub-sidebar-badge">ACTIVE PLAN</span>
-        <p id="sub-sidebar-days">Syncing plan...</p>
+      <div class="dash-sidebar-footer">
+        <span class="dash-plan-tag" id="sub-sidebar-badge">Active Plan</span>
+        <span id="sub-sidebar-days">Syncing...</span>
       </div>
     </aside>
 
-    <main class="dash-main-content">
-      <div class="dash-header-row">
-        <div>
-          <span class="luxury-tag">PRIVATE EXECUTIVE CONSOLE</span>
-          <h2 class="luxury-title" id="view-title">Autonomous Lead Portfolio</h2>
-        </div>
-        <div class="status-chip-luxury">
-          <span class="live-dot-bronze"></span> SYSTEM STATUS: ACTIVE
-        </div>
+    <main class="dash-content-clean">
+      <div class="dash-page-header">
+        <h2 id="view-title">Overview</h2>
+        <span class="dash-status-live"><span class="live-dot"></span> System Live</span>
       </div>
 
-      <!-- TAB 1: EXECUTIVE OVERVIEW -->
-      <div id="view-overview" class="tab-view active-view">
-        <div class="dash-metrics" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-          <div class="metric-card luxury-card credit-balance-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span class="m-label" style="margin-bottom: 0;">AH Available Credits</span>
-              <div class="ah-coin-scene" style="width: 26px; height: 26px;">
-                <div class="ah-coin">
-                  <div class="coin-face coin-front" style="font-size: 0.85rem;">A</div>
-                  <div class="coin-face coin-back" style="font-size: 0.85rem;">H</div>
-                </div>
-              </div>
-            </div>
-            <span class="m-value text-espresso" id="metric-credit-balance">--</span>
-            <span class="m-sub text-bronze" id="credit-status-badge">● Real-Time Deduction Active</span>
+      <div id="view-overview" class="dash-tab-view active-view">
+        <div class="dash-metrics-grid">
+          <div class="dash-metric-card highlight-card">
+            <span class="metric-label">Available Credits</span>
+            <span class="metric-value" id="metric-credit-balance">--</span>
           </div>
-
-          <div class="metric-card luxury-card">
-            <span class="m-label">Leads Recovered</span>
-            <span class="m-value text-espresso" id="metric-leads-recovered">--</span>
-            <span class="m-sub text-bronze" id="monthly-yield-badge">Syncing live yield...</span>
+          <div class="dash-metric-card">
+            <span class="metric-label">Calls Answered</span>
+            <span class="metric-value" id="metric-leads-recovered">--</span>
           </div>
-
-          <div class="metric-card luxury-card">
-            <span class="m-label">Inquiries Intercepted</span>
-            <span class="m-value text-espresso" id="metric-inquiries-intercepted">--</span>
-            <span class="m-sub text-espresso" id="response-rate-badge">100% Sub-Second Response</span>
+          <div class="dash-metric-card">
+            <span class="metric-label">Appointments Booked</span>
+            <span class="metric-value" id="metric-inquiries-intercepted">--</span>
           </div>
-
-          <div class="metric-card luxury-card">
-            <span class="m-label">WhatsApp Dispatched</span>
-            <span class="m-value text-espresso" id="metric-whatsapp-dispatched">--</span>
-            <span class="m-sub text-bronze" id="engagement-rate-badge">Syncing engagement...</span>
+          <div class="dash-metric-card">
+            <span class="metric-label">Messages Sent</span>
+            <span class="metric-value" id="metric-whatsapp-dispatched">--</span>
           </div>
-
-          <div class="metric-card luxury-card">
-            <span class="m-label">Pipeline Value Protected</span>
-            <span class="m-value text-espresso" id="metric-pipeline-value">--</span>
-            <span class="m-sub text-bronze">Estimated Portfolio Revenue</span>
+          <div class="dash-metric-card">
+            <span class="metric-label">Estimated Revenue Saved</span>
+            <span class="metric-value text-blue" id="metric-pipeline-value">--</span>
           </div>
         </div>
 
-        <div class="dash-main-split">
-          <div class="dash-panel luxury-panel">
-            <div class="panel-header-flex">
-              <h3 class="luxury-panel-title">Recent Intercept Stream</h3>
-              <span class="hud-code-luxury">CHANNEL: LIVE MULTI-ROUTE</span>
-            </div>
-            <div class="table-container">
-              <table class="dash-table luxury-table">
-                <thead>
-                  <tr>
-                    <th>Lead Contact ID</th>
-                    <th>Intercept Time</th>
-                    <th>Dispatched Channels</th>
-                    <th>Outcome</th>
-                  </tr>
-                </thead>
-                <tbody id="intercept-log-tbody">
-                  <tr>
-                    <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
-                      <em>Fetching live intercept stream...</em>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Recent Activity</h3>
           </div>
-
-          <div class="dash-panel luxury-panel">
-            <div class="panel-header-flex">
-              <h3 class="luxury-panel-title">Active Mesh Connections</h3>
-              <span class="hud-code-luxury">SECURITY: VERIFIED BRIDGE</span>
-            </div>
-            <div class="integration-list">
-              <div class="integ-item luxury-integ">
-                <div class="integ-info">
-                  <strong class="text-espresso">Live Voice Listener Gateway</strong>
-                  <span>Sub-Second Response Pipeline</span>
-                </div>
-                <span class="status-pill state-secured-luxury">ACTIVE</span>
-              </div>
-              <div class="integ-item luxury-integ">
-                <div class="integ-info">
-                  <strong class="text-espresso">WhatsApp Business API</strong>
-                  <span>Direct Interactive Message Bridge</span>
-                </div>
-                <span class="status-pill state-secured-luxury">ACTIVE</span>
-              </div>
-              <div class="integ-item luxury-integ">
-                <div class="integ-info">
-                  <strong class="text-espresso">Salesforce / HubSpot CRM</strong>
-                  <span>Real-Time Webhook Pipeline</span>
-                </div>
-                <span class="status-pill state-secured-luxury">SYNC ON</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: INTERCEPTED LEADS (CALLS) -->
-      <div id="view-logs" class="tab-view">
-        <div class="dash-panel luxury-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Voice AI Call Intercept Logs</h3>
-              <p class="sub-card-desc">Detailed breakdown of inbound calls intercepted and converted by Voice AI.</p>
-            </div>
-            <span class="hud-code-luxury">CHANNEL: VOICE_CALL_STREAM</span>
-          </div>
-          <div class="table-container" style="margin-top: 20px;">
-            <table class="dash-table luxury-table">
+          <div class="table-wrap">
+            <table class="dash-table-clean">
               <thead>
                 <tr>
-                  <th>Caller ID / Number</th>
-                  <th>Call Duration</th>
-                  <th>Call Summary / Intake</th>
-                  <th>Time Intercepted</th>
-                  <th>Call Status</th>
+                  <th>Caller</th>
+                  <th>Time</th>
+                  <th>What Happened</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="intercept-log-tbody">
+                <tr><td colspan="4" class="empty-state">Loading recent activity...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-logs" class="dash-tab-view">
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Call Logs</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="dash-table-clean">
+              <thead>
+                <tr>
+                  <th>Caller</th>
+                  <th>Duration</th>
+                  <th>Call Summary</th>
+                  <th>Time</th>
                 </tr>
               </thead>
               <tbody id="voice-logs-tbody">
-                <tr>
-                  <td colspan="5" style="text-align: center; color: #7a5c43; padding: 20px;">
-                    <em>Fetching live call logs...</em>
-                  </td>
-                </tr>
+                <tr><td colspan="4" class="empty-state">Loading call logs...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: WHATSAPP LOGS -->
-      <div id="view-whatsapp" class="tab-view">
-        <div class="dash-panel luxury-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">WhatsApp Interactive Dispatch Logs</h3>
-              <p class="sub-card-desc">Real-time confirmation dispatches &amp; automated interactive messages sent to callers.</p>
-            </div>
-            <span class="hud-code-luxury">GATEWAY: WA_BUSINESS_DIRECT</span>
+      <div id="view-whatsapp" class="dash-tab-view">
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Text Messages Sent</h3>
           </div>
-          <div class="table-container" style="margin-top: 20px;">
-            <table class="dash-table luxury-table">
+          <div class="table-wrap">
+            <table class="dash-table-clean">
               <thead>
                 <tr>
                   <th>Recipient Phone</th>
-                  <th>Message Template Dispatched</th>
-                  <th>Initial Dispatch Time</th>
-                  <th>Last Message Time</th>
+                  <th>Message Sent</th>
+                  <th>Time</th>
                 </tr>
               </thead>
               <tbody id="whatsapp-logs-tbody">
-                <tr>
-                  <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
-                    <em>Fetching live WhatsApp logs...</em>
-                  </td>
-                </tr>
+                <tr><td colspan="3" class="empty-state">Loading messages...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 4: EMAIL SEQUENCES -->
-      <div id="view-email" class="tab-view">
-        <div class="dash-panel luxury-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Automated Email Sequence Logs</h3>
-              <p class="sub-card-desc">Follow-up confirmations, PDF estimates, and intake summary reports sent to leads.</p>
-            </div>
-            <span class="hud-code-luxury">SERVER: EMAIL_AUTOMATION_RELAY</span>
+      <div id="view-email" class="dash-tab-view">
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Emails Sent</h3>
           </div>
-          <div class="table-container" style="margin-top: 20px;">
-            <table class="dash-table luxury-table">
+          <div class="table-wrap">
+            <table class="dash-table-clean">
               <thead>
                 <tr>
                   <th>Recipient Email</th>
-                  <th>Sequence Subject</th>
-                  <th>Sequence Type</th>
-                  <th>Time Dispatched</th>
+                  <th>Subject</th>
+                  <th>Time</th>
                 </tr>
               </thead>
               <tbody id="email-logs-tbody">
-                <tr>
-                  <td colspan="4" style="text-align: center; color: #7a5c43; padding: 20px;">
-                    <em>Fetching live email logs...</em>
-                  </td>
-                </tr>
+                <tr><td colspan="3" class="empty-state">Loading emails...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 5: MANAGE SUBSCRIPTION -->
-      <div id="view-subscription" class="tab-view">
-        <div class="dash-panel luxury-panel subscription-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Subscription &amp; Tier Oversight</h3>
-              <p class="sub-card-desc">Active Allocation: <strong class="text-espresso" id="sub-plan">Loading...</strong></p>
-            </div>
-            <button class="btn btn-luxury-outline btn-sm" onclick="alert('Redirecting to secure billing portal...');">Manage Plan &amp; Invoices</button>
+      <div id="view-subscription" class="dash-tab-view">
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Current Plan</h3>
           </div>
-          <div class="sub-details-grid" style="margin-top:20px;">
-            <div class="sub-stat">
-              <span class="sub-label">Billing Cycle</span>
-              <strong class="sub-val" id="sub-cycle">--</strong>
+          <div class="plan-details-grid">
+            <div class="plan-stat">
+              <span>Active Plan</span>
+              <strong id="sub-plan">--</strong>
             </div>
-            <div class="sub-stat">
-              <span class="sub-label">Time Remaining</span>
-              <strong class="sub-val text-bronze" id="sub-days">--</strong>
+            <div class="plan-stat">
+              <span>Next Renewal</span>
+              <strong id="sub-renewal">--</strong>
             </div>
-            <div class="sub-stat">
-              <span class="sub-label">Next Renewal Date</span>
-              <strong class="sub-val" id="sub-renewal">--</strong>
-            </div>
-            <div class="sub-stat">
-              <span class="sub-label">Active Capacity</span>
-              <strong class="sub-val" id="sub-capacity">--</strong>
+            <div class="plan-stat">
+              <span>Time Remaining</span>
+              <strong id="sub-days">--</strong>
             </div>
           </div>
         </div>
 
-        <div class="dash-panel luxury-panel dash-topup-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Refill Credit Reserve</h3>
-              <p class="sub-card-desc">Inject instant credits directly to keep your account safely above the 20-credit lockout threshold.</p>
-            </div>
-            <span class="hud-code-luxury">WALLET: ATOMIC_TOPUP</span>
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Add Credits</h3>
           </div>
-
-          <div class="dash-topup-grid">
-            <div class="dash-topup-card">
-              <div class="dash-topup-card-body">
-                <span class="dash-topup-badge">MICRO BUFFER</span>
-                <div class="dash-topup-price">₹1,000</div>
-                <div class="dash-topup-credits">+1,000 Credits</div>
-                <p class="dash-topup-desc">~40 Voice Mins or 100 WhatsApp Flows</p>
-              </div>
-              <button class="btn btn-luxury-outline btn-sm dash-topup-btn" data-sku="topup_1k" data-base="1000">
-                Top Up ₹1,000
-              </button>
+          <div class="topup-options-grid">
+            <div class="topup-card-clean">
+              <span class="topup-price">₹1,000</span>
+              <span class="topup-amount">+1,000 Credits</span>
+              <button class="dash-btn-primary topup-btn" data-sku="topup_1k">Add ₹1,000</button>
             </div>
-
-            <div class="dash-topup-card featured">
-              <div class="dash-topup-card-body">
-                <span class="dash-topup-badge gold">SURGE BOOSTER ★</span>
-                <div class="dash-topup-price gold">₹2,500</div>
-                <div class="dash-topup-credits gold">+2,500 Credits</div>
-                <p class="dash-topup-desc">~100 Voice Mins or 250 WhatsApp Flows</p>
-              </div>
-              <button class="btn btn-luxury-outline btn-sm dash-topup-btn featured-btn" data-sku="topup_2k5" data-base="2500">
-                Top Up ₹2,500
-              </button>
+            <div class="topup-card-clean highlighted">
+              <span class="topup-price">₹2,500</span>
+              <span class="topup-amount">+2,500 Credits</span>
+              <button class="dash-btn-primary topup-btn" data-sku="topup_2k5">Add ₹2,500</button>
             </div>
-
-            <div class="dash-topup-card">
-              <div class="dash-topup-card-body">
-                <span class="dash-topup-badge">HIGH SURGE • +10% BONUS</span>
-                <div class="dash-topup-price">₹5,000</div>
-                <div class="dash-topup-credits">+5,500 Credits</div>
-                <p class="dash-topup-desc">~220 Voice Mins or 550 WhatsApp Flows</p>
-              </div>
-              <button class="btn btn-luxury-outline btn-sm dash-topup-btn" data-sku="topup_5k" data-base="5000">
-                Top Up ₹5,000
-              </button>
+            <div class="topup-card-clean">
+              <span class="topup-price">₹5,000</span>
+              <span class="topup-amount">+5,500 Credits</span>
+              <button class="dash-btn-primary topup-btn" data-sku="topup_5k">Add ₹5,000</button>
             </div>
           </div>
         </div>
 
-        <div class="dash-panel luxury-panel" style="margin-top: 24px;">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Credit Deduction Passbook</h3>
-              <p class="sub-card-desc">Real-time ledger of Voice AI and WhatsApp credits consumed.</p>
-            </div>
-            <span class="hud-code-luxury">PASSBOOK: ATOMIC_LEDGER</span>
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Credit History</h3>
           </div>
-          <div class="table-container" style="margin-top: 16px;">
-            <table class="dash-table luxury-table">
+          <div class="table-wrap">
+            <table class="dash-table-clean">
               <thead>
                 <tr>
-                  <th>Timestamp</th>
-                  <th>Activity Type</th>
-                  <th>Description</th>
-                  <th>Credits Deducted</th>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Credits Used</th>
                 </tr>
               </thead>
               <tbody id="credits-ledger-tbody">
-                <tr>
-                  <td colspan="4" style="text-align: center; color: #8c5319; padding: 18px;">
-                    <em>Loading credit history...</em>
-                  </td>
-                </tr>
+                <tr><td colspan="3" class="empty-state">Loading history...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- TAB 6: MESH CONNECTORS -->
-      <div id="view-integrations" class="tab-view">
-        <div class="dash-panel luxury-panel">
-          <div class="panel-header-flex">
-            <div>
-              <h3 class="luxury-panel-title-large">Integration Mesh Connectors</h3>
-              <p class="sub-card-desc">Live pipeline links connecting Voice AI to your CRM, Webhooks, and Spreadsheets.</p>
-            </div>
-            <span class="hud-code-luxury">SECURITY: ENCRYPTED TRANSIT</span>
+      <div id="view-integrations" class="dash-tab-view">
+        <div class="dash-panel-clean">
+          <div class="panel-header">
+            <h3>Connected Apps</h3>
           </div>
-          <div class="integration-list" style="margin-top: 20px;">
-            <div class="integ-item luxury-integ">
-              <div class="integ-info">
-                <strong class="text-espresso">Live Voice Listener Gateway</strong>
-                <span>Sub-Second Response Pipeline</span>
-              </div>
-              <span class="status-pill state-secured-luxury">ACTIVE</span>
+          <div class="apps-grid">
+            <div class="app-card">
+              <strong>Phone System</strong>
+              <span class="app-status active">Active</span>
             </div>
-            <div class="integ-item luxury-integ">
-              <div class="integ-info">
-                <strong class="text-espresso">WhatsApp Business API</strong>
-                <span>Direct Interactive Message Bridge</span>
-              </div>
-              <span class="status-pill state-secured-luxury">ACTIVE</span>
+            <div class="app-card">
+              <strong>WhatsApp & SMS</strong>
+              <span class="app-status active">Active</span>
             </div>
-            <div class="integ-item luxury-integ">
-              <div class="integ-info">
-                <strong class="text-espresso">Salesforce / HubSpot CRM</strong>
-                <span>Real-Time Webhook Pipeline</span>
-              </div>
-              <span class="status-pill state-secured-luxury">SYNC ON</span>
-            </div>
-            <div class="integ-item luxury-integ">
-              <div class="integ-info">
-                <strong class="text-espresso">Google Sheets Automation Bridge</strong>
-                <span>Live Row Ingestion Connector</span>
-              </div>
-              <span class="status-pill state-secured-luxury">CONNECTED</span>
+            <div class="app-card">
+              <strong>Database & Calendar</strong>
+              <span class="app-status active">Active</span>
             </div>
           </div>
         </div>
@@ -455,7 +259,6 @@
     const emailDisplay = document.getElementById('user-display-email');
 
     if (!sessionData || !sessionData.authenticated) {
-      alert("Access Denied. Please log in.");
       window.location.href = 'index.html';
     }
 
@@ -466,28 +269,24 @@
 
     document.getElementById('btn-logout').addEventListener('click', async () => {
       try {
-        const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-          ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
+        const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
         await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
-      } catch (e) { console.error('Logout error', e); }
-      
-      localStorage.removeItem('afterhours_session');
-      localStorage.removeItem('userEmail');
-      localStorage.removeItem('token');
+      } catch (e) {}
+      localStorage.clear();
       window.location.href = 'index.html';
     });
 
-    const sidebarLinks = document.querySelectorAll('.sidebar-menu .sidebar-item');
-    const tabViews = document.querySelectorAll('.tab-view');
+    const sidebarLinks = document.querySelectorAll('.dash-nav-item');
+    const tabViews = document.querySelectorAll('.dash-tab-view');
     const viewTitle = document.getElementById('view-title');
 
     const titleMap = {
-      'view-overview': 'Autonomous Lead Portfolio',
-      'view-logs': 'Voice AI Intercepted Leads',
-      'view-whatsapp': 'WhatsApp Dispatch Logs',
-      'view-email': 'Automated Email Sequences',
-      'view-subscription': 'Subscription & Tier Oversight',
-      'view-integrations': 'Mesh Connector Integrations'
+      'view-overview': 'Overview',
+      'view-logs': 'Call Logs',
+      'view-whatsapp': 'Text Messages',
+      'view-email': 'Emails Sent',
+      'view-subscription': 'Billing & Plan',
+      'view-integrations': 'Connected Apps'
     };
 
     sidebarLinks.forEach(link => {
@@ -513,24 +312,21 @@
       });
     });
 
-    document.querySelectorAll('.dash-topup-btn').forEach(btn => {
+    document.querySelectorAll('.topup-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.preventDefault();
         const sku = btn.dataset.sku;
         const currentEmail = sessionData?.email || userEmail || '';
 
         try {
-          const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-            ? API_CONFIG.BASE_URL 
-            : 'https://afterhours-backend-i9nc.onrender.com/api';
-
+          const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
           const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ sku: sku })
           });
 
-          if (!orderRes.ok) throw new Error("Failed to generate secure order");
+          if (!orderRes.ok) return;
           const orderData = await orderRes.json();
 
           if (typeof window.Razorpay !== 'undefined' && window.RAZORPAY_KEY_ID) {
@@ -539,7 +335,7 @@
               amount: orderData.amount,
               currency: orderData.currency,
               name: "AfterHours AI",
-              description: `Credit Wallet Recharge - ${sku}`,
+              description: "Add Credits",
               order_id: orderData.id,
               handler: async function (response) {
                 const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
@@ -554,28 +350,16 @@
                 
                 const verifyData = await verifyRes.json();
                 if (verifyData.success) {
-                  alert(`Top-Up Successful & Verified! Payment ID: ${response.razorpay_payment_id}`);
                   window.location.reload();
-                } else {
-                  alert("Payment verification failed! Potential tampering detected.");
                 }
               },
-              prefill: {
-                email: currentEmail
-              },
-              theme: {
-                color: "#c59b27"
-              }
+              prefill: { email: currentEmail },
+              theme: { color: "#0ea5e9" }
             };
             const rzp = new Razorpay(options);
             rzp.open();
-          } else {
-            alert("Razorpay SDK not loaded. Please check your internet connection.");
           }
-        } catch (error) {
-          console.error("[CHECKOUT ERROR]", error);
-          alert("Error initiating secure checkout. Please try again.");
-        }
+        } catch (error) {}
       });
     });
   </script>
