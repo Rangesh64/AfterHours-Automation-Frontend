@@ -4,16 +4,14 @@ let workflowInterval = null;
 let workflowStarted = false;
 let userInterrupted = false;
 
-// Currency Rates & Symbols relative to USD
 let activeCurrency = 'USD';
 let activeSymbol = '$';
 const currencyRates = { USD: 1, EUR: 0.92, INR: 83.5 };
 
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768;
 
-// Universal Scheduling Handler (Replaces ONLY Demo links per Audit AH-FUNC-03)
 function initMailtoFallback() {
-  // Only target mailto links that explicitly include "Demo" in the subject line
+
   const demoLinks = document.querySelectorAll('a[href*="Demo%20Request"]');
   if (!demoLinks.length) return;
 
@@ -21,13 +19,12 @@ function initMailtoFallback() {
     link.setAttribute('href', 'https://cal.com/afterhoursautomation-6ssdyl/demo');
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener noreferrer');
-    
+
     const newLink = link.cloneNode(true);
     link.parentNode.replaceChild(newLink, link);
   });
 }
 
-// Mobile Navigation Toggle
 function initMobileNav() {
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const navMenu = document.getElementById('nav-links-menu');
@@ -44,7 +41,6 @@ function initMobileNav() {
   });
 }
 
-// Time-of-Day Contextual Banner Logic
 function initTimeBanner() {
   const banner = document.getElementById('time-banner');
   const icon = document.getElementById('time-icon');
@@ -73,7 +69,6 @@ function formatAMPM(date) {
   return hours + ':' + minutes + ' ' + ampm;
 }
 
-// Glassmorphic Activity Ribbon Manager (Desktop Only)
 function initActivityRibbon() {
   const ribbonText = document.getElementById('ribbon-text');
   if (!ribbonText) return;
@@ -97,7 +92,6 @@ function initActivityRibbon() {
   }, 6000);
 }
 
-// Speech-to-CRM Live Parsing Simulator
 function initSpeechToCRMSimulator() {
   const pills = document.querySelectorAll('.parser-pill');
   const typingEl = document.getElementById('parser-typing-text');
@@ -145,8 +139,7 @@ function initSpeechToCRMSimulator() {
     if (typingTimeout) clearTimeout(typingTimeout);
 
     typingEl.textContent = "";
-    
-    // Reset CRM fields to empty while typing
+
     fieldsGrid.innerHTML = data.crm.map(f => `
       <div class="crm-field-row">
         <span class="f-label">${f.label}</span>
@@ -162,7 +155,7 @@ function initSpeechToCRMSimulator() {
         idx++;
         typingTimeout = setTimeout(typeChar, 18);
       } else {
-        // Populate CRM fields when typing finishes
+
         fieldsGrid.innerHTML = data.crm.map(f => `
           <div class="crm-field-row">
             <span class="f-label">${f.label}</span>
@@ -184,7 +177,6 @@ function initSpeechToCRMSimulator() {
   });
 }
 
-// Exit-Intent Demo Modal Manager
 function initExitIntentModal() {
   const exitModal = document.getElementById('exit-modal');
   const closeBtn = document.getElementById('btn-close-exit-modal');
@@ -208,13 +200,12 @@ function initExitIntentModal() {
 
   if (closeBtn) closeBtn.addEventListener('click', dismissModal);
   if (dismissBtn) dismissBtn.addEventListener('click', dismissModal);
-  
+
   exitModal.addEventListener('click', (e) => {
     if (e.target === exitModal) dismissModal();
   });
 }
 
-// Interactive FAQs Accordion Manager
 function initFAQAccordion() {
   const faqCards = document.querySelectorAll('.faq-card');
   if (!faqCards.length) return;
@@ -233,7 +224,6 @@ function initFAQAccordion() {
   });
 }
 
-// Currency Selector Logic ($ / € / ₹)
 function initCurrencySelector() {
   const currBtns = document.querySelectorAll('.curr-btn');
   const valueRange = document.getElementById('range-value');
@@ -258,7 +248,6 @@ function initCurrencySelector() {
   });
 }
 
-// Interactive Lost Revenue Calculator Logic
 function recalculateRevenue() {
   const callsRange = document.getElementById('range-calls');
   const valueRange = document.getElementById('range-value');
@@ -335,7 +324,6 @@ function initCalculator() {
   }
 }
 
-// Revenue Loss Audit Modal Exporter
 function initRevenueAuditExporter() {
   const openBtn = document.getElementById('btn-open-loss-audit');
   const closeBtn = document.getElementById('btn-close-audit-modal');
@@ -379,7 +367,6 @@ function initRevenueAuditExporter() {
   }
 }
 
-// Speech Synthesis Helper
 let availableVoices = [];
 function populateVoices() {
   if ('speechSynthesis' in window) {
@@ -675,9 +662,7 @@ function initSpeedGame() {
     }
   });
 }
-// ============================================================================
-// MAX-INTELLIGENCE UPGRADED RaSH ASSISTANT ENGINE
-// ============================================================================
+
 function initRaSHChatbot() {
   const toggleBtn = document.getElementById('ai-chat-toggle');
   const closeBtn = document.getElementById('ai-chat-close');
@@ -730,19 +715,16 @@ function initRaSHChatbot() {
     memory.interactions++;
     const q = rawText.toLowerCase().trim();
 
-    // 1. Name Extraction
     const nameMatch = rawText.match(/(?:my name is|i'm|i am|call me)\s+([a-zA-Z]+)/i);
     if (nameMatch && nameMatch[1]) {
       memory.userName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
     }
 
-    // 2. Business Vertical Extraction
     if (q.includes('dentist') || q.includes('dental') || q.includes('clinic') || q.includes('hospital')) memory.businessType = 'Dental & Healthcare';
     if (q.includes('hvac') || q.includes('plumbing') || q.includes('ac repair') || q.includes('trade')) memory.businessType = 'Trade & Home Services';
     if (q.includes('real estate') || q.includes('property') || q.includes('realtor')) memory.businessType = 'Real Estate';
     if (q.includes('insurance') || q.includes('finance') || q.includes('policy')) memory.businessType = 'Insurance & Finance';
 
-    // 3. Founders Lore
     if (q.includes('founder') || q.includes('who made') || q.includes('who built') || q.includes('rangesh') || q.includes('shubham') || q.includes('creator') || q.includes('owner')) {
       return {
         tag: "RaSH",
@@ -750,7 +732,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 4. Humor & Joke Engine
     if (q.includes('joke') || q.includes('funny') || q.includes('make me laugh')) {
       const joke = dynamicJokes[memory.jokeIndex % dynamicJokes.length];
       memory.jokeIndex++;
@@ -767,7 +748,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 5. WhatsApp Automation Query
     if (q.includes('whatsapp')) {
       return {
         tag: "RaSH",
@@ -775,7 +755,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 6. Email Automation Query
     if (q.includes('email') || q.includes('sequence')) {
       return {
         tag: "RaSH",
@@ -783,7 +762,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 7. CRM Sync Query
     if (q.includes('crm') || q.includes('sync') || q.includes('salesforce') || q.includes('hubspot') || q.includes('gohighlevel')) {
       return {
         tag: "RaSH",
@@ -791,7 +769,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 8. Custom Pricing Query
     if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('plan') || q.includes('subscription') || q.includes('starter') || q.includes('growth') || q.includes('enterprise') || q.includes('credit') || q.includes('top up')) {
       return {
         tag: "RaSH",
@@ -799,7 +776,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 9. AfterHours AI Speed & Capabilities
     if (q.includes('how it works') || q.includes('how does') || q.includes('pickup') || q.includes('voice') || q.includes('latency') || q.includes('call') || q.includes('agent') || q.includes('afterhours')) {
       const nicheMention = memory.businessType ? `tailored specifically for **${memory.businessType}**` : "for your business";
       return {
@@ -808,11 +784,10 @@ function initRaSHChatbot() {
       };
     }
 
-    // 10. Emotional Roasts & Banter
     if (q.includes('dumb') || q.includes('stupid') || q.includes('idiot') || q.includes('useless') || q.includes('hate you')) {
       return {
         tag: "RaSH",
-        text: memory.userName 
+        text: memory.userName
           ? `Ouch, ${memory.userName}! My circuits have feelings! But while you're roasting me, AfterHours AI is answering calls, qualifying leads, and running operations in under 1 ring.`
           : "Calling an autonomous AI stupid? Bold strategy! While you test my emotional resilience, AfterHours AI is busy running operations for real businesses."
       };
@@ -825,7 +800,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 11. Name Greeting Response
     if (nameMatch && nameMatch[1]) {
       return {
         tag: "RaSH",
@@ -833,7 +807,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 12. Standard Casual Greetings
     if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('good morning') || q.includes('good evening')) {
       const greetingName = memory.userName ? ` ${memory.userName}` : "";
       return {
@@ -842,7 +815,6 @@ function initRaSHChatbot() {
       };
     }
 
-    // 13. Intelligent General Fallback
     const fallbackList = [
       `"${rawText}" is a great point! While my neural engine analyzes that, what part of your daily operations takes up the most manual time?`,
       `I hear you! From answering the first call to locking in the final follow-up, AfterHours AI handles it 24/7. Want to test a simulated call above?`,
@@ -888,7 +860,7 @@ function initRaSHChatbot() {
     chip.addEventListener('click', () => {
       const query = chip.dataset.query;
       appendUserMsg(query);
-      
+
       const typingIndicator = document.createElement('div');
       typingIndicator.className = 'bot-chat-msg';
       typingIndicator.innerHTML = `<span class="bot-tag">RaSH</span><p><em>Thinking...</em></p>`;
@@ -906,7 +878,6 @@ function initRaSHChatbot() {
   });
 }
 
-// Industry Selector Logic
 function initIndustrySelector() {
   const tabs = document.querySelectorAll('.ind-tab');
   const badge = document.getElementById('ind-badge');
@@ -973,7 +944,6 @@ function initIndustrySelector() {
   });
 }
 
-// Custom Inertia Cursor
 function initCursor() {
   if (isMobile) return;
   const dot = document.getElementById('cursor-dot');
@@ -992,11 +962,10 @@ function initCursor() {
   });
 }
 
-// Back-To-Top Button
 function initBackToTop() {
   const btn = document.getElementById('btn-back-to-top');
   if (!btn) return;
-  
+
   window.addEventListener('scroll', () => {
     if (window.scrollY > 400) {
       btn.classList.add('visible');
@@ -1014,7 +983,6 @@ function initBackToTop() {
   });
 }
 
-// Scroll Reveals Observer
 function initScrollReveals() {
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
 
@@ -1029,10 +997,10 @@ function initScrollReveals() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
-        
+
         const counters = entry.target.querySelectorAll('.count-up');
         counters.forEach(counter => animateCounter(counter));
-        
+
         observer.unobserve(entry.target);
       }
     });
@@ -1044,13 +1012,12 @@ function initScrollReveals() {
   revealElements.forEach(el => observer.observe(el));
 }
 
-// Dynamic Counter Animation
 function animateCounter(element) {
-  // Cancel any existing animation frame running on this element to fix UI hang
+
   if (element.dataset.rafId) {
     cancelAnimationFrame(parseInt(element.dataset.rafId, 10));
   }
-  
+
   element.dataset.started = "true";
 
   const target = parseFloat(element.dataset.value);
@@ -1059,13 +1026,13 @@ function animateCounter(element) {
   const prefix = element.dataset.prefix || '';
   const suffix = element.dataset.suffix || '';
   const decimals = parseInt(element.dataset.decimals || '0', 10);
-  const duration = 800; // Sped up from 1800 to feel much snappier when clicking steppers
+  const duration = 800;
   const startTime = performance.now();
 
   function updateCount(currentTime) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    
+
     const easeProgress = 1 - Math.pow(1 - progress, 4);
     const currentValue = (easeProgress * target).toFixed(decimals);
 
@@ -1141,20 +1108,20 @@ function initProcessSwitcher() {
     }
   });
 }
-// 3D Tilt Physics
+
 function init3DTilt() {
   if (isMobile) return;
   const cards = document.querySelectorAll('.tilt-card');
-  
+
   cards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
-      
+
       const tiltX = (y / (rect.height / 2)) * -8;
       const tiltY = (x / (rect.width / 2)) * 8;
-      
+
       card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(8px)`;
     });
 
@@ -1164,7 +1131,6 @@ function init3DTilt() {
   });
 }
 
-// Stage Switcher
 function setWorkflowStage(stageNum, autoScroll = false) {
   targetStage = stageNum;
 
@@ -1187,7 +1153,6 @@ function setWorkflowStage(stageNum, autoScroll = false) {
   }
 }
 
-// Workflow Sequence Trigger
 function initWorkflowAutoplay() {
   const workflowSection = document.getElementById('workflow');
   if (!workflowSection) return;
@@ -1512,8 +1477,8 @@ async function initLiveDashboard() {
   const userEmail = localStorage.getItem('userEmail') || session.email || '';
 
   try {
-    const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
-      ? API_CONFIG.BASE_URL 
+    const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL)
+      ? API_CONFIG.BASE_URL
       : 'https://afterhours-backend-i9nc.onrender.com/api';
 
     const token = localStorage.getItem('token') || session.token;
@@ -1683,17 +1648,14 @@ async function initLiveDashboard() {
       const totalLeadsCount = data.totalLeads ?? (Array.isArray(data.leads) ? data.leads.length : (interceptsList.length || (voiceRows + whatsappRows) || 0));
       const activeCallsCount = data.inquiriesIntercepted ?? (interceptsList.length || voiceRows || data.activeIntercepts || 0);
       const whatsappCount = data.whatsappDispatched ?? whatsappRows;
-      const livePipelineValue = data.pipelineValue ?? (totalLeadsCount * 250);
 
       const leadsEl = document.getElementById('metric-leads-recovered');
       const inquiriesEl = document.getElementById('metric-inquiries-intercepted');
       const whatsappEl = document.getElementById('metric-whatsapp-dispatched');
-      const pipelineEl = document.getElementById('metric-pipeline-value');
 
       if (leadsEl) leadsEl.textContent = Number(totalLeadsCount).toLocaleString();
       if (inquiriesEl) inquiriesEl.textContent = Number(activeCallsCount).toLocaleString();
       if (whatsappEl) whatsappEl.textContent = Number(whatsappCount).toLocaleString();
-      if (pipelineEl) pipelineEl.textContent = `$${Number(livePipelineValue).toLocaleString()}`;
 
       const dispatchRate = activeCallsCount > 0 ? Math.min(100, Math.round((whatsappCount / activeCallsCount) * 100)) : (whatsappCount > 0 ? 100 : 0);
 
@@ -1721,8 +1683,8 @@ async function initLiveDashboard() {
             if (outcome.includes('BOOKING') || outcome.includes('SENT')) pillClass = 'state-sent-luxury';
             if (outcome.includes('PROCESS') || outcome.includes('ACTIVE')) pillClass = 'state-active-luxury';
 
-            const timeDisplay = log.created_at 
-              ? new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) 
+            const timeDisplay = log.created_at
+              ? new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
               : (log.intercept_time || 'Just now');
 
             return `
@@ -1750,8 +1712,8 @@ async function initLiveDashboard() {
         const transList = Array.isArray(data.creditTransactions) ? data.creditTransactions : [];
         if (transList.length > 0) {
           ledgerTbody.innerHTML = transList.map(tx => {
-            const timeStr = tx.created_at 
-              ? new Date(tx.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) 
+            const timeStr = tx.created_at
+              ? new Date(tx.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })
               : 'Recent';
 
             return `
@@ -2027,16 +1989,7 @@ function initShaderBackground() {
     console.warn('[shader-background] setup failed:', err);
   }
 }
-// Hero headline word-reveal — a calm, staggered per-word entrance rather
-// than the whole line just fading in as one block. Pure CSS animation
-// driven by a --word-index custom property per word; deliberately NOT
-// GSAP, and deliberately NOT touching .hero-content's own opacity/
-// transform — the existing IntersectionObserver reveal system already
-// owns that element, and a JS animation library writing inline styles
-// onto it is exactly what made the whole hero vanish on load earlier
-// this project. This only wraps text into <span class="word-reveal">
-// units; the CSS rule that actually animates them is gated on
-// .hero-content.is-visible, which the existing system already sets.
+
 function initHeroWordReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const h1 = document.querySelector('.hero h1');
@@ -2061,22 +2014,13 @@ function initHeroWordReveal() {
       });
       h1.replaceChild(frag, node);
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      // Treat an existing inline element (e.g. the gradient-text CTA
-      // phrase) as one reveal unit rather than recursing into it — that
-      // span relies on background-clip: text for its own gradient, and
-      // wrapping its words in further child spans would break the clip.
+
       node.classList.add('word-reveal');
       node.style.setProperty('--word-index', wordIndex++);
     }
   });
 }
 
-// Text-decode reveal for section headings — a quick, purposeful "high-tech"
-// touch (character scramble resolving left-to-right) rather than a plain
-// fade. Deliberately scoped to just the section-title headings (the
-// pre-existing .shimmer-text class already marks exactly those, and never
-// the hero h1, which has its own word-reveal above) so it reads as one
-// considered signature rather than noise repeated on every element.
 function initTextScramble() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -2121,12 +2065,6 @@ function initTextScramble() {
   targets.forEach((el) => observer.observe(el));
 }
 
-// Application Initializer
-// Buttery-smooth inertial scrolling — desktop only. Skipped under
-// reduced-motion, on touch devices (inertial JS scroll fights native
-// momentum scroll on phones and was a real source of the "slow/hectic"
-// feel reported after the first pass), or if Lenis failed to load, so
-// plain native scroll always remains the safe fallback.
 let lenisInstance = null;
 
 function initSmoothScroll() {
@@ -2148,9 +2086,6 @@ function initSmoothScroll() {
   };
   requestAnimationFrame(raf);
 
-  // Lenis doesn't own anchor links, so give #hash nav links (and the
-  // back-to-top button) a smooth scroll of their own instead of an
-  // instant native jump.
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const id = link.getAttribute('href');
@@ -2206,17 +2141,9 @@ document.addEventListener('DOMContentLoaded', () => {
     userInterrupted = true;
   }, { passive: true });
 
-  
   initLiveDashboard();
 });
-/* ==========================================================================
-   INTERACTIVE PRICING, MAGNETIC BUTTONS & RASH AI KNOWLEDGE ENGINE
-   ========================================================================== */
 
-/**
- * MAGNETIC MICRO-INTERACTION (DESKTOP ONLY)
- * Pulls buttons gently toward the cursor when nearby.
- */
 function initMagneticButtons() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2261,10 +2188,6 @@ function initMagneticButtons() {
   });
 }
 
-/**
- * CARD SPOTLIGHT MOUSE-FOLLOW (HARDWARE-ACCELERATED)
- * Dynamically tracks cursor coordinates across glass borders.
- */
 function initCardSpotlights() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
 
@@ -2282,8 +2205,8 @@ function initCardSpotlights() {
   });
 }
 
-// Hook into DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
   initMagneticButtons();
   initCardSpotlights();
 });
+
