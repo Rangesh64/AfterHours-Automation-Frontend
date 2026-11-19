@@ -14,7 +14,7 @@
     posthog.init('phc_opNuWNscafzdZ4DrfR74PThugEAdd3PKQwYrkc9vDWbx', {
         api_host: 'https://us.i.posthog.com',
         defaults: '2026-05-30',
-        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+        person_profiles: 'identified_only',  
     })
 </script>
 </head>
@@ -119,12 +119,6 @@
             <span class="m-label">WhatsApp &amp; SMS Sent</span>
             <span class="m-value text-espresso" id="metric-whatsapp-dispatched">--</span>
             <span class="m-sub text-bronze" id="engagement-rate-badge">Instant Confirmations</span>
-          </div>
-
-          <div class="metric-card luxury-card">
-            <span class="m-label">Estimated Revenue Saved</span>
-            <span class="m-value text-espresso" id="metric-pipeline-value">--</span>
-            <span class="m-sub text-bronze">From Answered Calls</span>
           </div>
         </div>
 
@@ -646,3 +640,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
