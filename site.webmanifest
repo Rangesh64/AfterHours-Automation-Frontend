@@ -1,5 +1,5 @@
 {
-  "name": "AfterHours Automation",
+  "name": "AfterHours AI",
   "short_name": "AfterHours",
   "start_url": "/",
   "display": "standalone",
@@ -18,3 +18,4 @@
     }
   ]
 }
+

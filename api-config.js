@@ -1,4 +1,4 @@
-const isDashboardPage = window.location.pathname.includes('dashboard.html');
+const isDashboardPage = ['/dashboard', '/dashboard.html'].includes(window.location.pathname);
 
 const API_CONFIG = {
   BASE_URL: window.location.hostname === 'localhost'
@@ -37,3 +37,4 @@ const ApiService = {
     }
   }
 };
+

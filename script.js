@@ -728,7 +728,7 @@ function initRaSHChatbot() {
     if (q.includes('founder') || q.includes('who made') || q.includes('who built') || q.includes('rangesh') || q.includes('shubham') || q.includes('creator') || q.includes('owner')) {
       return {
         tag: "RaSH",
-        text: "AfterHours Automation was engineered by **Rangesh** and **Shubham**! They built this autonomous AI operations platform, WebGL architecture, and real-time CRM bridge from scratch so businesses can automate day-to-day operations end to end."
+        text: "AfterHours AI was engineered by **Rangesh** and **Shubham**! They built this autonomous AI operations platform, WebGL architecture, and real-time CRM bridge from scratch so businesses can automate day-to-day operations end to end."
       };
     }
 
@@ -811,7 +811,7 @@ function initRaSHChatbot() {
       const greetingName = memory.userName ? ` ${memory.userName}` : "";
       return {
         tag: "RaSH",
-        text: `Hey${greetingName}! Welcome to AfterHours Automation. Ready to let AI run the work while you run the business?`
+        text: `Hey${greetingName}! Welcome to AfterHours AI. Ready to let AI run the work while you run the business?`
       };
     }
 
@@ -1364,7 +1364,7 @@ function initLoginModal() {
           if (verifyBtn) verifyBtn.textContent = 'Launching Portal...';
 
           setTimeout(() => {
-            window.location.assign('dashboard.html');
+            window.location.assign('/dashboard');
           }, 300);
           return;
         } else if (resetStatusMsg) {
@@ -1429,7 +1429,7 @@ function initLoginModal() {
           submitBtn.textContent = 'Connecting Securely...';
 
           setTimeout(() => {
-            window.location.assign('dashboard.html');
+            window.location.assign('/dashboard');
           }, 300);
           return;
         } else if (errorMsg) {
@@ -1451,7 +1451,7 @@ function initLoginModal() {
   }
 }
 async function initLiveDashboard() {
-  const isDashboard = window.location.pathname.includes('dashboard.html');
+  const isDashboard = ['/dashboard', '/dashboard.html'].includes(window.location.pathname);
   if (!isDashboard) return;
 
   const sanitize = (str) => {
