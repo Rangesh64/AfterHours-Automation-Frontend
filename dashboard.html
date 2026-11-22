@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AfterHours AI | Client Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +22,7 @@
 <body class="dashboard-body luxury-marble-bg">
 
   <header class="navbar luxury-dash-nav">
-    <a href="index.html" class="logo" style="text-decoration: none;">
+    <a href="/" class="logo" style="text-decoration: none;">
       <svg class="logo-knot-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="luxury-knot-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -510,7 +511,7 @@
 
     if (!sessionData || !sessionData.authenticated) {
       alert("Access Denied. Please log in.");
-      window.location.href = 'index.html';
+      window.location.href = '/';
     }
 
     const userEmail = localStorage.getItem('userEmail') || sessionData.email;
@@ -528,7 +529,7 @@
       localStorage.removeItem('afterhours_session');
       localStorage.removeItem('userEmail');
       localStorage.removeItem('token');
-      window.location.href = 'index.html';
+      window.location.href = '/';
     });
 
     const sidebarLinks = document.querySelectorAll('.sidebar-menu .sidebar-item');

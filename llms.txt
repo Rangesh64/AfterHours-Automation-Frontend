@@ -1,0 +1,11 @@
+# AfterHours AI
+
+> AfterHours AI builds connected business workflows that can link voice intake, bookings, WhatsApp and email messaging, reminders, follow-ups, and CRM updates. Available actions depend on each client's connected tools and configuration.
+
+## Public pages
+
+- [Home](https://www.afterhoursautomation.in/): Product overview, workflows, industries, and demo booking.
+- [Blog](https://www.afterhoursautomation.in/blog): Guides about business automation.
+- [End-to-end business automation guide](https://www.afterhoursautomation.in/blog/voice-ai-receptionist): How voice AI can connect to bookings, messaging, follow-ups, and human handoffs.
+
+The client dashboard is private and is not a public information source.
