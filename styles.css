@@ -269,6 +269,17 @@ h1, h2, h3, h4, .shimmer-text, .logo-text {
   transition: all 0.4s ease;
 }
 
+.ribbon-sample-label {
+  flex-shrink: 0;
+  padding-right: 10px;
+  border-right: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .ribbon-dot {
   width: 8px;
   height: 8px;
@@ -4299,6 +4310,32 @@ footer {
   font-size: 0.9rem;
 }
 
+.guide-article {
+  padding: 48px;
+}
+
+.guide-article p,
+.guide-article li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.guide-article p { margin-bottom: 20px; }
+.guide-article ol { padding-left: 1.5rem; margin: 0 0 24px; }
+.guide-article li { margin-bottom: 10px; }
+.guide-article h2 { margin: 36px 0 14px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.25; }
+.guide-article h3 { margin: 24px 0 8px; font-size: 1.1rem; }
+.guide-article strong { color: var(--text-primary); }
+.guide-article a:not(.btn) { color: var(--cyan-accent); }
+
+@media (max-width: 600px) {
+  .glass-card.guide-article { padding: 24px 20px !important; }
+  .glass-card.guide-article p { font-size: 1rem !important; line-height: 1.7 !important; margin-bottom: 18px !important; }
+  .guide-article li { font-size: 1rem; line-height: 1.65; }
+  .glass-card.guide-article h3 { font-size: 1.1rem !important; margin-bottom: 8px !important; }
+}
+
 .footer-link-highlight { color: var(--cyan-accent); text-decoration: none; font-weight: 600; transition: color 0.3s; }
 .footer-link-highlight:hover { color: #ffffff; text-decoration: underline; }
 
@@ -5341,3 +5378,4 @@ footer {
     display: none !important;
   }
 }
+
