@@ -1487,8 +1487,7 @@ async function initLiveDashboard() {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token || ''}`,
-        'Content-Type': 'application/json',
-        'x-user-email': userEmail
+        'Content-Type': 'application/json'
       },
       credentials: 'include'
     });
@@ -1580,8 +1579,7 @@ async function initLiveDashboard() {
                 method: 'POST',
                 headers: {
                   'Authorization': `Bearer ${token || ''}`,
-                  'Content-Type': 'application/json',
-                  'x-user-email': userEmail
+                  'Content-Type': 'application/json'
                 },
                 credentials: 'include',
                 body: JSON.stringify(payload)
