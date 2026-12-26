@@ -30,4 +30,14 @@ jobs:
           code="$(fetch -H 'Origin: https://www.afterhoursautomation.in' "$API/dashboard/data")" || code=000
           printf 'Production dashboard unauthenticated status: %s\n' "$code"
           case "$code" in 401|403) echo 'PASS unauthenticated dashboard access denied';; *) echo 'REVIEW unauthenticated dashboard response before cutover'; exit 1;; esac
+          code="$(fetch -X POST -H 'Origin: https://www.afterhoursautomation.in' -H 'Content-Type: application/json' --data '{"sku":"invalid-security-check"}' "$API/payment/create-order")" || code=000
+          printf 'Payment create unauthenticated status (invalid SKU, no payment): %s\n' "$code"
+          test "$code" = 401
+          code="$(fetch -X POST -H 'Origin: https://www.afterhoursautomation.in' -H 'Content-Type: application/json' --data '{}' "$API/payment/verify")" || code=000
+          printf 'Payment verify unauthenticated status: %s\n' "$code"
+          test "$code" = 401
+          code="$(fetch -X POST -H 'Origin: https://untrusted.example.test' -H 'Content-Type: application/json' --data '{}' "$API/auth/login")" || code=000
+          printf 'Untrusted login origin status: %s\n' "$code"
+          test "$code" = 403
           test "$health" = 200
+          echo "PASS hardened API boundary checks; no real payments"
