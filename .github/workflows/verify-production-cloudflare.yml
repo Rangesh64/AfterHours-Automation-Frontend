@@ -1,0 +1,67 @@
+name: Verify production Cloudflare cutover
+on:
+  push:
+    branches: [cloudflare-production-candidate]
+    paths: ['.github/workflows/verify-production-cloudflare.yml']
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact frontend candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 39af3d1126eefcae799d3c4cc462876fecbf18d8
+          persist-credentials: false
+      - name: Verify hosted site and security responses
+        env:
+          BASE: https://www.afterhoursautomation.in
+        run: |
+          set -euo pipefail
+          fetch() {
+            curl --retry 2 --max-time 20 -sS -D "$RUNNER_TEMP/headers" -o "$RUNNER_TEMP/body" -w '%{http_code}' "$@"
+          }
+          header() { grep -Eiq "$1" "$RUNNER_TEMP/headers"; }
+          for pair in '/:index.html' '/dashboard:dashboard.html' '/blog:blog/index.html' '/blog/voice-ai-receptionist:blog/voice-ai-receptionist/index.html' '/styles.css:styles.css' '/script.js:script.js'; do
+            route="${pair%%:*}"; file="${pair#*:}"
+            test "$(fetch "$BASE$route")" = 200
+            cmp "$RUNNER_TEMP/body" "$file"
+            header '^x-content-type-options: nosniff'
+            header '^x-frame-options: DENY'
+            header '^referrer-policy: strict-origin-when-cross-origin'
+            header '^content-security-policy-report-only:'
+            if [ "$route" = /dashboard ]; then
+              header '^x-robots-tag: noindex, nofollow'
+              header '^cache-control: no-store'
+            else
+              ! header '^x-robots-tag: noindex'
+            fi
+            echo "PASS content and headers: $route"
+          done
+          test "$(fetch "$BASE/dashboard.html")" = 308
+          header '^location: /dashboard'
+          test "$(fetch "$BASE/index.html")" = 308
+          header '^location: /'
+          echo "PASS canonical redirects"
+          test "$(fetch "$BASE/robots.txt")" = 200
+          grep -Fq 'Allow: /' "$RUNNER_TEMP/body"
+          test "$(fetch "$BASE/this-route-does-not-exist-qa")" = 404
+          test "$(fetch -X POST "$BASE/")" = 405
+          header '^allow: GET, HEAD'
+          echo "PASS public indexing policy, missing routes and method restrictions"
+          for audio in hvac-male insurance-female dental-female; do
+            test "$(fetch -H 'Range: bytes=0-99' "$BASE/audio/$audio.mp3")" = 206
+            header '^content-range: bytes 0-99/'
+            test "$(wc -c < "$RUNNER_TEMP/body")" -eq 100
+            cmp "$RUNNER_TEMP/body" <(head -c 100 "audio/$audio.mp3")
+            echo "PASS range response: $audio"
+          done
+          test "$(fetch -H 'Range: bytes=99999999-' "$BASE/audio/hvac-male.mp3")" = 416
+          echo "PASS invalid range response"
+          test "$(fetch 'https://afterhoursautomation.in/')" = 308
+          header '^location: https://www.afterhoursautomation.in/'
+          header '^x-frame-options: DENY'
+          test "$(fetch 'https://afterhours-backend-i9nc.onrender.com/api/health')" = 200
+          echo "PASS canonical apex redirect, Cloudflare worker headers and backend health"
