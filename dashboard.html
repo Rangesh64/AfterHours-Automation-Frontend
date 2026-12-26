@@ -523,7 +523,12 @@
       try {
         const baseUrl = (typeof API_CONFIG !== 'undefined' && API_CONFIG.BASE_URL) 
           ? API_CONFIG.BASE_URL : 'https://afterhours-backend-i9nc.onrender.com/api';
-        await fetch(`${baseUrl}/auth/logout`, { method: 'POST', credentials: 'include' });
+        const token = localStorage.getItem('token');
+        await fetch(`${baseUrl}/auth/logout`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
       } catch (e) { console.error('Logout error', e); }
       
       localStorage.removeItem('afterhours_session');
@@ -580,16 +585,20 @@
             ? API_CONFIG.BASE_URL 
             : 'https://afterhours-backend-i9nc.onrender.com/api';
 
+          const token = localStorage.getItem('token');
+          const paymentHeaders = { 'Content-Type': 'application/json' };
+          if (token) paymentHeaders.Authorization = `Bearer ${token}`;
           const orderRes = await fetch(`${baseUrl}/payment/create-order`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: paymentHeaders,
+            credentials: 'include',
             body: JSON.stringify({ sku: sku })
           });
 
           if (!orderRes.ok) throw new Error("Failed to generate secure order");
           const orderData = await orderRes.json();
 
-          const activeKey = window.RAZORPAY_KEY_ID || orderData.key_id || 'rzp_live_TnAGzb4Izo5NKS';
+          const activeKey = orderData.key_id;
           if (typeof window.Razorpay !== 'undefined' && activeKey) {
             const options = {
               key: activeKey,
@@ -601,7 +610,8 @@
               handler: async function (response) {
                 const verifyRes = await fetch(`${baseUrl}/payment/verify`, {
                   method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
+                  headers: paymentHeaders,
+                  credentials: 'include',
                   body: JSON.stringify({
                     razorpay_order_id: response.razorpay_order_id,
                     razorpay_payment_id: response.razorpay_payment_id,
