@@ -19,13 +19,15 @@ jobs:
           fetch() {
             curl --retry 1 --max-time 40 -sS -D "$RUNNER_TEMP/api-headers" -o "$RUNNER_TEMP/api-body" -w '%{http_code}' "$@"
           }
-          test "$(fetch "$API/health")" = 200
-          echo "PASS production backend health"
+          health="$(fetch "$API/health")" || health=000
+          printf 'Production health HTTP status: %s\n' "$health"
+          if [ "$health" = 200 ]; then echo "PASS production backend health"; else echo "REVIEW production backend health"; fi
           for origin in https://www.afterhoursautomation.in https://afterhoursautomation.in "$PREVIEW"; do
-            code="$(fetch -X OPTIONS -H "Origin: $origin" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' "$API/auth/login")"
+            code="$(fetch -X OPTIONS -H "Origin: $origin" -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' "$API/auth/login")" || code=000
             allowed="$(awk 'tolower($1)=="access-control-allow-origin:" {gsub(/\r/,"",$2); print $2}' "$RUNNER_TEMP/api-headers")"
             printf 'CORS origin %s: HTTP %s; allowed=%s\n' "$origin" "$code" "${allowed:-none}"
           done
-          code="$(fetch -H 'Origin: https://www.afterhoursautomation.in' "$API/dashboard/data")"
+          code="$(fetch -H 'Origin: https://www.afterhoursautomation.in' "$API/dashboard/data")" || code=000
           printf 'Production dashboard unauthenticated status: %s\n' "$code"
           case "$code" in 401|403) echo 'PASS unauthenticated dashboard access denied';; *) echo 'REVIEW unauthenticated dashboard response before cutover'; exit 1;; esac
+          test "$health" = 200
